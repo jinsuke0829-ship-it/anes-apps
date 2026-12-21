@@ -1,5 +1,5 @@
 [
   {"id":"last","name":"局所麻酔薬中毒トレーニング","guideline":"日本麻酔科学会 局所麻酔薬中毒への対応プラクティカルガイド（2017）","status":"試作","public":true},
   {"id":"mh","name":"悪性高熱症トレーニング","guideline":"日本麻酔科学会 悪性高熱症管理ガイドライン（2025）","status":"試作","public":true},
-  {"id":"blood-stock","name":"Blood Stock","url":"https://blood-stock-manager.web.app","guideline":"外部サイト（blood-stock-manager.web.app）","status":"別サイトで開きます","public":true}
+  {"id":"blood-stock","name":"Blood Stock","url":"https://blood-stock-manager.web.app","icon":"icons/blood-stock.svg","guideline":"外部サイト（blood-stock-manager.web.app）","status":"別サイトで開きます","public":true}
 ]
