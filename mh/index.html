@@ -457,7 +457,7 @@ card.addEventListener('click', e=>{
   else if (b.id==='go'){ S.answered=true; S.scores[S.i]=C.scoreAnswer(stages[S.i].q,S.picks); }
   else if (b.id==='next'){
     if (S.i<stages.length-1){ S.i++; S.picks=[]; S.answered=false; }
-    else { S.phase='end'; S.elapsed=(Date.now()-S.started)/1000; }
+    else { S.phase='end'; S.elapsed=(Date.now()-S.started)/1000; record(); }
   }
   else return;
   save(); render();
@@ -468,11 +468,27 @@ card.addEventListener('click', e=>{
   if (f) f.focus({preventScroll:true});
 });
 
-function save(){ try{ sessionStorage.setItem('mhq', JSON.stringify(S)); }catch(_){} }
+// 記録はこの端末のブラウザに残す（一覧でランク・途中経過を表示し、一覧の「未回答に戻す」で消す）
+const KEY = 'mhq', REC = 'anes:rec:mh';
+function readRec(){ try{ return JSON.parse(localStorage.getItem(REC)||'null') || {}; }catch(_){ return {}; } }
+function writeRec(r){ try{ localStorage.setItem(REC, JSON.stringify(r)); }catch(_){} }
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(_){}
+  const r = readRec();
+  r.prog = S.phase==='play' ? {done: S.i + (S.answered?1:0), total: stages.length} : null;
+  writeRec(r);
+}
+function record(){
+  const ratio = S.scores.reduce((a,b)=>a+b,0)/stages.length;
+  const now = {rank: C.rank(ratio), score: Math.round(ratio*100), at: Date.now()};
+  const r = readRec();
+  r.last = now; if (!r.best || now.score > r.best.score) r.best = now;
+  writeRec(r);
+}
 window.claude?.hot?.snapshot(()=>S);
 function start(d){
   if (d && d.phase) S = d;
-  else { try{ const x = JSON.parse(sessionStorage.getItem('mhq')||'null'); if (x && x.phase) S = x; }catch(_){} }
+  else { try{ const x = JSON.parse(localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||'null'); if (x && x.phase) S = x; }catch(_){} }
   render(); requestAnimationFrame(draw);
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

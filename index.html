@@ -23,6 +23,7 @@ img,.ext{width:64px;height:64px;border-radius:14px}
 b{display:block;font-size:18px;line-height:1.3}
 small{display:block;color:var(--mute);font-size:13px;line-height:1.5;margin-top:4px}
 a.c{background:linear-gradient(135deg,var(--cb) 0%,var(--card) 75%);border-color:color-mix(in srgb,var(--c) 45%,transparent)}a.c:hover{border-color:var(--c)}a.c:focus-visible{outline-color:var(--c)}
+li{position:relative;display:grid}.st{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px;line-height:1.3}.st span{padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}.st .best{background:var(--c,var(--acc));border-color:transparent;color:#140810;font-weight:900}.st .best em{font-style:normal;font-size:16px;margin:0 3px}.st .done{color:var(--ink);border-color:var(--c,var(--acc));font-weight:700}.st .prog{color:var(--ink);border-color:var(--c,var(--acc))}a.has{padding-bottom:58px}.reset{position:absolute;right:12px;bottom:12px;min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#0008;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.reset:hover{border-color:var(--ink)}.reset:focus-visible{outline:3px solid var(--acc);outline-offset:2px}dialog{max-width:min(92vw,420px);border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:18px 18px 14px}dialog::backdrop{background:#000a}dialog p{margin:0 0 14px;line-height:1.6}.dacts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.dacts button{min-height:44px;padding:8px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink)}.dacts .ok{background:#ff5a68;border-color:#ff5a68;color:#1a0306}.dacts button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .warn{margin-top:28px;font-size:14px;color:#ffd1d5;background:#3a1a22;border-radius:12px;padding:12px 14px}
 </style>
 </head>
@@ -33,15 +34,53 @@ a.c{background:linear-gradient(135deg,var(--cb) 0%,var(--card) 75%);border-color
   <ul id="list"></ul>
   <p class="warn">トレーニングは学習用の試作です。実際の患者の診療判断には使わず、施設の手順とガイドライン原典に従ってください。</p>
 </main>
+<dialog id="dlg" aria-labelledby="dmsg"><p id="dmsg"></p><div class="dacts"><button id="dno">やめる</button><button id="dyes" class="ok">未回答に戻す</button></div></dialog>
 <script>
 {
 const hex = c => typeof c==='string' && /^#[0-9a-fA-F]{6}$/.test(c);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-fetch('apps.json').then(r=>r.json()).then(apps=>{
-  document.getElementById('list').innerHTML = apps.filter(a=>a.public).map(a=>a.url
-    ? `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${a.icon?`<img src="${esc(a.icon)}" alt="">`:`<span class="ext" aria-hidden="true">${esc(a.name.trim()[0]||'?')}</span>`}<span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small></span></a></li>`
-    : `<li><a href="${esc(a.id)}/"${hex(a.color)&&hex(a.bg)?` class="c" style="--c:${a.color};--cb:${a.bg}"`:''}><img src="${esc(a.id)}/icons/icon-192.png" alt=""><span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small></span></a></li>`).join('');
-}).catch(()=>{ document.getElementById('list').innerHTML='<li>一覧を読み込めませんでした。</li>'; });
+// 各トレーニングの記録（この端末のブラウザに保存。アプリ側が書く）
+const recKey = id => 'anes:rec:' + id;
+const readRec = id => { try{ return JSON.parse(localStorage.getItem(recKey(id))||'null') || {}; }catch(_){ return {}; } };
+const okRec = x => x && /^[SABC]$/.test(x.rank) && Number.isFinite(x.score);
+function status(a){
+  const r = readRec(a.id), out = [];
+  if (okRec(r.best)) out.push('<span class="done">✓ 回答済み</span>');
+  if (okRec(r.best)) out.push(`<span class="best">最高<em>${r.best.rank}</em>${r.best.score}点</span>`);
+  if (okRec(r.last)) out.push(`<span>前回 ${r.last.rank}・${r.last.score}点</span>`);
+  const p = r.prog;
+  if (p && Number.isInteger(p.done) && Number.isInteger(p.total) && p.total>0) out.push(`<span class="prog">途中 ${Math.min(p.done,p.total)}/${p.total} 回答済み</span>`);
+  if (!out.length) out.push('<span>未回答</span>');
+  return {html: `<span class="st">${out.join('')}</span>`, has: okRec(r.best) || okRec(r.last) || !!p};
+}
+let APPS = [];
+function render(){
+  document.getElementById('list').innerHTML = APPS.filter(a=>a.public).map(a=>{
+    if (a.url) return `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${a.icon?`<img src="${esc(a.icon)}" alt="">`:`<span class="ext" aria-hidden="true">${esc(a.name.trim()[0]||'?')}</span>`}<span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small></span></a></li>`;
+    const s = status(a), col = hex(a.color)&&hex(a.bg);
+    return `<li${col?` style="--c:${a.color}"`:''}><a href="${esc(a.id)}/" class="${col?'c':''}${s.has?' has':''}"${col?` style="--c:${a.color};--cb:${a.bg}"`:''}><img src="${esc(a.id)}/icons/icon-192.png" alt=""><span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small>${s.html}</span></a>${s.has?`<button class="reset" data-id="${esc(a.id)}" aria-label="${esc(a.name)}を未回答に戻す">未回答に戻す</button>`:''}</li>`;
+  }).join('');
+}
+const dlg = document.getElementById('dlg');
+let target = null;
+document.getElementById('list').addEventListener('click', e=>{
+  const b = e.target.closest('button.reset'); if (!b) return;
+  const a = APPS.find(x=>x.id===b.dataset.id); if (!a) return;
+  target = a.id;
+  document.getElementById('dmsg').textContent = `「${a.name}」の記録（最高ランク・前回の結果・途中経過）を消して、未回答に戻します。よろしいですか？`;
+  dlg.showModal(); document.getElementById('dno').focus();
+});
+document.getElementById('dno').addEventListener('click', ()=>dlg.close());
+document.getElementById('dyes').addEventListener('click', ()=>{
+  if (target){ try{ localStorage.removeItem(recKey(target)); localStorage.removeItem(target+'q'); sessionStorage.removeItem(target+'q'); }catch(_){} }
+  const id = target; target = null; dlg.close(); render();
+  const nb = document.querySelector(`a[href="${CSS.escape(id)}/"]`); if (nb) nb.focus();
+});
+// 戻るボタンで戻ったときや、別のタブで解いたときも最新の記録を表示する
+addEventListener('pageshow', ()=>{ if (APPS.length) render(); });
+addEventListener('storage', e=>{ if (APPS.length && (!e.key || e.key.startsWith('anes:rec:'))) render(); });
+fetch('apps.json').then(r=>r.json()).then(apps=>{ APPS = apps; render(); })
+  .catch(()=>{ document.getElementById('list').innerHTML='<li>一覧を読み込めませんでした。</li>'; });
 }
 </script>
 </body>
