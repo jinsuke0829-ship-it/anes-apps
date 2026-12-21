@@ -18,7 +18,8 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:90
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;min-height:96px;padding:16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none}
 a:hover{border-color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-img{width:64px;height:64px;border-radius:14px}
+img,.ext{width:64px;height:64px;border-radius:14px}
+.ext{display:grid;place-items:center;background:#8e1f2f;color:#fff;font-size:30px;font-weight:900}
 b{display:block;font-size:18px;line-height:1.3}
 small{display:block;color:var(--mute);font-size:13px;line-height:1.5;margin-top:4px}
 .warn{margin-top:28px;font-size:14px;color:#ffd1d5;background:#3a1a22;border-radius:12px;padding:12px 14px}
@@ -35,7 +36,9 @@ small{display:block;color:var(--mute);font-size:13px;line-height:1.5;margin-top:
 {
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 fetch('apps.json').then(r=>r.json()).then(apps=>{
-  document.getElementById('list').innerHTML = apps.filter(a=>a.public).map(a=>`<li><a href="${esc(a.id)}/"><img src="${esc(a.id)}/icons/icon-192.png" alt=""><span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small></span></a></li>`).join('');
+  document.getElementById('list').innerHTML = apps.filter(a=>a.public).map(a=>a.url
+    ? `<li><a href="${esc(a.url)}" target="_blank" rel="noopener"><span class="ext" aria-hidden="true">${esc(a.name.trim()[0]||'?')}</span><span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small></span></a></li>`
+    : `<li><a href="${esc(a.id)}/"><img src="${esc(a.id)}/icons/icon-192.png" alt=""><span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small></span></a></li>`).join('');
 }).catch(()=>{ document.getElementById('list').innerHTML='<li>一覧を読み込めませんでした。</li>'; });
 }
 </script>
