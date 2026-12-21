@@ -1,0 +1,17 @@
+{
+  "name": "局所麻酔薬中毒トレーニング",
+  "short_name": "局麻中毒トレ",
+  "description": "局所麻酔薬中毒への対応を場面ごとに学ぶ学習用ゲーム（日本麻酔科学会 2017 準拠・学習用の試作）",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#123f52",
+  "theme_color": "#123f52",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

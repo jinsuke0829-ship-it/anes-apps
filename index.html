@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麻酔科トレーニング</title>
+<meta name="description" content="麻酔科の危機的状況への対応を、手術室の場面ごとに選んで学ぶ無料の学習用ゲーム集。">
+<meta name="theme-color" content="#123f52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#123f52;--ink:#f2f7f9;--mute:#a9c3cf;--card:#0d2f3d;--line:#2b6077;--acc:#43d6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(160deg,#17506a,var(--bg) 60%);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;min-height:100vh}
+main{max-width:960px;margin:0 auto;padding:32px max(16px,4vw) 48px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:900}
+.lead{color:var(--mute);margin:0 0 24px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;min-height:96px;padding:16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none}
+a:hover{border-color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+img{width:64px;height:64px;border-radius:14px}
+b{display:block;font-size:18px;line-height:1.3}
+small{display:block;color:var(--mute);font-size:13px;line-height:1.5;margin-top:4px}
+.warn{margin-top:28px;font-size:14px;color:#ffd1d5;background:#3a1a22;border-radius:12px;padding:12px 14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>麻酔科トレーニング</h1>
+  <p class="lead">危機的な場面で、手術室で正しく動けるか。ガイドラインに沿って、場面ごとに対応を選んで学びます。</p>
+  <ul id="list"></ul>
+  <p class="warn">どれも学習用の試作です。実際の患者の診療判断には使わないでください。</p>
+</main>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('apps.json').then(r=>r.json()).then(apps=>{
+  document.getElementById('list').innerHTML = apps.filter(a=>a.public).map(a=>`<li><a href="${esc(a.id)}/"><img src="${esc(a.id)}/icons/icon-192.png" alt=""><span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small></span></a></li>`).join('');
+}).catch(()=>{ document.getElementById('list').innerHTML='<li>一覧を読み込めませんでした。</li>'; });
+}
+</script>
+</body>
+</html>
