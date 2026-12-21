@@ -76,7 +76,7 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:4px 0 10px;text-wrap:b
 .opts button[aria-pressed=true] .mk{background:var(--acc);border-color:var(--acc);color:#2e0e04}
 .opts button.ok{border-color:var(--ok);background:#0f4a37}
 .opts button.ng{border-color:var(--alarm);background:#4a1820}
-.opts button.miss{border-color:var(--ok);border-style:dashed}
+.opts button.miss{border-color:var(--ok);border-style:dashed}/* 回答後の正誤表示（回答前の見た目は共通のまま） */.opts button.ng{border-color:#ffc2c8;box-shadow:inset 0 0 0 2px #ffc2c8;background:repeating-linear-gradient(135deg,#1e0609 0 9px,#2c0a10 9px 18px)}.opts button.ng .mk{background:#ff3b4a;border-color:#fff;color:#fff;font-size:0}.opts button.ng .mk::before{content:"\2715";font-size:13px;line-height:1}.opts button.ng .tag{background:#fff;color:#a8000f;padding:2px 9px;border-radius:999px;font-weight:900}.opts button.ng .tag::before{content:"\2715\00a0"}.opts button.ok{box-shadow:inset 0 0 0 1px var(--ok)}.opts button.ok .mk{background:var(--ok);border-color:var(--ok);color:#04250f}.opts button.ok .tag{background:var(--ok);color:#04250f;padding:2px 9px;border-radius:999px;font-weight:900}.opts button.ok .tag::before{content:"\2713\00a0"}.opts button.miss .tag{color:var(--ok);border:1.5px dashed var(--ok);padding:1px 8px;border-radius:999px}
 .opts button:disabled{cursor:default;opacity:1}
 .opts .tx{flex:1 1 auto;text-wrap:pretty}
 .opts .tag{flex:none;margin-left:4px;font-size:13px;font-weight:700;white-space:nowrap;align-self:center}
