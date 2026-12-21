@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>悪性高熱症トレーニング</title>
+<meta name="theme-color" content="#123f52">
+<meta name="description" content="悪性高熱症への対応を、手術室の場面ごとに選んで学ぶ無料の学習用ゲーム。日本麻酔科学会 2025 準拠。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="悪性高熱トレ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="悪性高熱症トレーニング">
+<meta property="og:description" content="手術室の場面ごとに対応を選んで学ぶ無料の学習用ゲーム（日本麻酔科学会 2025 準拠）">
+<meta property="og:image" content="https://jinsuke0829-ship-it.github.io/anes-apps/mh/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="claude:search" content="悪性高熱症への対応を、手術室の場面ごとに選択肢を選んで進める学習用シミュレーションゲーム。麻酔モニターを模した画面に心電図、カプノグラム、ETCO2、体温、血圧が表示され、選んだ対応に解説と出典が付く。ダントロレンの投与量計算、冷却、高カリウム血症の対応を含む。医療者向けの症例クイズ、救急対応ドリルの一種。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#123f52;--drape:#17506a;--ink:#f2f7f9;--mute:#a9c3cf;--case:#d5dadd;--case2:#b4bcc1;--screen:#04080a;--ecg:#3ff08a;--spo:#43d6ff;--bp:#ff5a68;--alarm:#ff3b4a;--ok:#3ff08a;--card:#0d2f3d;--line:#2b6077}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(160deg,var(--drape),var(--bg) 60%);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header,main,footer{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{padding-block:22px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;font-weight:900;letter-spacing:.01em}
+header p{margin:0;color:var(--mute);font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start;padding-block:10px 28px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.mon{background:linear-gradient(180deg,var(--case),var(--case2));border-radius:22px;padding:14px 14px 18px;box-shadow:0 18px 40px #0007,inset 0 2px 0 #fff8,inset 0 -3px 0 #0002}
+@media(min-width:861px){.mon{position:sticky;top:16px}}
+.brand{display:flex;justify-content:space-between;align-items:center;color:#4a555c;font:700 13px "Chakra Petch",sans-serif;padding:0 6px 8px}
+.led{width:10px;height:10px;border-radius:50%;background:#3ff08a;box-shadow:0 0 8px #3ff08a}
+.led.al{background:var(--alarm);box-shadow:0 0 10px var(--alarm)}
+.scr{background:var(--screen);border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 3px #222a30,inset 0 0 30px #000;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:6px 10px;font-family:"Chakra Petch",sans-serif}
+.wav{display:grid;grid-template-rows:auto 1fr auto 1fr;gap:2px}
+.wl{font-size:13px;letter-spacing:.02em}
+canvas{width:100%;height:78px;display:block}
+.num{display:grid;gap:6px;align-content:start}
+.num div{line-height:1;font-variant-numeric:tabular-nums}#clk{font-variant-numeric:tabular-nums}
+.num small{display:block;font-size:13px;opacity:.85;margin-bottom:2px}
+.num b{font-size:40px;font-weight:700}
+.hr{color:var(--ecg)}.sp{color:var(--spo)}.bpv{color:var(--bp)}.bpv b{font-size:26px}
+.bar{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#cfd8dc;border-top:1px solid #1d272d;padding-top:6px}
+.alarm{color:var(--alarm);font-weight:700;visibility:hidden}
+.alarm.on{visibility:visible;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.knobs{display:flex;gap:10px;justify-content:flex-end;padding:10px 6px 0}
+.knobs i{width:26px;height:10px;border-radius:5px;background:#8a959b;box-shadow:inset 0 -2px 0 #0003}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:6px}
+.tt{font-family:"Chakra Petch",sans-serif;color:var(--ecg);font-weight:700}
+.prog{display:flex;gap:4px;flex:1 1 120px}
+.prog span{height:6px;flex:1;border-radius:3px;background:#24556a}
+.prog span.d{background:var(--spo)}.prog span.c{background:var(--ink)}
+h2:focus{outline:none}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+.story{background:#0a2530;border-radius:12px;padding:12px 14px;margin:0 0 16px;border:1px solid #1f4a5c}
+.q{font-weight:700;margin:0 0 10px}
+.q em{font-style:normal;color:#04222e;background:var(--spo);border-radius:999px;padding:1px 10px;font-size:14px;margin-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q em.full{background:var(--ok)}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opts button{width:100%;text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #2f6a82;background:#103a4b;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+@media(hover:hover){.opts button:hover:not(:disabled){border-color:var(--spo)}}
+.opts button:focus-visible,.btn:focus-visible{outline:3px solid var(--spo);outline-offset:2px}
+.opts button[aria-pressed=true]{border-color:var(--spo);background:#14506a}
+.opts .mk{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #6fa6bd;margin-top:2px;display:grid;place-items:center;font-size:14px;font-weight:900}
+.one .mk{border-radius:50%}
+.opts button[aria-pressed=true] .mk{background:var(--spo);border-color:var(--spo);color:#04222e}
+.opts button.ok{border-color:var(--ok);background:#0f4a37}
+.opts button.ng{border-color:var(--alarm);background:#4a1820}
+.opts button.miss{border-color:var(--ok);border-style:dashed}
+.opts button:disabled{cursor:default;opacity:1}
+.opts .tx{flex:1 1 auto;text-wrap:pretty}
+.opts .tag{flex:none;margin-left:4px;font-size:13px;font-weight:700;white-space:nowrap;align-self:center}
+.acts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}.intro .acts{justify-content:center}
+.btn{min-height:48px;transition-property:transform,opacity,background-color;transition-duration:150ms;transition-timing-function:ease-out;padding:10px 22px;border-radius:999px;border:0;background:var(--ink);color:#0b2a36;font:700 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.btn:active:not(:disabled),.opts button:active:not(:disabled){transform:scale(.97)}
+.opts button{transition-property:transform,border-color,background-color;transition-duration:150ms;transition-timing-function:ease-out}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--mute);margin-left:8px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;background:#0a2530;border-left:4px solid var(--ok)}
+.fb.ng{border-left-color:var(--alarm)}
+.fb h3{margin:0 0 6px;font-size:18px}
+.fb p{margin:0 0 6px}
+.src{font-size:13px;color:var(--mute)}
+.big{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.big b{font:700 clamp(64px,10vw,96px)/1 "Chakra Petch",sans-serif;color:var(--spo)}
+.rows{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;font-size:15px}
+.rows .tr{height:8px;background:#24556a;border-radius:4px;overflow:hidden}
+.rows .tr i{display:block;height:100%;background:var(--spo)}
+.rows .s{text-align:right;font-family:"Chakra Petch",sans-serif}
+.intro ul{padding-left:1.2em;margin:8px 0}
+.warn{font-size:14px;color:#ffd1d5;background:#3a1a22;border-radius:10px;padding:10px 12px;margin-top:14px}
+footer{padding-block:8px 40px;color:var(--mute);font-size:14px}
+footer h2{font-size:20px;color:var(--ink);margin:18px 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink)}
+.st{color:#ffb4bb}.st.ok{color:var(--ok)}
+@media(max-width:600px){header{padding-block:10px 6px}h1{font-size:24px}header p{display:none}main{padding-top:4px;gap:12px}.card{padding:14px 14px 16px;border-radius:16px}h2{font-size:21px;margin:0 0 6px}.story{font-size:15px;line-height:1.55;padding:8px 11px;margin-bottom:10px}.q{font-size:15px;margin-bottom:8px}.opts{gap:6px}.opts button{min-height:44px;padding:8px 11px;font-size:15px;line-height:1.45}.opts .mk{width:20px;height:20px;margin-top:1px}.meta{margin-bottom:2px;font-size:13px}.acts{margin-top:10px}.fb h3{font-size:17px}.fb p{font-size:15px;line-height:1.6}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}}
+.rep{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid #6fa6bd;background:transparent;color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;margin-left:auto;transition-property:transform,border-color;transition-duration:150ms}
+@media(hover:hover){.rep:hover{border-color:var(--spo)}}.rep:focus-visible{outline:3px solid var(--spo);outline-offset:2px}.rep:active{transform:scale(.97)}
+[hidden]{display:none!important}
+.hrow{display:flex;align-items:center;gap:10px}.hrow h2{flex:1 1 auto}.hrow .rep{flex:none;min-height:40px;padding:4px 12px;font-size:13px}
+.dlg{position:fixed;inset:0;z-index:20;background:#000a;display:none;place-items:center;padding:16px}.dlg.on{display:grid}
+.dlg>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:460px;width:100%;box-shadow:0 20px 50px #000a}
+.dlg h3{margin:0 0 8px;font-size:20px}.dlg p{margin:0 0 10px;font-size:15px}
+.dlg .ctx{background:#0a2530;border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mute)}
+.dlg a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:860px){.mon{position:sticky;top:0;z-index:2;padding:6px;border-radius:0 0 16px 16px;margin-inline:calc(-1*max(16px,4vw))}.brand,.knobs,.wl.sp,#pl{display:none}.wav{grid-template-rows:auto 1fr}canvas{height:34px}.bar{padding-top:3px}.num{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 10px}.num b{font-size:22px}.bpv b{font-size:17px}.scr{grid-template-columns:minmax(0,1fr);padding:6px 10px;gap:3px}.fb{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;border-radius:18px 18px 0 0;border-left:0;border-top:4px solid var(--ok);max-height:58vh;overflow:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px #0009}.fb.ng{border-top-color:var(--alarm)}.fb .acts{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.alarm.on{animation:none}}
+:root{--co2:#ffd84a;--tmp:#ff9a3c}
+.co{color:var(--co2)}.tp{color:var(--tmp)}
+.num b{font-size:34px}
+@media(max-width:860px){.wl.co,#cap{display:none}.num{grid-template-columns:repeat(4,auto)}.num b{font-size:21px}.bpv b{font-size:15px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <h1>悪性高熱症トレーニング</h1>
+  <p>悪性高熱症に、手術室で正しく動けるか。</p>
+</header>
+
+<main>
+  <section class="mon" aria-label="患者モニター">
+    <div class="brand"><span>OR MONITOR</span><span class="led" id="led"></span></div>
+    <div class="scr">
+      <div class="wav">
+        <span class="wl hr">II　心電図</span>
+        <canvas id="ecg" aria-hidden="true"></canvas>
+        <span class="wl co">カプノグラム</span>
+        <canvas id="cap" aria-hidden="true"></canvas>
+      </div>
+      <div class="num">
+        <div class="hr"><small>HR</small><b id="vhr">78</b></div>
+        <div class="co"><small>ETCO₂ mmHg</small><b id="vco">38</b></div>
+        <div class="tp"><small>体温 ℃</small><b id="vtp">36.8</b></div>
+        <div class="bpv"><small>NIBP mmHg</small><b id="vbp">122/70</b></div>
+      </div>
+      <div class="bar"><span id="rhy">洞調律</span><span class="alarm" id="al">ALARM</span><span id="clk">T+0:00</span></div>
+    </div>
+    <div class="knobs"><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+  <h3 id="dlgT">問題を報告</h3>
+  <p>内容の誤り、分かりにくい表現、表示の不具合などを教えてください。報告は監修の参考にします。</p>
+  <p class="ctx" id="dlgCtx"></p>
+  <p id="dlgNo" class="src">報告フォームは準備中です。</p>
+  <div class="acts"><button class="btn ghost" id="dlgX">閉じる</button><a class="btn" id="dlgGo" href="#" target="_blank" rel="noopener">報告フォームを開く</a></div>
+</div></div>
+
+<footer>
+  <h2>出典と確認状況</h2>
+  <p>このゲームは、日本麻酔科学会「悪性高熱症管理ガイドライン 2025」を基準に作った学習用の試作です。ページ番号はガイドライン本文の下に印刷された番号です。実際の患者の診療判断には使わないでください。内容はガイドラインの図や文章を写したものではなく、推奨内容をもとに場面として作り直しています。</p>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>項目</th><th>このゲームでの扱い</th><th>日本麻酔科学会 2025</th><th>補足</th><th>確認</th></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table>
+  </div>
+</footer>
+
+<script src="core.js"></script>
+<script>
+{
+const C = window.MHCore;
+const W = 70; // 症例患者の体重 kg
+const D = C.mhDose(W);
+const JSA = '日本麻酔科学会 悪性高熱症管理ガイドライン 2025';
+
+const stages = [
+  { t:'0:00', title:'気づく', v:{hr:116,co:58,tp:'37.6',bp:'138/82',r:'sinus',al:false,lab:'洞性頻脈・ETCO₂上昇・体温上昇'},
+    story:'セボフルランで麻酔を維持して40分。ETCO₂が40から58 mmHgに上がり、心拍数も116に増えた。浅麻酔や換気の問題を考えて分時換気量を増やしたが、ETCO₂はさらに上がっている。体温はこの15分で37.0 ℃から37.6 ℃に上がり、術野からは「筋肉がやけに硬い」と声がかかった。',
+    q:{type:'single',text:'どう判断しますか？',options:[
+      {t:'悪性高熱症を疑い、確定診断を待たずに治療を始める',ok:true},
+      {t:'浅麻酔と考え、セボフルランの濃度を上げる',ok:false},
+      {t:'体温が38.8 ℃を超えるまで様子を見る',ok:false},
+      {t:'遺伝子検査などの確定診断の結果が出てから治療する',ok:false}]},
+    ex:'説明のできないETCO₂の上昇、原因不明の頻脈、15分に0.5 ℃以上の体温上昇、38.8 ℃以上の高体温、開口障害、筋強直、コーラ色の尿、代謝性アシドーシス（BE −8.0以下）は悪性高熱症を疑う症状。とくに、分時換気量を増やしても上がるETCO₂、原因不明の頻脈、高体温、筋強直などがあればダントロレン投与の適応で、「悪性高熱症による緊急事態」を宣言する。この場面では、ETCO₂の上昇に加えて頻脈、15分で0.6 ℃の体温上昇、筋強直がそろっている。38.8 ℃に達するのを待つ必要はない。早期診断と早期のダントロレン投与が予後を大きく左右するため、確定診断を待たずに治療を始める。', src:[JSA+' p.1〜2, p.5, p.7（図2）, p.9'] },
+
+  { t:'0:02', title:'緊急事態の宣言', v:{hr:124,co:62,tp:'37.8',bp:'142/86',r:'sinus',al:true,lab:'洞性頻脈・ETCO₂上昇'},
+    story:'悪性高熱症を疑った。ここからは手術チーム全体で動く。',
+    q:{type:'multi',text:'直ちに行うことを選んでください。',options:[
+      {t:'セボフルランを止め、静脈麻酔に切り替える',ok:true},
+      {t:'「悪性高熱症による緊急事態」を宣言して人を集め、外科医に手術の早期終了を頼む',ok:true},
+      {t:'10 L/分以上の純酸素で、分時換気量を2倍以上にして過換気にする',ok:true},
+      {t:'気化器の取り外しと麻酔回路の交換を何よりも先に行う',ok:false,why:'可能なら行ってもよいが、人手と時間がかかるので必須ではない'},
+      {t:'筋弛緩を得るためにスキサメトニウムを追加する',ok:false}]},
+    ex:'揮発性吸入麻酔薬やスキサメトニウムなどの原因薬剤を止め、静脈麻酔・非脱分極性筋弛緩薬に変える。緊急事態を宣言して人手を集め、手術の早期終了を要請する。回路内の麻酔薬濃度を下げるため、10 L/分以上の高流量純酸素で分時換気量を2倍以上にする。気化器を外して回路を交換するのは、できればでよい（必須ではない）。', src:[JSA+' p.3, p.6, p.7（図2）'] },
+
+  { t:'0:04', title:'ダントロレンの準備', v:{hr:130,co:66,tp:'38.1',bp:'146/88',r:'sinus',al:true,lab:'洞性頻脈・筋強直・開口障害'},
+    story:'応援が集まった。ダントロレンの箱が届いた。筋強直が強くなり、開口しにくくなってきた。',
+    q:{type:'single',text:'ダントロレンの溶かし方として正しいものは？',options:[
+      {t:'1瓶20 mgを注射用蒸留水60 mLで、透明になるまで振って溶かす',ok:true},
+      {t:'1瓶20 mgを生理食塩水10 mLで溶かす',ok:false},
+      {t:'1瓶20 mgを5%ブドウ糖液20 mLで溶かす',ok:false},
+      {t:'溶かさずに粉末のまま胃管から入れる',ok:false}]},
+    ex:'1瓶20 mgあたり注射用蒸留水60 mLで、透明になるまで振り混ぜて溶かす。投与にはできるだけ太い専用の末梢静脈路を確保する。ダントロレンの備蓄が少ない施設もあるため、総量で最大7.0 mg/kg分を確保する手段をあらかじめ決めておく。', src:[JSA+' p.6, p.7（図2）, p.10'] },
+
+  { t:'0:06', title:'初回投与', v:{hr:136,co:70,tp:'38.5',bp:'150/90',r:'sinus',al:true,lab:'洞性頻脈・全身の筋強直'},
+    story:`ダントロレンを溶かしている。患者の体重は${W} kg。`,
+    q:{type:'single',text:'初回の投与量と速度は？（できれば勧められる量）',options:[
+      {t:`${D.initialMg} mg（2.0 mg/kg、${D.initialVials}瓶）を10分程度で`,ok:true},
+      {t:`${D.minMg} mg（1.0 mg/kg）を1時間かけて`,ok:false},
+      {t:'20 mg（1瓶）だけを投与して様子を見る',ok:false},
+      {t:`${D.maxMg} mg（7.0 mg/kg）を一度に急速投与する`,ok:false}]},
+    ex:`少なくとも1.0 mg/kg（実体重）を10分程度で投与し、できれば2.0 mg/kgを10分程度で投与することを勧める（2016年版からの改訂点）。${W} kgなら ${W} × 2.0 ＝ ${D.initialMg} mg ＝ ${D.initialVials}瓶（蒸留水は計${D.initialWaterMl} mL）。ダントロレンは静脈内投与後5分以内に効き始め、半減期は5〜6時間程度。`, src:[JSA+' p.1, p.3, p.6, p.7（図2）'] },
+
+  { t:'0:12', title:'冷却', v:{hr:134,co:68,tp:'39.2',bp:'144/86',r:'sinus',al:true,lab:'洞性頻脈・高体温'},
+    story:'初回のダントロレンを投与中。体温は39 ℃を超えた。動脈ラインを確保した。',
+    q:{type:'multi',text:'体温を下げる方法として正しいものを選んでください。',options:[
+      {t:`冷やした生理食塩水を点滴する（最大50〜60 mL/kg、この患者で${D.salineMinMl}〜${D.salineMaxMl} mL）`,ok:true},
+      {t:'室温を下げ、送風で体の表面を積極的に冷やす',ok:true},
+      {t:'体温が38 ℃以下になったら全身の冷却をやめる',ok:true},
+      {t:'36 ℃以下になるまで冷却を続ける',ok:false},
+      {t:'ダントロレンが効けば下がるので、冷却はしない',ok:false}]},
+    ex:'冷却した生理食塩水を点滴する（最大50〜60 mL/kg）。室温を下げ、室温送風で体表を積極的に冷やす。全身の冷却は38 ℃以下になれば中止する。', src:[JSA+' p.6, p.7（図2）'] },
+
+  { t:'0:16', title:'高カリウム血症・不整脈', v:{hr:142,co:66,tp:'39.4',bp:'132/78',r:'peak',al:true,lab:'テント状T波・心室性期外収縮'},
+    story:'動脈血ガスでK 6.6 mEq/L、BE −10。心電図にテント状T波と心室性期外収縮が出てきた。尿は赤褐色に変わっている。',
+    q:{type:'multi',text:'正しい対応を選んでください。',options:[
+      {t:'グルコース・インスリン療法、グルコン酸カルシウム、炭酸水素ナトリウムの投与を考える',ok:true},
+      {t:`フロセミドで利尿をはかり、尿量は1時間に1.0 mL/kg（${D.urineMlPerH} mL/時）を目安にする`,ok:true},
+      {t:'不整脈にはアミオダロンやβ遮断薬を考える',ok:true},
+      {t:'不整脈にカルシウム拮抗薬（ベラパミルなど）を投与する',ok:false},
+      {t:'尿の色の変化は気にしなくてよい',ok:false}]},
+    ex:'高カリウム血症には、グルコース・インスリン療法、グルコン酸カルシウム、炭酸水素ナトリウムの投与を考え、尿量1.0 mL/kg/時を目安にフロセミドで強制利尿をはかる。CKやミオグロビン尿が増えたら、炭酸水素ナトリウムで尿をアルカリ化する。カルシウム拮抗薬は原則投与しない。ダントロレンと併用すると心停止を来すことがあり、ベラパミルとの併用で致死的な高カリウム血症の報告もある。不整脈にはアミオダロンやβ遮断薬を考える。', src:[JSA+' p.2, p.6, p.10'] },
+
+  { t:'0:16', title:'血液検査', v:{hr:140,co:64,tp:'39.3',bp:'130/76',r:'peak',al:true,lab:'テント状T波'},
+    story:'病態を把握するために、採血の指示を出す。',
+    q:{type:'multi',text:'勧められている検査を選んでください。',options:[
+      {t:'動脈血ガス分析・電解質・血糖・乳酸',ok:true},
+      {t:'CK、ミオグロビン（尿の定性・定量も）',ok:true},
+      {t:'腎機能・肝機能の生化学検査と、DICを調べる凝固系検査',ok:true},
+      {t:'その場でRYR1の遺伝子検査を出し、結果で治療を決める',ok:false},
+      {t:'筋生検（カルシウム誘発性カルシウム放出速度の検査）をすぐ行う',ok:false}]},
+    ex:'動脈血ガス分析、血糖、電解質、乳酸、CK、ミオグロビン定性・定量（尿も）、生化学（腎機能・肝機能）、DIC診断のための凝固系検査を行う。遺伝子検査や筋生検は素因を確かめる確定診断のためのもので、急性期の治療判断には使わない（遺伝子変異が見つかる確率も50〜70%程度）。', src:[JSA+' p.6, p.7（図2）, p.9'] },
+
+  { t:'0:22', title:'10分後の再評価', v:{hr:128,co:60,tp:'39.0',bp:'128/74',r:'sinus',al:true,lab:'洞性頻脈・筋強直が続く'},
+    story:`初回投与から10分。ETCO₂と体温は少し下がったが、まだ高く、筋強直も残っている。`,
+    q:{type:'multi',text:'次に行うことを選んでください。',options:[
+      {t:`初回と同じ量（${D.initialMg} mg）を追加投与する`,ok:true},
+      {t:`その後も10分おきに評価し、改善するまで繰り返す（添付文書の最大量は7.0 mg/kg＝${D.maxMg} mg、${D.maxVials}瓶）`,ok:true},
+      {t:'効果が乏しいので、ダントロレンをやめて別の薬に切り替える',ok:false},
+      {t:'次の追加は1時間あけてから行う',ok:false}]},
+    ex:`ETCO₂や深部体温の低下、筋強直の改善が得られるまで、10分おきに評価して初回投与量と同じ量を追加する。添付文書の最大量は7.0 mg/kg（${W} kgで${D.maxMg} mg ＝ ${D.maxVials}瓶）。欧米のガイドラインでは、効果がある場合は10 mg/kgを超える投与も勧められている。`, src:[JSA+' p.6, p.7（図2）'] },
+
+  { t:'1:30', title:'安定したあと', v:{hr:94,co:41,tp:'37.9',bp:'118/66',r:'sinus',al:false,lab:'洞調律'},
+    story:'ETCO₂は正常に戻り、心拍数も落ち着いた。体温は37.9 ℃、筋強直もない。手術は早めに終わった。',
+    q:{type:'multi',text:'このあとの対応で正しいものを選んでください。',options:[
+      {t:'ETCO₂・心拍数・体温・筋強直の改善を確認して、安定したと判断する',ok:true},
+      {t:'再燃することがあるので、検査を続けながら最低24時間は観察する',ok:true},
+      {t:'術後に発症する悪性高熱症もあるので、術後も慎重に観察する',ok:true},
+      {t:'安定したので、今夜は一般病棟で通常の観察にする',ok:false},
+      {t:'ダントロレンは効いたので、これ以上の検査は不要',ok:false}]},
+    ex:'安定したかどうかは、ETCO₂の低下・正常化、心拍数の安定や不整脈の減少、体温管理が不要になったこと、筋強直の消失で判断する。発症後に再燃することがあるため、適宜検査を行い、最低24時間は観察する。麻酔後に発症する術後悪性高熱症もあり、多くは術後40分以内（術後2時間以内に約70%、24時間以内に約90%）に発症する。', src:[JSA+' p.5, p.6, p.8（図3）'] },
+
+  { t:'翌日', title:'本人と家族への説明', v:{hr:78,co:38,tp:'36.9',bp:'120/70',r:'sinus',al:false,lab:'洞調律'},
+    story:'回復した患者と家族に、今回のことと次に麻酔を受けるときの注意を説明する。',
+    q:{type:'multi',text:'説明として正しいものを選んでください。',options:[
+      {t:'次に全身麻酔を受けるときは、揮発性吸入麻酔薬とスキサメトニウムを絶対に避ける',ok:true},
+      {t:'局所麻酔・区域麻酔（脊髄くも膜下麻酔、硬膜外麻酔を含む）は安全に受けられる',ok:true},
+      {t:'血縁者にも素因がある可能性があり、そのことを伝えておく',ok:true},
+      {t:'次の手術の前には、予防的にダントロレンを投与してもらう',ok:false,why:'筋力低下などの副作用があり、推奨されていない'},
+      {t:'素因の検査が陰性なら、悪性高熱症の素因は完全に否定できる',ok:false}]},
+    ex:'悪性高熱症は遺伝性の筋疾患で、揮発性吸入麻酔薬と脱分極性筋弛緩薬が引き金になる。次回以降、全身麻酔は安全とされる麻酔薬で行い、揮発性吸入麻酔薬とスキサメトニウムは絶対に避ける。局所麻酔・区域麻酔は安全。術前からの予防的なダントロレン投与は勧められない。ダントロレンのある施設で医療を受けることを勧める。血縁者にも素因がある可能性を周知する。素因を確定する検査（遺伝子検査、筋生検）で確定できるのは50〜70%程度で、陰性でも完全には否定できない。', src:[JSA+' p.10〜11'] }
+];
+
+const ledger = [
+  ['疑う症状','分時換気量を増やしても上がるETCO₂、原因不明の頻脈、15分に0.5 ℃以上の上昇、38.8 ℃以上、開口障害、筋強直、コーラ色の尿、BE −8.0以下','p.2, p.5','—'],
+  ['治療開始','確定診断を待たずにダントロレン投与を開始','p.1, p.9','—'],
+  ['誘発薬','揮発性吸入麻酔薬と脱分極性筋弛緩薬（スキサメトニウム）','p.3','鎮静薬・麻薬は安全に使える'],
+  ['最初に行うこと','原因薬剤の中止と静脈麻酔への変更、緊急事態宣言、手術の早期終了要請、10 L/分以上の純酸素で分時換気量2倍以上','p.6, p.7','気化器の取り外し・回路交換は必須ではない'],
+  ['ダントロレンの溶解','1瓶20 mgを蒸留水60 mL。太い専用の末梢静脈路','p.6, p.7','総量7.0 mg/kg分を確保する手段を講じる'],
+  ['初回投与量','少なくとも1.0 mg/kg、できれば2.0 mg/kgを10分程度','p.6, p.7','2016年版からの改訂点'],
+  ['追加投与','10分おきに評価し、改善まで初回と同量を追加。添付文書の最大量7.0 mg/kg','p.6, p.7','欧米は効果があれば10 mg/kg超も'],
+  ['冷却','冷却生理食塩水（最大50〜60 mL/kg）、室温を下げて送風。38 ℃以下で全身冷却を中止','p.6, p.7','—'],
+  ['高カリウム血症','グルコース・インスリン、グルコン酸カルシウム、炭酸水素ナトリウム。尿量1.0 mL/kg/時、フロセミド','p.6','ミオグロビン尿には尿のアルカリ化'],
+  ['不整脈','カルシウム拮抗薬は原則投与しない。アミオダロンやβ遮断薬を考える','p.6, p.10','ベラパミル併用で致死的高カリウム血症の報告'],
+  ['血液検査','血ガス、血糖、電解質、乳酸、CK、ミオグロビン（尿も）、腎・肝機能、凝固系','p.6, p.7','—'],
+  ['安定の判断と観察','ETCO₂・心拍・体温・筋強直で判断。再燃に備え最低24時間観察','p.6','—'],
+  ['術後悪性高熱症','多くは術後40分以内。術後も慎重に観察','p.5, p.8','2時間以内に約70%、24時間以内に約90%'],
+  ['次回の麻酔','揮発性吸入麻酔薬とスキサメトニウムは避ける。局所・区域麻酔は安全。予防的ダントロレンは勧めない','p.11','検査陰性でも素因は否定できない']
+];
+document.getElementById('ledger').innerHTML = ledger.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="st">原典と照合済み（2026年12月21日・作者確認）</td></tr>`).join('');
+
+/* ---------- 問題報告（Googleフォーム） ---------- */
+const REPORT = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdMOLw7-sQE5aHTuGLrjVY_X503Gjjza2_691-MDBcce6dCzw/viewform', entry: 'entry.1853969150' };
+function reportCtx(){
+  if (S.phase==='intro') return '症例紹介の画面';
+  if (S.phase==='end') return '結果の画面';
+  const st = stages[S.i];
+  return `場面${S.i+1}「${st.title}」${S.answered?'（解答後）':''}`;
+}
+function openReport(){
+  const ctx = '悪性高熱症トレーニング ' + reportCtx();
+  document.getElementById('dlgCtx').textContent = '報告する画面：' + ctx;
+  const go = document.getElementById('dlgGo'), no = document.getElementById('dlgNo');
+  if (REPORT.url){
+    const u = new URL(REPORT.url);
+    if (REPORT.entry){ u.searchParams.set('usp','pp_url'); u.searchParams.set(REPORT.entry, ctx); }
+    go.href = u.toString(); go.hidden = false; no.hidden = true;
+  } else { go.hidden = true; no.hidden = false; }
+  const d = document.getElementById('dlg'); d.classList.add('on');
+  document.getElementById('dlgX').focus();
+}
+function closeReport(){ document.getElementById('dlg').classList.remove('on'); }
+document.getElementById('dlg').addEventListener('click', e=>{ if (e.target.id==='dlg'||e.target.id==='dlgX'||e.target.id==='dlgGo') closeReport(); });
+addEventListener('keydown', e=>{ if (e.key==='Escape') closeReport(); });
+
+/* ---------- モニター ---------- */
+const $ = id => document.getElementById(id);
+const ecg = $('ecg'), cap = $('cap');
+const BASE = {hr:78,co:38,tp:'36.8',bp:'122/70',r:'sinus',al:false,lab:'洞調律'};
+let vit = BASE;
+const g = (x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+function ecgY(ph, r){
+  const qrs = 0.12*g(ph,0.18,0.025) - 0.12*g(ph,0.31,0.008) + 1.0*g(ph,0.33,0.009) - 0.25*g(ph,0.355,0.01);
+  if (r==='peak') return qrs + 0.7*g(ph,0.56,0.03);
+  return qrs + 0.25*g(ph,0.6,0.045);
+}
+// カプノグラム：立ち上がり→プラトー→急降下→基線。高さはETCO₂に比例
+function capY(ph){
+  if (ph<0.08) return ph/0.08;
+  if (ph<0.5) return 0.92 + 0.08*(ph-0.08)/0.42;
+  if (ph<0.56) return 1-(ph-0.5)/0.06;
+  return 0;
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0 = performance.now();
+function draw(now){
+  for (const [cv,col,fn] of [[ecg,'#3ff08a','e'],[cap,'#ffd84a','c']]){
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio||1;
+    if (!w) continue;
+    if (cv.width !== w*dpr){ cv.width = w*dpr; cv.height = h*dpr; }
+    const x = cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,w,h);
+    x.strokeStyle = col; x.lineWidth = 2; x.beginPath();
+    const tt = (now-t0)/1000, pxs = fn==='e' ? 110 : 40;
+    const per = fn==='e' ? 60/vit.hr : 60/(vit.al ? 20 : 12);
+    for (let i=0;i<=w;i+=2){
+      const s = tt - (w-i)/pxs;
+      const ph = ((s/per)%1+1)%1;
+      const py = fn==='e' ? h*0.62 - ecgY(ph, vit.r)*h*0.5 : h*0.92 - capY(ph)*h*0.85*Math.min(1, vit.co/80);
+      i ? x.lineTo(i,py) : x.moveTo(i,py);
+    }
+    x.stroke();
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+function setVitals(v, clk){
+  vit = v;
+  $('vhr').textContent = v.hr; $('vco').textContent = v.co; $('vtp').textContent = v.tp; $('vbp').textContent = v.bp;
+  $('rhy').textContent = v.lab; $('clk').textContent = /^\d/.test(clk) ? 'T+' + clk : clk;
+  $('al').classList.toggle('on', v.al); $('led').classList.toggle('al', v.al);
+  if (still) draw(performance.now());
+}
+const ro = new ResizeObserver(()=>draw(performance.now())); ro.observe(ecg);
+
+/* ---------- ゲーム ---------- */
+let S = {phase:'intro', i:0, picks:[], scores:[], answered:false, started:0, elapsed:0, order:{}};
+// 選択肢の表示順を場面ごとにシャッフル。正解が先頭や末尾にまとまる並びは避ける
+function shuffled(q){
+  const n = q.options.length, ok = q.options.map(o=>o.ok);
+  const need = ok.filter(Boolean).length;
+  for (let t=0; t<50; t++){
+    const a = [...Array(n).keys()];
+    for (let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    const front = a.slice(0,need).every(k=>ok[k]);
+    const back = a.slice(n-need).every(k=>ok[k]);
+    if (need===1 || (!front && !back)) return a;
+  }
+  return [...Array(n).keys()];
+}
+function orderFor(i){
+  S.order = S.order || {};
+  const n = stages[i].q.options.length;
+  if (!Array.isArray(S.order[i]) || S.order[i].length!==n) S.order[i] = shuffled(stages[i].q);
+  return S.order[i];
+}
+const card = $('card');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(){
+  if (S.phase==='intro') return intro();
+  if (S.phase==='end') return end();
+  const st = stages[S.i], q = st.q, multi = q.type==='multi', need = q.options.filter(o=>o.ok).length;
+  setVitals(st.v, st.t);
+  const res = S.answered ? C.scoreAnswer(q, S.picks) : null;
+  const clk = /^\d/.test(st.t) ? 'T+'+st.t : st.t;
+  card.innerHTML = `
+    <div class="meta"><span class="tt">${esc(clk)}</span><span>場面 ${S.i+1} / ${stages.length}</span>
+      <span class="prog">${stages.map((_,k)=>`<span class="${k<S.i?'d':k===S.i?'c':''}"></span>`).join('')}</span></div>
+    <div class="hrow"><h2 tabindex="-1" id="ttl">${esc(st.title)}</h2><button class="rep" id="rep">問題を報告</button></div>
+    <p class="story">${esc(st.story)}</p>
+    <p class="q">${esc(q.text)}<em class="${S.picks.length===(multi?need:1)?'full':''}">${multi?`${need}つ選択（${S.answered?need:S.picks.length}/${need}）`:'1つ選択'}</em></p>
+    <ul class="opts ${multi?'':'one'}">${orderFor(S.i).map(k=>{
+      const o = q.options[k], on = S.picks.includes(k);
+      let cls='', tag='';
+      if (S.answered){ if (o.ok && on){cls='ok';tag='正解';} else if(!o.ok && on){cls='ng';tag='誤り';} else if(o.ok){cls='miss';tag='選ぶべき';} }
+      return `<li><button id="o${k}" data-k="${k}" aria-pressed="${on}" class="${cls}" ${S.answered?'disabled':''}><span class="mk">${on?'✓':''}</span><span class="tx">${esc(o.t)}${S.answered&&o.why&&on?`<br><small>${esc(o.why)}</small>`:''}</span><span class="tag">${tag}</span></button></li>`;}).join('')}</ul>
+    ${S.answered ? `<div class="fb ${res===1?'':'ng'}"><h3>${res===1?'正解':res>0?'一部正解':'不正解'}（${Math.round(res*100)}点）</h3><p>${esc(st.ex)}</p><p class="src">出典：${st.src.map(esc).join(' / ')}</p>
+      <div class="acts"><button class="btn" id="next">${S.i<stages.length-1?'次の場面へ':'結果を見る'}</button></div></div>`
+    : `<div class="acts"><button class="btn" id="go" ${S.picks.length===(multi?need:1)?'':'disabled'}>決定</button></div>`}`;
+  const fb = card.querySelector('.fb');
+  card.style.paddingBottom = fb && getComputedStyle(fb).position==='fixed' ? (fb.offsetHeight+16)+'px' : '';
+}
+
+function intro(){
+  setVitals(BASE, '0:00');
+  card.style.paddingBottom='';
+  card.innerHTML = `<div class="intro">
+    <h2>症例：24歳男性、前十字靱帯再建術</h2>
+    <p class="story">全身麻酔（セボフルランで維持）で手術中です。体重${W} kg、これまでに麻酔を受けたことはありません。体温とETCO₂は持続でモニターしています。あなたは担当麻酔科医です。</p>
+    <ul><li>全${stages.length}場面。場面ごとに対応を選びます。</li><li>選ぶたびに解説と出典が表示されます。</li><li>日本麻酔科学会の悪性高熱症管理ガイドライン 2025に準拠しています。</li><li>最後に得点とランクが出ます。</li></ul>
+    <p class="warn">学習用の試作です。原典との照合は済んでいますが、第三者による監修はまだです。実際の診療判断には使えません。</p>
+    <div class="acts"><button class="btn" id="start">はじめる</button></div>
+    <div class="acts"><button class="rep" id="rep">問題を報告</button></div></div>`;
+}
+
+function end(){
+  setVitals(stages[stages.length-1].v, stages[stages.length-1].t);
+  const total = S.scores.reduce((a,b)=>a+b,0), ratio = total/stages.length;
+  const m = Math.floor(S.elapsed/60), s = String(Math.round(S.elapsed%60)).padStart(2,'0');
+  card.style.paddingBottom='';
+  card.innerHTML = `<h2>結果</h2>
+    <div class="big"><b>${C.rank(ratio)}</b><span>${Math.round(ratio*100)}点 / 100点<br>所要時間 ${m}分${s}秒</span></div>
+    <ul class="rows">${stages.map((st,k)=>`<li><span>${k+1}. ${esc(st.title)}</span><span class="tr"><i style="width:${Math.round(S.scores[k]*100)}%"></i></span><span class="s">${Math.round(S.scores[k]*100)}</span></li>`).join('')}</ul>
+    <div class="acts"><button class="rep" id="rep">問題を報告</button><button class="btn" id="again">もう一度</button></div>`;
+}
+
+card.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id==='rep'){ openReport(); return; }
+  if (b.id==='start'){ S = {phase:'play',i:0,picks:[],scores:[],answered:false,started:Date.now(),elapsed:0,order:{}}; }
+  else if (b.id==='again'){ S.phase='intro'; }
+  else if (b.dataset.k!==undefined && !S.answered){
+    const k = +b.dataset.k, q = stages[S.i].q;
+    if (q.type==='single') S.picks=[k];
+    else { const need = q.options.filter(o=>o.ok).length; S.picks = S.picks.includes(k) ? S.picks.filter(x=>x!==k) : S.picks.length<need ? [...S.picks,k] : S.picks; }
+  }
+  else if (b.id==='go'){ S.answered=true; S.scores[S.i]=C.scoreAnswer(stages[S.i].q,S.picks); }
+  else if (b.id==='next'){
+    if (S.i<stages.length-1){ S.i++; S.picks=[]; S.answered=false; }
+    else { S.phase='end'; S.elapsed=(Date.now()-S.started)/1000; }
+  }
+  else return;
+  save(); render();
+  const mon = document.querySelector('.mon');
+  const top = getComputedStyle(mon).position==='sticky' && innerWidth<=860 ? mon.offsetHeight : 0;
+  if (['start','next','again'].includes(b.id)) scrollTo({top: card.getBoundingClientRect().top + scrollY - top - 8});
+  const f = b.id==='go' ? card.querySelector('#next') : b.id==='next'||b.id==='start' ? card.querySelector('#ttl') : document.getElementById(b.id) || document.getElementById('o'+b.dataset.k);
+  if (f) f.focus({preventScroll:true});
+});
+
+function save(){ try{ sessionStorage.setItem('mhq', JSON.stringify(S)); }catch(_){} }
+window.claude?.hot?.snapshot(()=>S);
+function start(d){
+  if (d && d.phase) S = d;
+  else { try{ const x = JSON.parse(sessionStorage.getItem('mhq')||'null'); if (x && x.phase) S = x; }catch(_){} }
+  render(); requestAnimationFrame(draw);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
