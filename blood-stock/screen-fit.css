@@ -1,0 +1,18 @@
+/* Blood Stock viewport fitting */
+html.bs-fit,html.bs-fit body{margin:0;width:100%;min-height:100%;overflow-x:hidden}
+html.bs-fit main{position:absolute!important;left:50%!important;top:env(safe-area-inset-top,0px)!important;margin:0!important;transform-origin:top center!important;max-width:none!important;padding:6px 8px!important}
+html.bs-fit #products{display:grid!important;gap:4px!important}
+html.bs-fit .product{margin:0!important;padding:5px 7px!important}
+html.bs-fit .prodhead{margin-bottom:3px!important;padding-bottom:3px!important;gap:5px!important;flex-wrap:wrap}
+html.bs-fit .operation-guide{font-size:10px!important;line-height:1.25!important;margin:3px 0!important}
+html.bs-fit .tiles{grid-template-columns:repeat(var(--fit-cols,10),minmax(0,1fr))!important;gap:3px!important}
+html.bs-fit .tile{min-width:0!important;gap:1px!important}
+html.bs-fit .disc{width:min(100%,42px)!important;height:auto!important;aspect-ratio:1!important}
+html.bs-fit .disc svg,html.bs-fit .disc img{max-width:100%!important;max-height:100%!important}
+html.bs-fit .tile .status{font-size:8px!important;line-height:1.1!important;min-height:9px!important;white-space:normal!important;text-align:center}
+html.bs-fit .prodrow{gap:3px!important}
+html.bs-fit header{margin-bottom:3px!important}
+html.bs-fit h1{font-size:18px!important}
+html.bs-fit #lastChange{font-size:9px!important;margin-top:2px!important}
+html.bs-fit #reset,html.bs-fit #reportOpen{min-height:32px!important;padding:5px!important;margin-top:3px!important;font-size:12px!important}
+html.bs-fit #reportPanel{margin-top:3px!important}
