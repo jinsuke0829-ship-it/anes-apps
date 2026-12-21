@@ -1,7 +1,7 @@
 [
-  {"id":"last","name":"局所麻酔薬中毒トレーニング","guideline":"日本麻酔科学会 局所麻酔薬中毒への対応プラクティカルガイド（2017）","status":"試作","public":true},
-  {"id":"mh","name":"悪性高熱症トレーニング","guideline":"日本麻酔科学会 悪性高熱症管理ガイドライン（2025）","status":"試作","public":true},
+  {"id":"last","name":"局所麻酔薬中毒トレーニング","guideline":"日本麻酔科学会 局所麻酔薬中毒への対応プラクティカルガイド（2017）","status":"試作","public":true,"color":"#c6a6ff","bg":"#321252"},
+  {"id":"mh","name":"悪性高熱症トレーニング","guideline":"日本麻酔科学会 悪性高熱症管理ガイドライン（2025）","status":"試作","public":true,"color":"#ff8a5c","bg":"#522112"},
   {"id":"blood-stock","name":"Blood Stock","url":"https://blood-stock-manager.web.app","icon":"icons/blood-stock.png","guideline":"輸血在庫管理アプリ","status":"別サイトで開きます","public":true},
-  {"id":"ob-bleeding","name":"産科危機的出血トレーニング","guideline":"産科危機的出血への対応指針 2022","status":"作成中","public":false},
-  {"id":"bleeding","name":"危機的出血トレーニング","guideline":"危機的出血への対応ガイドライン（2025年4月改訂）","status":"作成中","public":false}
+  {"id":"ob-bleeding","name":"産科危機的出血トレーニング","guideline":"産科危機的出血への対応指針 2022","status":"作成中","public":false,"color":"#ff8fc4","bg":"#52122c"},
+  {"id":"bleeding","name":"危機的出血トレーニング","guideline":"危機的出血への対応ガイドライン（2025年4月改訂）","status":"作成中","public":false,"color":"#ff6b80","bg":"#570d19"}
 ]
