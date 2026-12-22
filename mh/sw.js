@@ -1,7 +1,7 @@
 // 版を変えたら VERSION を上げる（古いキャッシュが消える）
 // APP はアプリごとに変える。同じサイトの他のアプリのキャッシュは消さない
 const APP = 'mh';
-const VERSION = 'v9';
+const VERSION = 'v11';
 const CACHE = APP + '-' + VERSION;
 const FILES = ['./', './index.html', './core.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];

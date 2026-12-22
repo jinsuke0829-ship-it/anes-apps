@@ -112,11 +112,6 @@ th{color:var(--ink)}
 @media(hover:hover){.rep:hover{border-color:var(--acc)}}.rep:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.rep:active{transform:scale(.97)}
 [hidden]{display:none!important}
 .hrow{display:flex;align-items:center;gap:10px}.hrow h2{flex:1 1 auto}.hrow .rep{flex:none;min-height:40px;padding:4px 12px;font-size:13px}
-.dlg{position:fixed;inset:0;z-index:20;background:#000a;display:none;place-items:center;padding:16px}.dlg.on{display:grid}
-.dlg>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:460px;width:100%;box-shadow:0 20px 50px #000a}
-.dlg h3{margin:0 0 8px;font-size:20px}.dlg p{margin:0 0 10px;font-size:15px}
-.dlg .ctx{background:#28121b;border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mute)}
-.dlg a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:860px){.mon{position:sticky;top:0;z-index:2;padding:6px;border-radius:0 0 16px 16px;margin-inline:calc(-1*max(16px,4vw))}.brand,.knobs,.wl.sp,#pl{display:none}.wav{grid-template-rows:auto 1fr}canvas{height:34px}.bar{padding-top:3px}.num{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 10px}.num b{font-size:22px}.bpv b{font-size:17px}.scr{grid-template-columns:minmax(0,1fr);padding:6px 10px;gap:3px}.fb{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;border-radius:18px 18px 0 0;border-left:0;border-top:4px solid var(--ok);max-height:58vh;overflow:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px #0009}.fb.ng{border-top-color:var(--alarm)}.fb .acts{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.alarm.on{animation:none}}
 :root{--co2:#ffd84a;--tmp:#ff9a3c}
@@ -238,13 +233,6 @@ main{height:calc(100vh - var(--hh));height:calc(100dvh - var(--hh));padding-bloc
   <section class="card" id="card" aria-live="polite"></section>
 </main>
 
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
-  <h3 id="dlgT">問題を報告</h3>
-  <p>内容の誤り、分かりにくい表現、表示の不具合などを教えてください。報告は監修の参考にします。</p>
-  <p class="ctx" id="dlgCtx"></p>
-  <p id="dlgNo" class="src">報告フォームは準備中です。</p>
-  <div class="acts"><button class="btn ghost" id="dlgX">閉じる</button><a class="btn" id="dlgGo" href="#" target="_blank" rel="noopener">報告フォームを開く</a></div>
-</div></div>
 
 <footer>
   <h2>出典と確認状況</h2>
@@ -375,21 +363,15 @@ function reportCtx(){
   const st = stages[S.i];
   return `場面${S.i+1}「${st.title}」${S.answered?'（解答後）':''}`;
 }
+// 「問題を報告」を押したら、途中の画面を挟まずに報告フォームを直接開く（アプリ名と画面・場面をフォームに渡す）
 function openReport(){
   const ctx = APP_NAME + ' ' + reportCtx();
-  document.getElementById('dlgCtx').textContent = '報告する画面：' + ctx;
-  const go = document.getElementById('dlgGo'), no = document.getElementById('dlgNo');
-  if (REPORT.url){
-    const u = new URL(REPORT.url);
-    if (REPORT.entry){ u.searchParams.set('usp','pp_url'); u.searchParams.set(REPORT.entry, ctx); }
-    go.href = u.toString(); go.hidden = false; no.hidden = true;
-  } else { go.hidden = true; no.hidden = false; }
-  const d = document.getElementById('dlg'); d.classList.add('on');
-  document.getElementById('dlgX').focus();
+  if (!REPORT.url) return;
+  const u = new URL(REPORT.url);
+  if (REPORT.entry){ u.searchParams.set('usp','pp_url'); u.searchParams.set(REPORT.entry, ctx); }
+  const w = window.open(u.toString(), '_blank');
+  if (w) w.opener = null; else location.href = u.toString();   // 新しいタブが開けないときは同じタブで（途中経過は保存済み）
 }
-function closeReport(){ document.getElementById('dlg').classList.remove('on'); }
-document.getElementById('dlg').addEventListener('click', e=>{ if (e.target.id==='dlg'||e.target.id==='dlgX'||e.target.id==='dlgGo') closeReport(); });
-addEventListener('keydown', e=>{ if (e.key==='Escape') closeReport(); });
 
 
 /* ---------- モニター ---------- */
