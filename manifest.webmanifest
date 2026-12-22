@@ -1,0 +1,13 @@
+{
+  "name": "麻酔科トレーニング アプリ一覧",
+  "short_name": "アプリ一覧",
+  "start_url": "/anes-apps/",
+  "scope": "/anes-apps/",
+  "display": "standalone",
+  "background_color": "#123f52",
+  "theme_color": "#123f52",
+  "icons": [
+    { "src": "/anes-apps/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/anes-apps/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
