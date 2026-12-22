@@ -114,6 +114,87 @@ th{color:var(--ink)}
 .hrow{display:flex;align-items:center;gap:10px}.hrow h2{flex:1 1 auto}.hrow .rep{flex:none;min-height:40px;padding:4px 12px;font-size:13px}
 @media(max-width:860px){.mon{position:sticky;top:0;z-index:2;padding:6px;border-radius:0 0 16px 16px;margin-inline:calc(-1*max(16px,4vw))}.brand,.knobs,.wl.sp,#pl{display:none}.wav{grid-template-rows:auto 1fr}canvas{height:34px}.bar{padding-top:3px}.num{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 10px}.num b{font-size:22px}.bpv b{font-size:17px}.scr{grid-template-columns:minmax(0,1fr);padding:6px 10px;gap:3px}.fb{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;border-radius:18px 18px 0 0;border-left:0;border-top:4px solid var(--ok);max-height:58vh;overflow:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px #0009}.fb.ng{border-top-color:var(--alarm)}.fb .acts{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.alarm.on{animation:none}}
+
+/* ===== 一画面型（スクロールを減らす）：本文は内側でスクロール、ボタンは下に固定 ===== */
+:root{--hh:52px}
+header{height:var(--hh);padding-block:0;flex-wrap:nowrap;align-items:center;gap:12px}
+.home{flex:none;flex-basis:auto;min-height:44px}
+h1{font-size:clamp(18px,2.2vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header p{display:none}
+main{height:calc(100vh - var(--hh));height:calc(100dvh - var(--hh));padding-block:0 12px;grid-template-rows:minmax(0,1fr);align-items:start}
+.card{height:100%;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.cb{flex:1 1 auto;min-height:0;overflow-y:auto;padding:clamp(12px,2.2vw,22px) clamp(14px,2.4vw,24px) 12px}
+.cf{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:10px clamp(14px,2.4vw,24px) calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,#000)}
+.cf:empty{display:none}
+.cf .acts{display:contents}
+.cf .rep{order:-1;margin-left:0;margin-right:auto}
+.cf .btn.ghost{margin-left:0}
+.sd summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:32px;display:flex;align-items:center}
+.sd .story{margin:4px 0 0}
+.res{margin:0 0 8px;padding:6px 12px;border-radius:10px;font-size:18px;line-height:1.35;font-weight:900;background:#0f4a37;color:#d8ffe8;border-left:5px solid var(--ok)}
+.res.ng{background:#4a1820;color:#ffe3e6;border-left-color:#ffc2c8}
+.card .fb{position:static;max-height:none;overflow:visible;box-shadow:none;border-radius:12px;border-top:0;border-left:4px solid var(--ok);margin-top:10px;padding:10px 12px}
+.card .fb.ng{border-left-color:var(--alarm)}
+.done .q{font-size:14px;margin-bottom:6px}
+.card.done .opts{gap:4px;margin-top:8px}
+.card.done .fb{margin-top:0}
+.sd{margin:10px 0 0}
+.card.done .opts button{min-height:0;padding:5px 8px;font-size:13px;line-height:1.38;gap:7px}
+.done .opts .mk{width:18px;height:18px;font-size:12px;margin-top:1px}
+.done .opts .tag{font-size:12px}
+.done .opts small{font-size:12px;line-height:1.45;display:block;margin-top:2px;color:var(--mute)}
+@media(min-width:861px){.mon{top:0}}
+@media(max-width:860px){
+  :root{--hh:44px}
+  main{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-bottom:6px}
+  .hrow .rep{min-height:34px;padding:2px 10px;font-size:12px}
+  main{padding-inline:8px}
+  header{padding-inline:12px}
+  .mon{margin-inline:-8px}
+  .cb{padding:10px 12px 10px}
+  .cf{padding-inline:12px}
+  .res{font-size:16px;padding:4px 10px;margin-bottom:6px}
+  .card .fb{padding:8px 10px}
+  .card .fb p{line-height:1.5;margin-bottom:4px}
+  .card .fb .src{font-size:12px}
+  .cf{padding-block:8px calc(8px + env(safe-area-inset-bottom,0px))}
+  .big b{font-size:52px}
+  .rows{gap:3px;margin-top:4px}
+  .card{flex:1 1 auto;height:auto;width:100%}
+  .mon{position:static;flex:none;width:auto;padding:4px 6px;border-radius:0 0 14px 14px}
+  .scr{padding:4px 8px;gap:2px}
+  .wav{position:relative;display:block}
+  .wl.hr{position:absolute;top:0;left:0;font-size:10px;line-height:1}
+  canvas{height:22px}
+  .num{gap:2px 8px}
+  .num small{font-size:10px;margin-bottom:1px}
+  .num b{font-size:18px}
+  .bpv b{font-size:15px}
+  .bar{font-size:11px;padding-top:2px}
+  .cf .btn{flex:1 1 auto;min-height:46px;padding:8px 16px;font-size:15px}
+}
+@media(max-width:600px){
+  h2{font-size:19px;margin:0 0 6px}
+  .meta{font-size:12px;margin-bottom:0}
+  .story{font-size:14px;line-height:1.5;padding:7px 10px;margin-bottom:8px}
+  .q{font-size:14px;margin-bottom:6px}
+  .opts{gap:5px}
+  .opts button{font-size:14px;line-height:1.4;padding:7px 10px}
+  .intro ul{font-size:14px;line-height:1.5;margin:6px 0}
+  .warn{font-size:13px;padding:8px 10px;margin-top:8px}
+  .card .fb p{font-size:14px;line-height:1.55}
+  .rows li{font-size:13px}
+  .big{margin:2px 0 8px}
+}
+
+/* 波形：心電図は不整脈の場面だけ。SpO₂脈波は出さない（数値で示す） */
+#pl,.wl.sp{display:none!important}
+.mon.noecg #ecg,.mon.noecg .wl.hr{display:none}
+.mon.nowave .wav{display:none}
+.mon.nowave .scr{grid-template-columns:minmax(0,1fr)}
+.mon.nowave .num{grid-template-columns:repeat(4,auto);justify-content:space-between}
+@media(min-width:861px){.mon .wav{grid-template-rows:none;grid-auto-rows:auto;align-content:start}.wav:not(:has(#cap)) #ecg{height:150px}}
+@media(max-width:860px){.mon.noecg .wav{display:none}.mon .scr canvas#ecg{height:40px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -289,6 +370,34 @@ const $ = id => document.getElementById(id);
 const ecg = $('ecg'), pl = $('pl');
 let vit = {hr:72,sp:99,bp:'128/74',r:'sinus',al:false,lab:'洞調律'};
 const g = (x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+// 心電図：不整脈の場面だけ表示する。時間（秒）で形を作るので、心拍数が変わっても QRS などの幅は変わらない
+function beatShape(t, kind, rr){
+  if (t < -0.1 || t > 0.95) return 0;
+  const qt = 0.4*Math.sqrt(Math.min(rr||1, 1.5)), tp = 0.155 + qt - 0.07; // QT は心拍数で短くなる（RR の平方根に比例）
+  if (kind==='wide') return 0.07*g(t,0.06,0.022) + 0.72*g(t,0.23,0.042) - 0.55*g(t,0.32,0.04) - 0.28*g(t,0.56,0.07);
+  if (kind==='pvc') return 0.95*g(t,0.05,0.034) - 0.45*g(t,0.13,0.038) - 0.36*g(t,0.36,0.07);
+  const p = 0.1*g(t,0.06,0.022), qrs = -0.08*g(t,0.155,0.007) + 1.0*g(t,0.175,0.009) - 0.22*g(t,0.195,0.009);
+  return p + qrs + (kind==='peak' ? 0.62*g(t,tp,0.026) : 0.22*g(t,tp,0.05));
+}
+function ecgAt(s, v){
+  if (v.r==='vf') return 0.42*Math.sin(2*Math.PI*4.6*s)*(0.55+0.45*Math.sin(2*Math.PI*0.31*s)) + 0.2*Math.sin(2*Math.PI*6.7*s+1.3) + 0.12*Math.sin(2*Math.PI*2.9*s+0.4);
+  if (v.r==='flat') return 0;
+  const T = 60/(typeof v.hr==='number' && v.hr>0 ? v.hr : 60);
+  const kind = v.r==='wide' ? 'wide' : v.r==='peak' ? 'peak' : 'n';
+  let y = 0;
+  if (!/期外収縮/.test(v.lab||'')){ const k = Math.floor(s/T); for (let j=k-1;j<=k+1;j++) y += beatShape(s-j*T, kind, T); return y; }
+  // 心室性期外収縮：3拍ごとに早く出る（連結期 0.6拍）幅の広い拍と、そのあとの代償性休止
+  const C = 4*T, k = Math.floor(s/C);
+  for (let j=k-1;j<=k+1;j++) for (const [o,kd] of [[0,kind],[T,kind],[2*T,kind],[2.6*T,'pvc']]) y += beatShape(s-j*C-o, kd, T);
+  return y;
+}
+const isArr = v => !!v.r && v.r!=='sinus';
+function syncWave(){
+  const mon = document.querySelector('.mon'), arr = isArr(vit);
+  mon.classList.toggle('noecg', !arr);
+  mon.classList.toggle('nowave', !arr && !document.getElementById('cap'));
+}
+
 function ecgY(ph, r){
   if (r==='vf') return 0.35*Math.sin(ph*9.1)+0.25*Math.sin(ph*14.7+1)+0.15*Math.sin(ph*5.3+2);
   if (r==='flat') return 0;
@@ -307,10 +416,11 @@ function draw(now){
     const hr = typeof vit.hr==='number' ? vit.hr : 60;
     const beat = 60/hr, pxs = 110, tt = (now-t0)/1000;
     const noPulse = vit.r==='vf' || vit.sp==='--';
-    for (let i=0;i<=w;i+=2){
+    if (!w) continue;
+    for (let i=0;i<=w;i+=1){
       const s = tt - (w-i)/pxs;
       const ph = ((s/beat)%1+1)%1;
-      let y = fn==='e' ? (vit.r==='vf' ? ecgY(s*3, 'vf') : ecgY(ph, vit.r)) : (noPulse ? 0 : plY(ph));
+      let y = fn==='e' ? ecgAt(s, vit) : (noPulse ? 0 : plY(ph));
       const py = h*0.62 - y*h*0.5;
       i ? x.lineTo(i,py) : x.moveTo(i,py);
     }
@@ -319,7 +429,7 @@ function draw(now){
   if (!still) requestAnimationFrame(draw);
 }
 function setVitals(v, clk){
-  vit = v;
+  vit = v; syncWave();
   $('vhr').textContent = v.hr; $('vsp').textContent = v.sp; $('vbp').textContent = v.bp;
   $('rhy').textContent = v.lab; $('clk').textContent = 'T+' + clk;
   $('al').classList.toggle('on', v.al); $('led').classList.toggle('al', v.al);
@@ -351,7 +461,32 @@ function orderFor(i){
 const card = $('card');
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function render(){
+function render(){ render0(); shell(); }
+// 一画面型：カードの中身を「本文（内側でスクロール）」と「ボタン（下に固定）」に分ける。文章は変えない
+function shell(){
+  const key = S.phase + ':' + S.i + ':' + S.answered, keep = card.dataset.key === key ? (card.dataset.top|0) : 0;
+  const cb = document.createElement('div'), cf = document.createElement('div');
+  cb.className = 'cb'; cf.className = 'cf';
+  const acts = [...card.querySelectorAll('.acts')];
+  while (card.firstChild) cb.appendChild(card.firstChild);
+  acts.forEach(a => cf.appendChild(a));
+  card.append(cb, cf);
+  const done = S.phase==='play' && S.answered;
+  card.classList.toggle('done', done);
+  if (done){
+    const fb = cb.querySelector('.fb'), h = fb && fb.querySelector('h3'), hrow = cb.querySelector('.hrow'), st = cb.querySelector('.story');
+    if (h && hrow){ h.className = 'res' + (fb.classList.contains('ng') ? ' ng' : ''); hrow.after(h); }
+    // 並び：結果 → 解説・出典 → 選択肢の正誤 → 場面の状況と問い（タップで開く）
+    if (fb && h) h.after(fb);
+    const q = cb.querySelector('.q'), opts = cb.querySelector('.opts');
+    const d = document.createElement('details'); d.className = 'sd'; d.innerHTML = '<summary>場面の状況と問いを見る</summary>';
+    if (st) d.appendChild(st); if (q) d.appendChild(q);
+    if (opts) opts.after(d); else cb.appendChild(d);
+  }
+  card.dataset.key = key; cb.scrollTop = keep;
+  cb.addEventListener('scroll', () => { card.dataset.top = cb.scrollTop; }, {passive:true});
+}
+function render0(){
   if (S.phase==='intro') return intro();
   if (S.phase==='end') return end();
   const st = stages[S.i], q = st.q, multi = q.type==='multi', need = q.options.filter(o=>o.ok).length;
@@ -417,7 +552,7 @@ card.addEventListener('click', e=>{
   save(); render();
   const mon = document.querySelector('.mon');
   const top = getComputedStyle(mon).position==='sticky' && innerWidth<=860 ? mon.offsetHeight : 0;
-  if (['start','next','again'].includes(b.id)) scrollTo({top: card.getBoundingClientRect().top + scrollY - top - 8});
+  if (['start','next','again'].includes(b.id)) scrollTo({top: 0});
   const f = b.id==='go' ? card.querySelector('#next') : b.id==='next'||b.id==='start' ? card.querySelector('#ttl') : document.getElementById(b.id) || document.getElementById('o'+b.dataset.k);
   if (f) f.focus({preventScroll:true});
 });
