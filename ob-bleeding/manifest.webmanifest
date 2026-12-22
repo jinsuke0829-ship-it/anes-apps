@@ -1,0 +1,17 @@
+{
+  "name": "産科危機的出血トレーニング",
+  "short_name": "産科危機的出血トレ",
+  "description": "産科危機的出血への対応を、帝王切開中の場面ごとに学ぶ学習用トレーニング（産科危機的出血への対応指針 2022 準拠・学習用の試作）",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#52122c",
+  "theme_color": "#52122c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

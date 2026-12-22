@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>危機的出血トレーニング</title>
+<meta name="theme-color" content="#570d19">
+<meta name="description" content="危機的出血への対応を、手術室の場面ごとに選んで学ぶ学習用トレーニング。「危機的出血への対応ガイドライン」（2025年4月改訂）準拠。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="危機的出血トレ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="危機的出血トレーニング">
+<meta property="og:description" content="危機的出血への対応を、手術室の場面ごとに選んで学ぶ学習用トレーニング。「危機的出血への対応ガイドライン」（2025年4月改訂）準拠。">
+<meta property="og:image" content="https://jinsuke0829-ship-it.github.io/anes-apps/bleeding/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="claude:search" content="危機的出血への対応を、手術室の場面ごとに選択肢を選んで進める学習用シミュレーション。コマンダーの役割、赤血球製剤・新鮮凍結血漿・血小板の輸血、緊急時の適合血、フィブリノゲン補充、急速輸液・輸血装置、大量輸血の合併症を扱う。医療者向けの症例クイズ、救急対応ドリルの一種。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--acc:#ff6b80;--bg:#570d19;--drape:#701121;--ink:#f2f7f9;--mute:#d2a6ad;--case:#d5dadd;--case2:#b4bcc1;--screen:#04080a;--ecg:#3ff08a;--spo:#43d6ff;--bp:#ff5a68;--alarm:#ff3b4a;--ok:#3ff08a;--card:#36141a;--line:#6b3740}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(160deg,var(--drape),var(--bg) 60%);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header,main,footer{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{padding-block:22px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;font-weight:900;letter-spacing:.01em}
+header p{margin:0;color:var(--mute);font-size:15px}
+.home{flex-basis:100%;display:inline-flex;align-items:center;min-height:36px;color:var(--mute);font-size:14px;font-weight:700;text-decoration:none}
+.home:hover{color:var(--ink)}.home:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.acts a.btn{display:inline-flex;align-items:center;text-decoration:none}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start;padding-block:10px 28px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.mon{background:linear-gradient(180deg,var(--case),var(--case2));border-radius:22px;padding:14px 14px 18px;box-shadow:0 18px 40px #0007,inset 0 2px 0 #fff8,inset 0 -3px 0 #0002}
+@media(min-width:861px){.mon{position:sticky;top:16px}}
+.brand{display:flex;justify-content:space-between;align-items:center;color:#4a555c;font:700 13px "Chakra Petch",sans-serif;padding:0 6px 8px}
+.led{width:10px;height:10px;border-radius:50%;background:#3ff08a;box-shadow:0 0 8px #3ff08a}
+.led.al{background:var(--alarm);box-shadow:0 0 10px var(--alarm)}
+.scr{background:var(--screen);border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 3px #222a30,inset 0 0 30px #000;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:6px 10px;font-family:"Chakra Petch",sans-serif}
+.wav{display:grid;grid-template-rows:auto 1fr auto 1fr;gap:2px}
+.wl{font-size:13px;letter-spacing:.02em}
+canvas{width:100%;height:78px;display:block}
+.num{display:grid;gap:6px;align-content:start}
+.num div{line-height:1;font-variant-numeric:tabular-nums}#clk{font-variant-numeric:tabular-nums}
+.num small{display:block;font-size:13px;opacity:.85;margin-bottom:2px}
+.num b{font-size:40px;font-weight:700}
+.hr{color:var(--ecg)}.sp{color:var(--spo)}.bpv{color:var(--bp)}.bpv b{font-size:26px}
+.bar{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#cfd8dc;border-top:1px solid #1d272d;padding-top:6px}
+.alarm{color:var(--alarm);font-weight:700;visibility:hidden}
+.alarm.on{visibility:visible;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.knobs{display:flex;gap:10px;justify-content:flex-end;padding:10px 6px 0}
+.knobs i{width:26px;height:10px;border-radius:5px;background:#8a959b;box-shadow:inset 0 -2px 0 #0003}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:6px}
+.tt{font-family:"Chakra Petch",sans-serif;color:var(--ecg);font-weight:700}
+.prog{display:flex;gap:4px;flex:1 1 120px}
+.prog span{height:6px;flex:1;border-radius:3px;background:#5f2f37}
+.prog span.d{background:var(--acc)}.prog span.c{background:var(--ink)}
+h2:focus{outline:none}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+.story{background:#2a1014;border-radius:12px;padding:12px 14px;margin:0 0 16px;border:1px solid #53282f}
+.q{font-weight:700;margin:0 0 10px}
+.q em{font-style:normal;color:#310109;background:var(--acc);border-radius:999px;padding:1px 10px;font-size:14px;margin-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q em.full{background:var(--ok)}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opts button{width:100%;text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #753c45;background:#421920;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+@media(hover:hover){.opts button:hover:not(:disabled){border-color:var(--acc)}}
+.opts button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts button[aria-pressed=true]{border-color:var(--acc);background:#5d212b}
+.opts .mk{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #c36978;margin-top:2px;display:grid;place-items:center;font-size:14px;font-weight:900}
+.one .mk{border-radius:50%}
+.opts button[aria-pressed=true] .mk{background:var(--acc);border-color:var(--acc);color:#310109}
+.opts button.ok{border-color:var(--ok);background:#0f4a37}
+.opts button.ng{border-color:var(--alarm);background:#4a1820}
+.opts button.miss{border-color:var(--ok);border-style:dashed}/* 回答後の正誤表示（回答前の見た目は共通のまま） */.opts button.ng{border-color:#ffc2c8;box-shadow:inset 0 0 0 2px #ffc2c8;background:repeating-linear-gradient(135deg,#1e0609 0 9px,#2c0a10 9px 18px)}.opts button.ng .mk{background:#ff3b4a;border-color:#fff;color:#fff;font-size:0}.opts button.ng .mk::before{content:"\2715";font-size:13px;line-height:1}.opts button.ng .tag{background:#fff;color:#a8000f;padding:2px 9px;border-radius:999px;font-weight:900}.opts button.ng .tag::before{content:"\2715\00a0"}.opts button.ok{box-shadow:inset 0 0 0 1px var(--ok)}.opts button.ok .mk{background:var(--ok);border-color:var(--ok);color:#04250f}.opts button.ok .tag{background:var(--ok);color:#04250f;padding:2px 9px;border-radius:999px;font-weight:900}.opts button.ok .tag::before{content:"\2713\00a0"}.opts button.miss .tag{color:var(--ok);border:1.5px dashed var(--ok);padding:1px 8px;border-radius:999px}
+.opts button:disabled{cursor:default;opacity:1}
+.opts .tx{flex:1 1 auto;text-wrap:pretty}
+.opts .tag{flex:none;margin-left:4px;font-size:13px;font-weight:700;white-space:nowrap;align-self:center}
+.acts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}.intro .acts{justify-content:center}
+.btn{min-height:48px;transition-property:transform,opacity,background-color;transition-duration:150ms;transition-timing-function:ease-out;padding:10px 22px;border-radius:999px;border:0;background:var(--ink);color:#390810;font:700 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.btn:active:not(:disabled),.opts button:active:not(:disabled){transform:scale(.97)}
+.opts button{transition-property:transform,border-color,background-color;transition-duration:150ms;transition-timing-function:ease-out}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--mute);margin-left:8px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;background:#2a1014;border-left:4px solid var(--ok)}
+.fb.ng{border-left-color:var(--alarm)}
+.fb h3{margin:0 0 6px;font-size:18px}
+.fb p{margin:0 0 6px}
+.src{font-size:13px;color:var(--mute)}
+.big{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.big b{font:700 clamp(64px,10vw,96px)/1 "Chakra Petch",sans-serif;color:var(--acc)}
+.rows{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;font-size:15px}
+.rows .tr{height:8px;background:#5f2f37;border-radius:4px;overflow:hidden}
+.rows .tr i{display:block;height:100%;background:var(--acc)}
+.rows .s{text-align:right;font-family:"Chakra Petch",sans-serif}
+.intro ul{padding-left:1.2em;margin:8px 0}
+.warn{font-size:14px;color:#ffd1d5;background:#3a1a22;border-radius:10px;padding:10px 12px;margin-top:14px}
+footer{padding-block:8px 40px;color:var(--mute);font-size:14px}
+footer h2{font-size:20px;color:var(--ink);margin:18px 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink)}
+.st{color:#ffb4bb}.st.ok{color:var(--ok)}
+@media(max-width:600px){header{padding-block:10px 6px}h1{font-size:24px}header p{display:none}main{padding-top:4px;gap:12px}.card{padding:14px 14px 16px;border-radius:16px}h2{font-size:21px;margin:0 0 6px}.story{font-size:15px;line-height:1.55;padding:8px 11px;margin-bottom:10px}.q{font-size:15px;margin-bottom:8px}.opts{gap:6px}.opts button{min-height:44px;padding:8px 11px;font-size:15px;line-height:1.45}.opts .mk{width:20px;height:20px;margin-top:1px}.meta{margin-bottom:2px;font-size:13px}.acts{margin-top:10px}.fb h3{font-size:17px}.fb p{font-size:15px;line-height:1.6}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}}
+.rep{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid #c36978;background:transparent;color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;margin-left:auto;transition-property:transform,border-color;transition-duration:150ms}
+@media(hover:hover){.rep:hover{border-color:var(--acc)}}.rep:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.rep:active{transform:scale(.97)}
+[hidden]{display:none!important}
+.hrow{display:flex;align-items:center;gap:10px}.hrow h2{flex:1 1 auto}.hrow .rep{flex:none;min-height:40px;padding:4px 12px;font-size:13px}
+.dlg{position:fixed;inset:0;z-index:20;background:#000a;display:none;place-items:center;padding:16px}.dlg.on{display:grid}
+.dlg>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:460px;width:100%;box-shadow:0 20px 50px #000a}
+.dlg h3{margin:0 0 8px;font-size:20px}.dlg p{margin:0 0 10px;font-size:15px}
+.dlg .ctx{background:#2a1014;border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mute)}
+.dlg a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:860px){.mon{position:sticky;top:0;z-index:2;padding:6px;border-radius:0 0 16px 16px;margin-inline:calc(-1*max(16px,4vw))}.brand,.knobs,.wl.sp,#pl{display:none}.wav{grid-template-rows:auto 1fr}canvas{height:34px}.bar{padding-top:3px}.num{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 10px}.num b{font-size:22px}.bpv b{font-size:17px}.scr{grid-template-columns:minmax(0,1fr);padding:6px 10px;gap:3px}.fb{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;border-radius:18px 18px 0 0;border-left:0;border-top:4px solid var(--ok);max-height:58vh;overflow:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px #0009}.fb.ng{border-top-color:var(--alarm)}.fb .acts{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.alarm.on{animation:none}}
+:root{--co2:#ffd84a;--tmp:#ff9a3c}
+.co{color:var(--co2)}.tp{color:var(--tmp)}
+.num b{font-size:34px}
+@media(max-width:860px){.wl.co,#cap{display:none}.num{grid-template-columns:repeat(4,auto)}.num b{font-size:21px}.bpv b{font-size:15px}}
+
+/* ===== 一画面型（スクロールを減らす）：本文は内側でスクロール、ボタンは下に固定 ===== */
+:root{--hh:52px}
+header{height:var(--hh);padding-block:0;flex-wrap:nowrap;align-items:center;gap:12px}
+.home{flex:none;flex-basis:auto;min-height:44px}
+h1{font-size:clamp(18px,2.2vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header p{display:none}
+main{height:calc(100vh - var(--hh));height:calc(100dvh - var(--hh));padding-block:0 12px;grid-template-rows:minmax(0,1fr);align-items:start}
+.card{height:100%;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.cb{flex:1 1 auto;min-height:0;overflow-y:auto;padding:clamp(12px,2.2vw,22px) clamp(14px,2.4vw,24px) 12px}
+.cf{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:10px clamp(14px,2.4vw,24px) calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,#000)}
+.cf:empty{display:none}
+.cf .acts{display:contents}
+.cf .rep{order:-1;margin-left:0;margin-right:auto}
+.cf .btn.ghost{margin-left:0}
+.sd summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:32px;display:flex;align-items:center}
+.sd .story{margin:4px 0 0}
+.res{margin:0 0 8px;padding:6px 12px;border-radius:10px;font-size:18px;line-height:1.35;font-weight:900;background:#0f4a37;color:#d8ffe8;border-left:5px solid var(--ok)}
+.res.ng{background:#4a1820;color:#ffe3e6;border-left-color:#ffc2c8}
+.card .fb{position:static;max-height:none;overflow:visible;box-shadow:none;border-radius:12px;border-top:0;border-left:4px solid var(--ok);margin-top:10px;padding:10px 12px}
+.card .fb.ng{border-left-color:var(--alarm)}
+.done .q{font-size:14px;margin-bottom:6px}
+.card.done .opts{gap:4px;margin-top:8px}
+.card.done .fb{margin-top:0}
+.sd{margin:10px 0 0}
+.card.done .opts button{min-height:0;padding:5px 8px;font-size:13px;line-height:1.38;gap:7px}
+.done .opts .mk{width:18px;height:18px;font-size:12px;margin-top:1px}
+.done .opts .tag{font-size:12px}
+.done .opts small{font-size:12px;line-height:1.45;display:block;margin-top:2px;color:var(--mute)}
+@media(min-width:861px){.mon{top:0}}
+@media(max-width:860px){
+  :root{--hh:44px}
+  main{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-bottom:6px}
+  .hrow .rep{min-height:34px;padding:2px 10px;font-size:12px}
+  main{padding-inline:8px}
+  header{padding-inline:12px}
+  .mon{margin-inline:-8px}
+  .cb{padding:10px 12px 10px}
+  .cf{padding-inline:12px}
+  .res{font-size:16px;padding:4px 10px;margin-bottom:6px}
+  .card .fb{padding:8px 10px}
+  .card .fb p{line-height:1.5;margin-bottom:4px}
+  .card .fb .src{font-size:12px}
+  .cf{padding-block:8px calc(8px + env(safe-area-inset-bottom,0px))}
+  .big b{font-size:52px}
+  .rows{gap:3px;margin-top:4px}
+  .card{flex:1 1 auto;height:auto;width:100%}
+  .mon{position:static;flex:none;width:auto;padding:4px 6px;border-radius:0 0 14px 14px}
+  .scr{padding:4px 8px;gap:2px}
+  .wav{position:relative;display:block}
+  .wl.hr{position:absolute;top:0;left:0;font-size:10px;line-height:1}
+  canvas{height:22px}
+  .num{gap:2px 8px}
+  .num small{font-size:10px;margin-bottom:1px}
+  .num b{font-size:18px}
+  .bpv b{font-size:15px}
+  .bar{font-size:11px;padding-top:2px}
+  .cf .btn{flex:1 1 auto;min-height:46px;padding:8px 16px;font-size:15px}
+}
+@media(max-width:600px){
+  h2{font-size:19px;margin:0 0 6px}
+  .meta{font-size:12px;margin-bottom:0}
+  .story{font-size:14px;line-height:1.5;padding:7px 10px;margin-bottom:8px}
+  .q{font-size:14px;margin-bottom:6px}
+  .opts{gap:5px}
+  .opts button{font-size:14px;line-height:1.4;padding:7px 10px}
+  .intro ul{font-size:14px;line-height:1.5;margin:6px 0}
+  .warn{font-size:13px;padding:8px 10px;margin-top:8px}
+  .card .fb p{font-size:14px;line-height:1.55}
+  .rows li{font-size:13px}
+  .big{margin:2px 0 8px}
+}
+
+/* 波形：心電図は不整脈の場面だけ。SpO₂脈波は出さない（数値で示す） */
+#pl,.wl.sp{display:none!important}
+.mon.noecg #ecg,.mon.noecg .wl.hr{display:none}
+.mon.nowave .wav{display:none}
+.mon.nowave .scr{grid-template-columns:minmax(0,1fr)}
+.mon.nowave .num{grid-template-columns:repeat(4,auto);justify-content:space-between}
+@media(min-width:861px){.mon .wav{grid-template-rows:none;grid-auto-rows:auto;align-content:start}.wav:not(:has(#cap)) #ecg{height:150px}}
+@media(max-width:860px){.mon.noecg .wav{display:none}.mon .scr canvas#ecg{height:40px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <a class="home" href="https://jinsuke0829-ship-it.github.io/anes-apps/">‹ アプリ一覧</a>
+  <h1>危機的出血トレーニング</h1>
+  <p>危機的出血に、手術室で正しく動けるか。</p>
+</header>
+
+<main>
+  <section class="mon" aria-label="患者モニター">
+    <div class="brand"><span>OR MONITOR</span><span class="led" id="led"></span></div>
+    <div class="scr">
+      <div class="wav">
+        <span class="wl hr">II　心電図</span>
+        <canvas id="ecg" aria-hidden="true"></canvas>
+        <span class="wl sp">SpO₂ 脈波</span>
+        <canvas id="pl" aria-hidden="true"></canvas>
+      </div>
+      <div class="num">
+        <div class="hr"><small>HR</small><b id="vhr">84</b></div>
+        <div class="sp"><small>SpO₂ %</small><b id="vsp">99</b></div>
+        <div class="tp"><small>出血量 mL</small><b id="vebl">0</b></div>
+        <div class="bpv"><small>BP mmHg</small><b id="vbp">118/70</b></div>
+      </div>
+      <div class="bar"><span id="rhy">洞調律</span><span class="alarm" id="al">ALARM</span><span id="clk">術前</span></div>
+    </div>
+    <div class="knobs"><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+  <h3 id="dlgT">問題を報告</h3>
+  <p>内容の誤り、分かりにくい表現、表示の不具合などを教えてください。報告は監修の参考にします。</p>
+  <p class="ctx" id="dlgCtx"></p>
+  <p id="dlgNo" class="src">報告フォームは準備中です。</p>
+  <div class="acts"><button class="btn ghost" id="dlgX">閉じる</button><a class="btn" id="dlgGo" href="#" target="_blank" rel="noopener">報告フォームを開く</a></div>
+</div></div>
+
+<footer>
+  <h2>出典と確認状況</h2>
+  <p>このトレーニングは、日本麻酔科学会・日本輸血・細胞治療学会「危機的出血への対応ガイドライン」（2007年4月策定、2025年4月改訂）とその対応フローチャートを基準に作った学習用の試作です。ページ番号はガイドライン本文の下に印刷された番号です（フローチャートにはページ番号がありません）。実際の患者の診療判断には使わないでください。内容はガイドラインの図や文章を写したものではなく、推奨内容をもとに場面として作り直しています。</p>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr id="lhead"></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table>
+  </div>
+</footer>
+
+<script src="core.js"></script>
+<script>
+{
+const C = window.CBCore;
+const W = 50; // 症例患者の体重 kg
+const D = C.fibDose(W);
+const BT = 'A'; // 症例患者の血液型
+const X = C.compatible(BT);
+const GL = '危機的出血への対応ガイドライン（2025年4月改訂）';
+const FC = GL.replace('（2025年4月改訂）','') + ' 対応フローチャート';
+
+const stages = [
+  { t:'0:14', title:'指揮系統の確立', v:{hr:134,sp:95,bp:'82/44',ebl:2700,al:true,lab:'洞性頻脈'},
+    story:'産科危機的出血を宣言した直後。施設の取り決めにより、担当麻酔科医のあなたがコマンダーになった。',
+    q:{type:'multi',text:'コマンダーとして行うことを選んでください。',options:[
+      {t:'マンパワーを招集し、輸血管理部門と臨床検査部門に「非常事態発生」を伝える',ok:true},
+      {t:'止血状況、血行動態、検査データ、血液製剤の供給体制を総合的に評価する',ok:true},
+      {t:'手術継続の可否や術式変更（IVRを含む）を術者と協議し、多職種と情報を共有する',ok:true},
+      {t:'コマンダーは術者に限られるので、術者に任せる',ok:false,why:'コマンダーは担当麻酔科医師、麻酔科上級医師、担当科上級医師などが担当する'},
+      {t:'血液センターの供給状況は輸血部門に任せ、コマンダーは把握しなくてよい',ok:false}]},
+    ex:'危機的出血が発生したら、統括指揮者（コマンダー）を決め、非常事態発生を宣言する（マンパワーの招集、輸血管理部門・臨床検査部門へ「非常事態発生」の連絡）。コマンダーは担当麻酔科医師、麻酔科上級医師、担当科上級医師などが務める。止血状況、血行動態、検査データ、血液製剤の供給体制などを総合的に評価し、手術継続の可否・術式変更（IVRも含め）を術者と協議し、多職種と情報を共有する。',
+    src:[GL+' p.2', FC] },
+
+  { t:'0:15', title:'麻酔科医の仕事', v:{hr:136,sp:95,bp:'80/42',ebl:2800,al:true,lab:'洞性頻脈'},
+    story:'人が集まってきた。麻酔科医として、患者の管理を進める。',
+    q:{type:'multi',text:'行うことを選んでください。',options:[
+      {t:'できるだけ太いカテーテルで、末梢静脈または中心静脈を確保する',ok:true},
+      {t:'観血的動脈圧などで循環をモニタリングする',ok:true},
+      {t:'血液ガス、電解質、血算、凝固検査を測り、交差適合試験用の検体も採る',ok:true},
+      {t:'検査は止血が終わってから、まとめて行う',ok:false},
+      {t:'記録は落ち着いてから書けばよいので、今は記録しない',ok:false,why:'フローチャートでは、麻酔科医師の役割に記録が含まれている'}]},
+    ex:'フローチャートの麻酔科医師の役割：術者との対話（術野・出血部位、手術の進行状況の確認など）、マンパワーの確保、麻酔科責任医師への連絡、血液製剤の院内在庫の確認と確保、静脈路の確保（できるだけ太いカテーテルで末梢静脈または中心静脈）、輸液・輸血・薬物治療、循環モニタリング（観血的動脈圧、中心静脈圧、経食道心エコーなど）、検査（血液ガス、電解質、血算、凝固検査〔APTT、PT、フィブリノゲン値、血液粘弾性検査など〕、交差適合試験用の血液検体の採取など）、記録、低体温などの合併症対策。',
+    src:[FC+'（麻酔科医師の欄、注1・3・4）'] },
+
+  { t:'0:17', title:'赤血球製剤', v:{hr:138,sp:94,bp:'78/42',ebl:3000,al:true,lab:'洞性頻脈'},
+    story:'血液型はA型と確定している。交差適合試験の済んだ赤血球製剤は、まだ準備できていない。輸血は急を要する。',
+    q:{type:'multi',text:'使ってよい赤血球製剤を選んでください。',options:[
+      {t:'交差適合試験を省略した、A型（ABO同型）の赤血球製剤',ok:true},
+      {t:'交差適合試験を省略した、O型の赤血球製剤',ok:true},
+      {t:'交差適合試験が済むまで輸血を待ち、晶質液だけで血圧を保つ',ok:false},
+      {t:'B型の赤血球製剤',ok:false,why:`A型の患者に使える赤血球製剤は ${X.rbc.join('＞')}`}]},
+    ex:`危機的出血では、緊急度に応じて交差適合試験の省略や異型適合血の使用をためらわず、救命を最優先する。出血早期には晶質液だけでなく膠質液も使ってバイタルサインの維持に努める。投与が急迫している場合、血液型が確定している患者には、交差適合試験を省略したABO同型またはO型の赤血球製剤を使う。どちらを優先するかは、あらかじめ院内で取り決めておくことが望ましい。フローチャートでも、「ABO同型・交差適合試験省略」と「異型適合血」の順位は各施設の取り決めに従い、できれば2名以上の医師（麻酔科医と術者など）の合意で行って経緯を診療録に記載する。A型の患者に使える赤血球製剤は ${X.rbc.join('＞')}。参考：赤血球製剤2単位（280 mL）を体重60 kgの患者に輸血すると、直後にHbは1.3 g/dL程度増えると見込まれる（原典は60 kgでの目安）。`,
+    src:[GL+' p.3', FC+'（注7、緊急時の適合血の選択）'] },
+
+  { t:'0:20', title:'新鮮凍結血漿', v:{hr:136,sp:95,bp:'80/44',ebl:3300,al:true,lab:'洞性頻脈'},
+    story:'赤血球製剤の輸血を始めた。続いて、凝固因子の補充を考える。',
+    q:{type:'multi',text:'正しいものを選んでください。',options:[
+      {t:'赤血球製剤と新鮮凍結血漿の比（RBC：FFP）は、1：1（もしくはそれ以上）にする',ok:true},
+      {t:'新鮮凍結血漿と血小板製剤は、交差適合試験を省略できる',ok:true},
+      {t:'新鮮凍結血漿は、赤血球製剤の半分以下の量にとどめる',ok:false},
+      {t:'新鮮凍結血漿は、交差適合試験が済んでから投与する',ok:false}]},
+    ex:'危機的出血では、RBC：FFP比を1：1（もしくはそれ以上）にすることが推奨されている。新鮮凍結血漿は複合型凝固異常に対する止血に使う。投与指標にはPT、APTT、フィブリノゲン値などが用いられるが、どの検査値も投与のきっかけとしては十分ではない。ただ、ほかに有用な指標がないため、出血中にこれらが悪化したら新鮮凍結血漿の投与を考える。新鮮凍結血漿4単位（480 mL）にはフィブリノゲンが0.8〜1 g程度含まれる。大量輸血プロトコール（MTP）の基本はRBC：FFP：血小板＝1：1：1が目安。「大量出血症例に対する血液製剤の適正な使用のガイドライン」では、MTPは外傷領域で強く、産科手術などでは弱く推奨されている。新鮮凍結血漿と血小板製剤は交差適合試験を省略できる。',
+    src:[GL+' p.3, p.5', FC+'（注6）'] },
+
+  { t:'0:22', title:'適合血の選択', v:{hr:134,sp:95,bp:'82/46',ebl:3500,al:true,lab:'洞性頻脈'},
+    story:'輸血部門から連絡があった。A型の新鮮凍結血漿の在庫が足りない。',
+    q:{type:'single',text:'A型の患者に、次に選ぶ新鮮凍結血漿は？',options:[
+      {t:`${X.ffpPc[1]}型の新鮮凍結血漿`,ok:true},
+      {t:'O型の新鮮凍結血漿',ok:false},
+      {t:`${X.ffpPc[2]}型の新鮮凍結血漿`,ok:false,why:`使えるが、優先順位は${X.ffpPc.join('＞')}で、次はAB型`},
+      {t:'A型の在庫が届くまで、新鮮凍結血漿は待つ',ok:false}]},
+    ex:`《緊急時の適合血の選択》：A型の患者では、赤血球製剤は ${X.rbc.join('＞')}、新鮮凍結血漿と血小板製剤は ${X.ffpPc.join('＞')}。O型の新鮮凍結血漿はA型の患者には使えない。ABO同型血が不足する場合はABO異型適合血を使う。血液型が不明のときは、赤血球製剤はO型、新鮮凍結血漿・血小板製剤はAB型。`,
+    src:[FC+'（緊急時の適合血の選択）', GL+' p.5'] },
+
+  { t:'0:25', title:'フィブリノゲンの補充', v:{hr:132,sp:95,bp:'84/46',ebl:3700,al:true,lab:'洞性頻脈'},
+    story:`検査の結果、フィブリノゲンは110 mg/dL。この施設では、クリオプレシピテートを院内で作製している。患者の体重は${W} kg。`,
+    q:{type:'multi',text:'フィブリノゲンの補充について、正しいものを選んでください。',options:[
+      {t:`乾燥人フィブリノゲン製剤の初回投与の目安は50 mg/kg程度（この患者で${D.fibG} g）`,ok:true},
+      {t:`クリオプレシピテートは3〜5バッグ（3〜4 mL/kg、この患者で${D.cryoMinMl}〜${D.cryoMaxMl} mL）程度から始める`,ok:true},
+      {t:'投与したあとにフィブリノゲン値を再検査して、効果を判定する',ok:true},
+      {t:'乾燥人フィブリノゲン製剤は、産科危機的出血では適応外である',ok:false,why:'出血に伴う後天性低フィブリノゲン血症で適応があるのは、産科危機的出血だけ（2025年1月現在）'},
+      {t:'危機的出血でも、3 gの乾燥人フィブリノゲン製剤で必ず100 mg/dL上がる',ok:false}]},
+    ex:`フィブリノゲンは大量出血時に消費や希釈で早期に低下する。危機的出血では、新鮮凍結血漿だけでなく乾燥人フィブリノゲン製剤やクリオプレシピテートの使用も考える。乾燥人フィブリノゲン製剤の初回投与の目安は50 mg/kg程度（${W} kgで${D.fibG} g）。通常3 gで100 mg/dL程度の上昇が期待されるが、危機的出血時は生体利用率が下がるため、投与後にもフィブリノゲン値を再検査して効果を判定する。投与前にはフィブリノゲン値の測定か、血液粘弾性検査などのPOCテストを行う。出血に伴う後天性低フィブリノゲン血症への投与は、産科危機的出血以外は適応外（2025年1月現在）。クリオプレシピテートは作製体制のある施設で考慮し、3〜5バッグ（3〜4 mL/kg、${W} kgで${D.cryoMinMl}〜${D.cryoMaxMl} mL）程度から始める。新鮮凍結血漿4単位（480 mL）から作ったクリオプレシピテートのフィブリノゲンは0.6〜0.8 g程度。交差適合試験は不要。`,
+    src:[GL+' p.2, p.4', FC+'（注8）'] },
+
+  { t:'0:30', title:'血小板', v:{hr:128,sp:96,bp:'86/48',ebl:3900,al:true,lab:'洞性頻脈'},
+    story:'止血処置が続いている。血小板数は4.2万/µL。',
+    q:{type:'single',text:'正しいものは？',options:[
+      {t:'止血と並行して、血小板数を5万/µL以上に保つように血小板輸血を行う',ok:true},
+      {t:'血小板製剤は、急速輸液・輸血装置で加温して投与する',ok:false},
+      {t:'血小板数が1万/µLを下回るまでは、血小板輸血を行わない',ok:false},
+      {t:'血小板製剤は、交差適合試験が済むまで投与できない',ok:false}]},
+    ex:'止血困難な状態が続き、血小板減少を認める場合は、止血と並行して血小板数を5万/µL以上に維持するように血小板輸血を行う（「血液製剤の使用指針」の推奨）。参考：血小板製剤10単位（200 mL）を体重60 kgの患者に輸血すると、血小板数は3万/µL程度上がると見込まれる（原典は60 kgでの目安）。血小板製剤は交差適合試験を省略できる。急速輸液・輸血装置は、血小板製剤とクリオプレシピテートの加温には使わない。',
+    src:[GL+' p.3, p.7, p.8', FC+'（注6）'] },
+
+  { t:'0:32', title:'急速輸液・輸血装置', v:{hr:126,sp:96,bp:'88/50',ebl:4000,al:true,lab:'洞性頻脈'},
+    story:'臨床工学技士が、加圧式の急速輸液・輸血装置を準備した。',
+    q:{type:'multi',text:'加圧式の装置の使い方として正しいものを選んでください。',options:[
+      {t:'投与の前に、輸液・輸血バッグから空気をすべて抜く',ok:true},
+      {t:'加温回路と静脈路の間に気泡を見つけたら、送液しない',ok:true},
+      {t:'血小板製剤やクリオプレシピテートの加温には使わない',ok:true},
+      {t:'回収式自己血も、この装置で加温して投与する',ok:false,why:'回収式自己血は血液用バッグ内に空気が含まれているため使用しない'},
+      {t:'流量は装置が表示するので、目で確かめなくてよい',ok:false,why:'加圧式は流量のモニタリングができず、ローラークランプで手動調節する'}]},
+    ex:'加圧式は、血液・輸液バッグを加圧チャンバー内で280〜300 mmHgまで加圧して送る。一体型回路で緊急時にすぐ準備でき、循環水による湿式加温。流量はローラークランプで手動調節し、流量のモニタリングはできない。使う前に加温回路内を蒸留水または精製水で満たし、輸液・輸血回路内への漏れがないことを確かめる。ガスベントフィルタで除ききれなかった空気が患者に入るおそれがあるので、投与前にバッグの空気をすべて除く。加温回路と静脈路の間に気泡があれば送液しない。回収式自己血、血小板製剤、クリオプレシピテートには使わない。',
+    src:[GL+' p.7'] },
+
+  { t:'0:40', title:'大量輸血の合併症', v:{hr:118,sp:96,bp:'92/52',ebl:4300,al:true,lab:'洞性頻脈'},
+    story:'輸血が進んだ。血液ガスでイオン化カルシウムが低く、カリウムは高め。体温は35.4 ℃まで下がった。',
+    q:{type:'multi',text:'正しいものを選んでください。',options:[
+      {t:'低カルシウム血症は血液製剤中のクエン酸で起こる。電解質を補正する（カルシウム製剤の投与など）',ok:true},
+      {t:'輸液・輸血加温装置や温風対流式の加温ブランケットで、低体温を防ぐ',ok:true},
+      {t:'高カリウム血症は、赤血球製剤の急速・大量投与やポンピングによる血球破壊で起こる',ok:true},
+      {t:'低体温は輸血とは関係ないので、手術が終わってから対応する',ok:false,why:'低体温は輸血用血液製剤の不十分な加温によって生じる'},
+      {t:'赤血球製剤や等張アルブミン製剤を大量に入れても、凝固障害は起こらない',ok:false,why:'大量投与で希釈性凝固障害（凝固因子・血小板数の減少）が起こる'}]},
+    ex:'大量輸血に伴う主な急性合併症は、希釈性凝固障害（赤血球製剤や等張アルブミン製剤の大量投与による）、低体温（輸血用血液製剤の不十分な加温による）、電解質異常。高カリウム血症は主に赤血球製剤の急速または大量投与で起こり、ポンピングによる血球破壊も原因になる。低カルシウム血症は、血液製剤中のクエン酸が患者血中のイオン化カルシウムをキレートして起こる。フローチャートでは、薬物治療にカルシウム製剤などを挙げ、合併症対策として輸液・輸血加温装置、温風対流式加温ブランケット、電解質・アシドーシスの補正を挙げている。自己血回収装置で赤血球製剤を洗浄・再パックしてから投与すると、血清カリウム値の上昇を軽くできる可能性がある。',
+    src:[GL+' p.5, p.6', FC+'（注2・5）'] },
+
+  { t:'0:45', title:'血圧が上がらない', v:{hr:128,sp:94,bp:'70/40',ebl:4400,al:true,lab:'洞性頻脈'},
+    story:'出血量に見合う量を輸血しているのに、血圧が上がらない。体はドレープに覆われていて、皮膚はほとんど見えない。',
+    q:{type:'single',text:'まず何を考えますか？',options:[
+      {t:'アレルギー反応（アナフィラキシーなど）を疑う',ok:true},
+      {t:'皮膚に発疹が見えないので、アナフィラキシーは否定できる',ok:false},
+      {t:'輸血が足りないだけなので、同じペースで輸血を続けて様子をみる',ok:false},
+      {t:'輸血反応は輸血が終わったあとにしか起こらないので、今は考えなくてよい',ok:false}]},
+    ex:'出血量に応じて輸血しても循環虚脱が長引く場合は、アレルギー反応を疑う。手術中はドレープで全身の皮膚粘膜症状が見えにくく、皮膚粘膜症状のないアナフィラキシーも約30%あると報告されている。輸血中や輸血後には急性呼吸不全にも注意し、TRALI（血漿成分の多い新鮮凍結血漿・血小板製剤で多い）やTACO（赤血球製剤で多い）の鑑別が必要なことがある。',
+    src:[GL+' p.6'] },
+
+  { t:'1:20', title:'止血のあと', v:{hr:96,sp:98,bp:'108/62',ebl:4600,al:false,lab:'洞調律'},
+    story:'止血処置で出血はおさまり、血行動態も安定してきた。',
+    q:{type:'multi',text:'このあとの対応で正しいものを選んでください。',options:[
+      {t:'止血の完了と血行動態の安定を確かめたら、非常事態宣言を解除する',ok:true},
+      {t:'出血がコントロールされて血行動態が安定したら、不必要な輸血は避ける',ok:true},
+      {t:'交差適合試験を省略して輸血したので、遅発性溶血性反応に注意する',ok:true},
+      {t:'安定したあとも、同じ比率とペースで輸血を続ける',ok:false},
+      {t:'異型適合輸血のあとで同型血に戻すときは、最初に採った検体で交差適合試験をすればよい',ok:false,why:'「新たに採取した患者血液検体」を用いた交差適合試験で適合を確かめる'}]},
+    ex:'フローチャートでは、止血が完了し血行動態が安定したら非常事態宣言を解除し、予定手術または縮小手術とする。止血できなければ手術を中止してパッキング下に仮閉創し、血行動態・凝固系・体温・酸塩基平衡などを改善して安定化したあとに再手術する。出血がコントロールされ血行動態が安定したあとは不必要な輸血を避ける。交差適合試験を省略した場合は遅発性溶血性反応に注意する。ABO異型適合輸血のあとにABO同型血へ変更するときは、「新たに採取した患者血液検体」を用いた交差適合試験（生理食塩液法による主試験）で適合を確かめた製剤を使う。',
+    src:[FC, GL+' p.5, p.6'] }
+];
+
+const ledger = [
+  ['指揮系統','コマンダーを決め、非常事態発生を宣言（マンパワー招集、輸血管理部門・臨床検査部門へ連絡）。総合評価し術者と協議','p.2、フローチャート','コマンダーは担当麻酔科医師・麻酔科上級医師・担当科上級医師など'],
+  ['麻酔科医の役割','太いカテーテルで静脈路、循環モニタリング、検査（血ガス・電解質・血算・凝固・交差適合試験用検体）、記録、合併症対策','フローチャート（注1・3・4）','—'],
+  ['赤血球製剤','急迫時は交差適合試験を省略したABO同型またはO型','p.3、フローチャート（注7）','優先順位は院内で取り決め。2単位で60 kgならHb約1.3 g/dL上昇'],
+  ['新鮮凍結血漿','RBC：FFP比 1：1（もしくはそれ以上）。FFP・血小板は交差適合試験を省略可','p.3, p.5、フローチャート（注6）','FFP 4単位にフィブリノゲン0.8〜1 g'],
+  ['緊急時の適合血','A型：赤血球 A＞O、FFP・血小板 A＞AB＞B','フローチャート','不明：赤血球 O、FFP・血小板 AB'],
+  ['フィブリノゲン','乾燥人フィブリノゲン製剤 初回50 mg/kg程度。クリオ3〜5バッグ（3〜4 mL/kg）から。投与後に再検査','p.2, p.4、フローチャート（注8）','後天性低フィブリノゲン血症への製剤投与は産科危機的出血以外は適応外（2025年1月現在）'],
+  ['血小板','止血と並行して5万/µL以上を維持','p.3','10単位で60 kgなら約3万/µL上昇'],
+  ['急速輸液・輸血装置（加圧式）','空気をすべて除く、気泡があれば送液しない、回収式自己血・血小板・クリオには使わない、流量はモニターできない','p.7','ポンプ式の注意点はp.8'],
+  ['大量輸血の合併症','希釈性凝固障害、低体温、高K血症、低Ca血症（クエン酸）','p.5, p.6、フローチャート（注2・5）','—'],
+  ['輸血反応','循環虚脱が遷延すればアレルギー反応を疑う。皮膚症状のないアナフィラキシー約30%。TRALI・TACO','p.6','—'],
+  ['止血後','宣言解除、不必要な輸血を避ける、遅発性溶血性反応、同型血に戻すときは新たな検体で交差適合試験','p.5, p.6、フローチャート','止血できなければ手術中止・パッキング下仮閉創']
+];
+const LEDGER_HEAD = ['項目','このトレーニングでの扱い','ガイドライン 2025','補足','確認'];
+const INTRO = { title:'症例：帝王切開中の弛緩出血（続き）',
+  story:'「産科危機的出血トレーニング」の続きです。総合周産期母子医療センターで帝王切開中、児の娩出後の弛緩出血で、産科危機的出血を宣言した直後から始まります。体重50 kg、血液型A型。あなたは担当麻酔科医です。',
+  basis:'日本麻酔科学会・日本輸血・細胞治療学会の「危機的出血への対応ガイドライン」（2025年4月改訂）と、その対応フローチャートに準拠しています。',
+  last:'' };
+const NEXT = null;
+
+document.getElementById('lhead').innerHTML = LEDGER_HEAD.map(h=>`<th>${h}</th>`).join('');
+document.getElementById('ledger').innerHTML = ledger.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="st">原典と照合済み（2026年12月21日・作者確認）</td></tr>`).join('');
+const APP_NAME = '危機的出血トレーニング';
+
+/* ---------- 問題報告（Googleフォーム） ---------- */
+const REPORT = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdMOLw7-sQE5aHTuGLrjVY_X503Gjjza2_691-MDBcce6dCzw/viewform', entry: 'entry.1853969150' };
+function reportCtx(){
+  if (S.phase==='intro') return '症例紹介の画面';
+  if (S.phase==='end') return '結果の画面';
+  const st = stages[S.i];
+  return `場面${S.i+1}「${st.title}」${S.answered?'（解答後）':''}`;
+}
+function openReport(){
+  const ctx = APP_NAME + ' ' + reportCtx();
+  document.getElementById('dlgCtx').textContent = '報告する画面：' + ctx;
+  const go = document.getElementById('dlgGo'), no = document.getElementById('dlgNo');
+  if (REPORT.url){
+    const u = new URL(REPORT.url);
+    if (REPORT.entry){ u.searchParams.set('usp','pp_url'); u.searchParams.set(REPORT.entry, ctx); }
+    go.href = u.toString(); go.hidden = false; no.hidden = true;
+  } else { go.hidden = true; no.hidden = false; }
+  const d = document.getElementById('dlg'); d.classList.add('on');
+  document.getElementById('dlgX').focus();
+}
+function closeReport(){ document.getElementById('dlg').classList.remove('on'); }
+document.getElementById('dlg').addEventListener('click', e=>{ if (e.target.id==='dlg'||e.target.id==='dlgX'||e.target.id==='dlgGo') closeReport(); });
+addEventListener('keydown', e=>{ if (e.key==='Escape') closeReport(); });
+
+
+/* ---------- モニター ---------- */
+const $ = id => document.getElementById(id);
+const ecg = $('ecg'), pl = $('pl');
+const BASE = stages[0].v;
+let vit = BASE;
+const g = (x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+// 心電図：不整脈の場面だけ表示する。時間（秒）で形を作るので、心拍数が変わっても QRS などの幅は変わらない
+function beatShape(t, kind, rr){
+  if (t < -0.1 || t > 0.95) return 0;
+  const qt = 0.4*Math.sqrt(Math.min(rr||1, 1.5)), tp = 0.155 + qt - 0.07; // QT は心拍数で短くなる（RR の平方根に比例）
+  if (kind==='wide') return 0.07*g(t,0.06,0.022) + 0.72*g(t,0.23,0.042) - 0.55*g(t,0.32,0.04) - 0.28*g(t,0.56,0.07);
+  if (kind==='pvc') return 0.95*g(t,0.05,0.034) - 0.45*g(t,0.13,0.038) - 0.36*g(t,0.36,0.07);
+  const p = 0.1*g(t,0.06,0.022), qrs = -0.08*g(t,0.155,0.007) + 1.0*g(t,0.175,0.009) - 0.22*g(t,0.195,0.009);
+  return p + qrs + (kind==='peak' ? 0.62*g(t,tp,0.026) : 0.22*g(t,tp,0.05));
+}
+function ecgAt(s, v){
+  if (v.r==='vf') return 0.42*Math.sin(2*Math.PI*4.6*s)*(0.55+0.45*Math.sin(2*Math.PI*0.31*s)) + 0.2*Math.sin(2*Math.PI*6.7*s+1.3) + 0.12*Math.sin(2*Math.PI*2.9*s+0.4);
+  if (v.r==='flat') return 0;
+  const T = 60/(typeof v.hr==='number' && v.hr>0 ? v.hr : 60);
+  const kind = v.r==='wide' ? 'wide' : v.r==='peak' ? 'peak' : 'n';
+  let y = 0;
+  if (!/期外収縮/.test(v.lab||'')){ const k = Math.floor(s/T); for (let j=k-1;j<=k+1;j++) y += beatShape(s-j*T, kind, T); return y; }
+  // 心室性期外収縮：3拍ごとに早く出る（連結期 0.6拍）幅の広い拍と、そのあとの代償性休止
+  const C = 4*T, k = Math.floor(s/C);
+  for (let j=k-1;j<=k+1;j++) for (const [o,kd] of [[0,kind],[T,kind],[2*T,kind],[2.6*T,'pvc']]) y += beatShape(s-j*C-o, kd, T);
+  return y;
+}
+const isArr = v => !!v.r && v.r!=='sinus';
+function syncWave(){
+  const mon = document.querySelector('.mon'), arr = isArr(vit);
+  mon.classList.toggle('noecg', !arr);
+  mon.classList.toggle('nowave', !arr && !document.getElementById('cap'));
+}
+
+function ecgY(ph){
+  return 0.12*g(ph,0.18,0.025) - 0.12*g(ph,0.31,0.008) + 1.0*g(ph,0.33,0.009) - 0.25*g(ph,0.355,0.01) + 0.25*g(ph,0.6,0.045);
+}
+// 脈波：立ち上がり→ゆるやかな下降と切痕。高さは収縮期血圧に合わせて小さくする
+function plY(ph){
+  return 0.9*g(ph,0.22,0.07) + 0.35*g(ph,0.45,0.08);
+}
+const sbp = v => parseInt(String(v.bp),10);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0 = performance.now();
+function draw(now){
+  for (const [cv,col,fn] of [[ecg,'#3ff08a','e'],[pl,'#43d6ff','p']]){
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio||1;
+    if (!w) continue;
+    if (cv.width !== w*dpr){ cv.width = w*dpr; cv.height = h*dpr; }
+    const x = cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,w,h);
+    x.strokeStyle = col; x.lineWidth = 2; x.beginPath();
+    const tt = (now-t0)/1000, pxs = 110, per = 60/vit.hr;
+    const amp = fn==='e' ? 0.5 : 0.8*Math.max(0.3, Math.min(1, sbp(vit)/120));
+    for (let i=0;i<=w;i+=2){
+      const s = tt - (w-i)/pxs;
+      const ph = ((s/per)%1+1)%1;
+      const py = fn==='e' ? h*0.62 - ecgY(ph)*h*amp : h*0.9 - plY(ph)*h*amp;
+      i ? x.lineTo(i,py) : x.moveTo(i,py);
+    }
+    x.stroke();
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+function setVitals(v, clk){
+  vit = v; syncWave();
+  $('vhr').textContent = v.hr; $('vsp').textContent = v.sp; $('vbp').textContent = v.bp;
+  $('vebl').textContent = Number(v.ebl).toLocaleString('ja-JP');
+  const s = C.shockIndex(v.hr, sbp(v));
+  $('rhy').textContent = v.lab + (s.ok ? '　SI ' + s.si.toFixed(1) : '');
+  $('clk').textContent = /^\d/.test(clk) ? 'T+' + clk : clk;
+  $('al').classList.toggle('on', v.al); $('led').classList.toggle('al', v.al);
+  if (still) draw(performance.now());
+}
+const ro = new ResizeObserver(()=>draw(performance.now())); ro.observe(ecg);
+
+/* ---------- トレーニング ---------- */
+let S = {phase:'intro', i:0, picks:[], scores:[], answered:false, started:0, elapsed:0, order:{}};
+// 選択肢の表示順を場面ごとにシャッフル。正解が先頭や末尾にまとまる並びは避ける
+function shuffled(q){
+  const n = q.options.length, ok = q.options.map(o=>o.ok);
+  const need = ok.filter(Boolean).length;
+  for (let t=0; t<50; t++){
+    const a = [...Array(n).keys()];
+    for (let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    const front = a.slice(0,need).every(k=>ok[k]);
+    const back = a.slice(n-need).every(k=>ok[k]);
+    if (need===1 || (!front && !back)) return a;
+  }
+  return [...Array(n).keys()];
+}
+function orderFor(i){
+  S.order = S.order || {};
+  const n = stages[i].q.options.length;
+  if (!Array.isArray(S.order[i]) || S.order[i].length!==n) S.order[i] = shuffled(stages[i].q);
+  return S.order[i];
+}
+const card = $('card');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(){ render0(); shell(); }
+// 一画面型：カードの中身を「本文（内側でスクロール）」と「ボタン（下に固定）」に分ける。文章は変えない
+function shell(){
+  const key = S.phase + ':' + S.i + ':' + S.answered, keep = card.dataset.key === key ? (card.dataset.top|0) : 0;
+  const cb = document.createElement('div'), cf = document.createElement('div');
+  cb.className = 'cb'; cf.className = 'cf';
+  const acts = [...card.querySelectorAll('.acts')];
+  while (card.firstChild) cb.appendChild(card.firstChild);
+  acts.forEach(a => cf.appendChild(a));
+  card.append(cb, cf);
+  const done = S.phase==='play' && S.answered;
+  card.classList.toggle('done', done);
+  if (done){
+    const fb = cb.querySelector('.fb'), h = fb && fb.querySelector('h3'), hrow = cb.querySelector('.hrow'), st = cb.querySelector('.story');
+    if (h && hrow){ h.className = 'res' + (fb.classList.contains('ng') ? ' ng' : ''); hrow.after(h); }
+    // 並び：結果 → 解説・出典 → 選択肢の正誤 → 場面の状況と問い（タップで開く）
+    if (fb && h) h.after(fb);
+    const q = cb.querySelector('.q'), opts = cb.querySelector('.opts');
+    const d = document.createElement('details'); d.className = 'sd'; d.innerHTML = '<summary>場面の状況と問いを見る</summary>';
+    if (st) d.appendChild(st); if (q) d.appendChild(q);
+    if (opts) opts.after(d); else cb.appendChild(d);
+  }
+  card.dataset.key = key; cb.scrollTop = keep;
+  cb.addEventListener('scroll', () => { card.dataset.top = cb.scrollTop; }, {passive:true});
+}
+function render0(){
+  if (S.phase==='intro') return intro();
+  if (S.phase==='end') return end();
+  const st = stages[S.i], q = st.q, multi = q.type==='multi', need = q.options.filter(o=>o.ok).length;
+  setVitals(st.v, st.t);
+  const res = S.answered ? C.scoreAnswer(q, S.picks) : null;
+  const clk = /^\d/.test(st.t) ? 'T+'+st.t : st.t;
+  card.innerHTML = `
+    <div class="meta"><span class="tt">${esc(clk)}</span><span>場面 ${S.i+1} / ${stages.length}</span>
+      <span class="prog">${stages.map((_,k)=>`<span class="${k<S.i?'d':k===S.i?'c':''}"></span>`).join('')}</span></div>
+    <div class="hrow"><h2 tabindex="-1" id="ttl">${esc(st.title)}</h2><button class="rep" id="rep">問題を報告</button></div>
+    <p class="story">${esc(st.story)}</p>
+    <p class="q">${esc(q.text)}<em class="${S.picks.length===(multi?need:1)?'full':''}">${multi?`${need}つ選択（${S.answered?need:S.picks.length}/${need}）`:'1つ選択'}</em></p>
+    <ul class="opts ${multi?'':'one'}">${orderFor(S.i).map(k=>{
+      const o = q.options[k], on = S.picks.includes(k);
+      let cls='', tag='';
+      if (S.answered){ if (o.ok && on){cls='ok';tag='正解';} else if(!o.ok && on){cls='ng';tag='誤り';} else if(o.ok){cls='miss';tag='選ぶべき';} }
+      return `<li><button id="o${k}" data-k="${k}" aria-pressed="${on}" class="${cls}" ${S.answered?'disabled':''}><span class="mk">${on?'✓':''}</span><span class="tx">${esc(o.t)}${S.answered&&o.why&&on?`<br><small>${esc(o.why)}</small>`:''}</span><span class="tag">${tag}</span></button></li>`;}).join('')}</ul>
+    ${S.answered ? `<div class="fb ${res===1?'':'ng'}"><h3>${res===1?'正解':res>0?'一部正解':'不正解'}（${Math.round(res*100)}点）</h3><p>${esc(st.ex)}</p><p class="src">出典：${st.src.map(esc).join(' / ')}</p>
+      <div class="acts"><button class="btn" id="next">${S.i<stages.length-1?'次の場面へ':'結果を見る'}</button></div></div>`
+    : `<div class="acts"><button class="btn" id="go" ${S.picks.length===(multi?need:1)?'':'disabled'}>決定</button></div>`}`;
+  const fb = card.querySelector('.fb');
+  card.style.paddingBottom = fb && getComputedStyle(fb).position==='fixed' ? (fb.offsetHeight+16)+'px' : '';
+}
+
+
+function intro(){
+  setVitals(BASE, stages[0].t);
+  card.style.paddingBottom='';
+  card.innerHTML = `<div class="intro">
+    <h2>${esc(INTRO.title)}</h2>
+    <p class="story">${esc(INTRO.story)}</p>
+    <ul><li>全${stages.length}場面。場面ごとに対応を選びます。</li><li>選ぶたびに解説と出典が表示されます。</li><li>${esc(INTRO.basis)}</li><li>最後に得点とランクが出ます。${INTRO.last?esc(INTRO.last):''}</li></ul>
+    <p class="warn">学習用の試作です。原典との照合は済んでいますが、第三者による監修はまだです。実際の診療判断には使えません。</p>
+    <div class="acts"><button class="btn" id="start">はじめる</button></div>
+    <div class="acts"><button class="rep" id="rep">問題を報告</button></div></div>`;
+}
+
+function end(){
+  setVitals(stages[stages.length-1].v, stages[stages.length-1].t);
+  const total = S.scores.reduce((a,b)=>a+b,0), ratio = total/stages.length;
+  const m = Math.floor(S.elapsed/60), s = String(Math.round(S.elapsed%60)).padStart(2,'0');
+  card.style.paddingBottom='';
+  card.innerHTML = `<h2>結果</h2>
+    <div class="big"><b>${C.rank(ratio)}</b><span>${Math.round(ratio*100)}点 / 100点<br>所要時間 ${m}分${s}秒</span></div>
+    <ul class="rows">${stages.map((st,k)=>`<li><span>${k+1}. ${esc(st.title)}</span><span class="tr"><i style="width:${Math.round(S.scores[k]*100)}%"></i></span><span class="s">${Math.round(S.scores[k]*100)}</span></li>`).join('')}</ul>
+    ${NEXT ? `<p class="story" style="margin:16px 0 0">${esc(NEXT.note)}</p><div class="acts"><a class="btn" id="nextapp" href="${NEXT.href}">${esc(NEXT.label)}</a></div>` : ''}
+    <div class="acts"><button class="rep" id="rep">問題を報告</button><a class="btn ghost" href="https://jinsuke0829-ship-it.github.io/anes-apps/">ほかのトレーニング</a><button class="btn${NEXT?' ghost':''}" id="again">もう一度</button></div>`;
+}
+
+card.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id==='rep'){ openReport(); return; }
+  if (b.id==='start'){ S = {phase:'play',i:0,picks:[],scores:[],answered:false,started:Date.now(),elapsed:0,order:{}}; }
+  else if (b.id==='again'){ S.phase='intro'; }
+  else if (b.dataset.k!==undefined && !S.answered){
+    const k = +b.dataset.k, q = stages[S.i].q;
+    if (q.type==='single') S.picks=[k];
+    else { const need = q.options.filter(o=>o.ok).length; S.picks = S.picks.includes(k) ? S.picks.filter(x=>x!==k) : S.picks.length<need ? [...S.picks,k] : S.picks; }
+  }
+  else if (b.id==='go'){ S.answered=true; S.scores[S.i]=C.scoreAnswer(stages[S.i].q,S.picks); }
+  else if (b.id==='next'){
+    if (S.i<stages.length-1){ S.i++; S.picks=[]; S.answered=false; }
+    else { S.phase='end'; S.elapsed=(Date.now()-S.started)/1000; record(); }
+  }
+  else return;
+  save(); render();
+  const mon = document.querySelector('.mon');
+  const top = getComputedStyle(mon).position==='sticky' && innerWidth<=860 ? mon.offsetHeight : 0;
+  if (['start','next','again'].includes(b.id)) scrollTo({top: 0});
+  const f = b.id==='go' ? card.querySelector('#next') : b.id==='next'||b.id==='start' ? card.querySelector('#ttl') : document.getElementById(b.id) || document.getElementById('o'+b.dataset.k);
+  if (f) f.focus({preventScroll:true});
+});
+
+// 記録はこの端末のブラウザに残す（一覧でランク・途中経過を表示し、一覧の「未回答に戻す」で消す）
+const KEY = 'bleedingq', REC = 'anes:rec:bleeding';
+function readRec(){ try{ return JSON.parse(localStorage.getItem(REC)||'null') || {}; }catch(_){ return {}; } }
+function writeRec(r){ try{ localStorage.setItem(REC, JSON.stringify(r)); }catch(_){} }
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(_){}
+  const r = readRec();
+  r.prog = S.phase==='play' ? {done: S.i + (S.answered?1:0), total: stages.length} : null;
+  writeRec(r);
+}
+function record(){
+  const ratio = S.scores.reduce((a,b)=>a+b,0)/stages.length;
+  const now = {rank: C.rank(ratio), score: Math.round(ratio*100), at: Date.now()};
+  const r = readRec();
+  r.last = now; if (!r.best || now.score > r.best.score) r.best = now;
+  writeRec(r);
+}
+window.claude?.hot?.snapshot(()=>S);
+function start(d){
+  if (d && d.phase) S = d;
+  else { try{ const x = JSON.parse(localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||'null'); if (x && x.phase) S = x; }catch(_){} }
+  render(); requestAnimationFrame(draw);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

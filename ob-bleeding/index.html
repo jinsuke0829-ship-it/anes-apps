@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>産科危機的出血トレーニング</title>
+<meta name="theme-color" content="#52122c">
+<meta name="description" content="産科危機的出血への対応を、帝王切開中の場面ごとに選んで学ぶ学習用トレーニング。「産科危機的出血への対応指針 2022」準拠。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="産科危機的出血トレ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="産科危機的出血トレーニング">
+<meta property="og:description" content="産科危機的出血への対応を、帝王切開中の場面ごとに選んで学ぶ学習用トレーニング。「産科危機的出血への対応指針 2022」準拠。">
+<meta property="og:image" content="https://jinsuke0829-ship-it.github.io/anes-apps/ob-bleeding/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="claude:search" content="産科危機的出血への対応を、帝王切開中の弛緩出血の場面ごとに選択肢を選んで進める学習用シミュレーション。モニターに心電図、心拍数、SpO2、血圧、出血量、ショックインデックスが表示され、選んだ対応に解説と出典が付く。医療者向けの症例クイズ、救急対応ドリルの一種。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--acc:#ff8fc4;--bg:#52122c;--drape:#6a1738;--ink:#f2f7f9;--mute:#cfa9b8;--case:#d5dadd;--case2:#b4bcc1;--screen:#04080a;--ecg:#3ff08a;--spo:#43d6ff;--bp:#ff5a68;--alarm:#ff3b4a;--ok:#3ff08a;--card:#331722;--line:#683a4c}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(160deg,var(--drape),var(--bg) 60%);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header,main,footer{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{padding-block:22px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;font-weight:900;letter-spacing:.01em}
+header p{margin:0;color:var(--mute);font-size:15px}
+.home{flex-basis:100%;display:inline-flex;align-items:center;min-height:36px;color:var(--mute);font-size:14px;font-weight:700;text-decoration:none}
+.home:hover{color:var(--ink)}.home:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.acts a.btn{display:inline-flex;align-items:center;text-decoration:none}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start;padding-block:10px 28px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.mon{background:linear-gradient(180deg,var(--case),var(--case2));border-radius:22px;padding:14px 14px 18px;box-shadow:0 18px 40px #0007,inset 0 2px 0 #fff8,inset 0 -3px 0 #0002}
+@media(min-width:861px){.mon{position:sticky;top:16px}}
+.brand{display:flex;justify-content:space-between;align-items:center;color:#4a555c;font:700 13px "Chakra Petch",sans-serif;padding:0 6px 8px}
+.led{width:10px;height:10px;border-radius:50%;background:#3ff08a;box-shadow:0 0 8px #3ff08a}
+.led.al{background:var(--alarm);box-shadow:0 0 10px var(--alarm)}
+.scr{background:var(--screen);border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 3px #222a30,inset 0 0 30px #000;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:6px 10px;font-family:"Chakra Petch",sans-serif}
+.wav{display:grid;grid-template-rows:auto 1fr auto 1fr;gap:2px}
+.wl{font-size:13px;letter-spacing:.02em}
+canvas{width:100%;height:78px;display:block}
+.num{display:grid;gap:6px;align-content:start}
+.num div{line-height:1;font-variant-numeric:tabular-nums}#clk{font-variant-numeric:tabular-nums}
+.num small{display:block;font-size:13px;opacity:.85;margin-bottom:2px}
+.num b{font-size:40px;font-weight:700}
+.hr{color:var(--ecg)}.sp{color:var(--spo)}.bpv{color:var(--bp)}.bpv b{font-size:26px}
+.bar{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#cfd8dc;border-top:1px solid #1d272d;padding-top:6px}
+.alarm{color:var(--alarm);font-weight:700;visibility:hidden}
+.alarm.on{visibility:visible;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.knobs{display:flex;gap:10px;justify-content:flex-end;padding:10px 6px 0}
+.knobs i{width:26px;height:10px;border-radius:5px;background:#8a959b;box-shadow:inset 0 -2px 0 #0003}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:6px}
+.tt{font-family:"Chakra Petch",sans-serif;color:var(--ecg);font-weight:700}
+.prog{display:flex;gap:4px;flex:1 1 120px}
+.prog span{height:6px;flex:1;border-radius:3px;background:#5c3243}
+.prog span.d{background:var(--acc)}.prog span.c{background:var(--ink)}
+h2:focus{outline:none}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+.story{background:#28121b;border-radius:12px;padding:12px 14px;margin:0 0 16px;border:1px solid #502b3a}
+.q{font-weight:700;margin:0 0 10px}
+.q em{font-style:normal;color:#2e0415;background:var(--acc);border-radius:999px;padding:1px 10px;font-size:14px;margin-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q em.full{background:var(--ok)}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opts button{width:100%;text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #714054;background:#3f1c2a;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+@media(hover:hover){.opts button:hover:not(:disabled){border-color:var(--acc)}}
+.opts button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts button[aria-pressed=true]{border-color:var(--acc);background:#59253a}
+.opts .mk{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #bd6f8e;margin-top:2px;display:grid;place-items:center;font-size:14px;font-weight:900}
+.one .mk{border-radius:50%}
+.opts button[aria-pressed=true] .mk{background:var(--acc);border-color:var(--acc);color:#2e0415}
+.opts button.ok{border-color:var(--ok);background:#0f4a37}
+.opts button.ng{border-color:var(--alarm);background:#4a1820}
+.opts button.miss{border-color:var(--ok);border-style:dashed}/* 回答後の正誤表示（回答前の見た目は共通のまま） */.opts button.ng{border-color:#ffc2c8;box-shadow:inset 0 0 0 2px #ffc2c8;background:repeating-linear-gradient(135deg,#1e0609 0 9px,#2c0a10 9px 18px)}.opts button.ng .mk{background:#ff3b4a;border-color:#fff;color:#fff;font-size:0}.opts button.ng .mk::before{content:"\2715";font-size:13px;line-height:1}.opts button.ng .tag{background:#fff;color:#a8000f;padding:2px 9px;border-radius:999px;font-weight:900}.opts button.ng .tag::before{content:"\2715\00a0"}.opts button.ok{box-shadow:inset 0 0 0 1px var(--ok)}.opts button.ok .mk{background:var(--ok);border-color:var(--ok);color:#04250f}.opts button.ok .tag{background:var(--ok);color:#04250f;padding:2px 9px;border-radius:999px;font-weight:900}.opts button.ok .tag::before{content:"\2713\00a0"}.opts button.miss .tag{color:var(--ok);border:1.5px dashed var(--ok);padding:1px 8px;border-radius:999px}
+.opts button:disabled{cursor:default;opacity:1}
+.opts .tx{flex:1 1 auto;text-wrap:pretty}
+.opts .tag{flex:none;margin-left:4px;font-size:13px;font-weight:700;white-space:nowrap;align-self:center}
+.acts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}.intro .acts{justify-content:center}
+.btn{min-height:48px;transition-property:transform,opacity,background-color;transition-duration:150ms;transition-timing-function:ease-out;padding:10px 22px;border-radius:999px;border:0;background:var(--ink);color:#360b1c;font:700 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.btn:active:not(:disabled),.opts button:active:not(:disabled){transform:scale(.97)}
+.opts button{transition-property:transform,border-color,background-color;transition-duration:150ms;transition-timing-function:ease-out}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--mute);margin-left:8px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;background:#28121b;border-left:4px solid var(--ok)}
+.fb.ng{border-left-color:var(--alarm)}
+.fb h3{margin:0 0 6px;font-size:18px}
+.fb p{margin:0 0 6px}
+.src{font-size:13px;color:var(--mute)}
+.big{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.big b{font:700 clamp(64px,10vw,96px)/1 "Chakra Petch",sans-serif;color:var(--acc)}
+.rows{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;font-size:15px}
+.rows .tr{height:8px;background:#5c3243;border-radius:4px;overflow:hidden}
+.rows .tr i{display:block;height:100%;background:var(--acc)}
+.rows .s{text-align:right;font-family:"Chakra Petch",sans-serif}
+.intro ul{padding-left:1.2em;margin:8px 0}
+.warn{font-size:14px;color:#ffd1d5;background:#3a1a22;border-radius:10px;padding:10px 12px;margin-top:14px}
+footer{padding-block:8px 40px;color:var(--mute);font-size:14px}
+footer h2{font-size:20px;color:var(--ink);margin:18px 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink)}
+.st{color:#ffb4bb}.st.ok{color:var(--ok)}
+@media(max-width:600px){header{padding-block:10px 6px}h1{font-size:24px}header p{display:none}main{padding-top:4px;gap:12px}.card{padding:14px 14px 16px;border-radius:16px}h2{font-size:21px;margin:0 0 6px}.story{font-size:15px;line-height:1.55;padding:8px 11px;margin-bottom:10px}.q{font-size:15px;margin-bottom:8px}.opts{gap:6px}.opts button{min-height:44px;padding:8px 11px;font-size:15px;line-height:1.45}.opts .mk{width:20px;height:20px;margin-top:1px}.meta{margin-bottom:2px;font-size:13px}.acts{margin-top:10px}.fb h3{font-size:17px}.fb p{font-size:15px;line-height:1.6}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}}
+.rep{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid #bd6f8e;background:transparent;color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;margin-left:auto;transition-property:transform,border-color;transition-duration:150ms}
+@media(hover:hover){.rep:hover{border-color:var(--acc)}}.rep:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.rep:active{transform:scale(.97)}
+[hidden]{display:none!important}
+.hrow{display:flex;align-items:center;gap:10px}.hrow h2{flex:1 1 auto}.hrow .rep{flex:none;min-height:40px;padding:4px 12px;font-size:13px}
+.dlg{position:fixed;inset:0;z-index:20;background:#000a;display:none;place-items:center;padding:16px}.dlg.on{display:grid}
+.dlg>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:460px;width:100%;box-shadow:0 20px 50px #000a}
+.dlg h3{margin:0 0 8px;font-size:20px}.dlg p{margin:0 0 10px;font-size:15px}
+.dlg .ctx{background:#28121b;border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mute)}
+.dlg a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:860px){.mon{position:sticky;top:0;z-index:2;padding:6px;border-radius:0 0 16px 16px;margin-inline:calc(-1*max(16px,4vw))}.brand,.knobs,.wl.sp,#pl{display:none}.wav{grid-template-rows:auto 1fr}canvas{height:34px}.bar{padding-top:3px}.num{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 10px}.num b{font-size:22px}.bpv b{font-size:17px}.scr{grid-template-columns:minmax(0,1fr);padding:6px 10px;gap:3px}.fb{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;border-radius:18px 18px 0 0;border-left:0;border-top:4px solid var(--ok);max-height:58vh;overflow:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px #0009}.fb.ng{border-top-color:var(--alarm)}.fb .acts{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.alarm.on{animation:none}}
+:root{--co2:#ffd84a;--tmp:#ff9a3c}
+.co{color:var(--co2)}.tp{color:var(--tmp)}
+.num b{font-size:34px}
+@media(max-width:860px){.wl.co,#cap{display:none}.num{grid-template-columns:repeat(4,auto)}.num b{font-size:21px}.bpv b{font-size:15px}}
+
+/* ===== 一画面型（スクロールを減らす）：本文は内側でスクロール、ボタンは下に固定 ===== */
+:root{--hh:52px}
+header{height:var(--hh);padding-block:0;flex-wrap:nowrap;align-items:center;gap:12px}
+.home{flex:none;flex-basis:auto;min-height:44px}
+h1{font-size:clamp(18px,2.2vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header p{display:none}
+main{height:calc(100vh - var(--hh));height:calc(100dvh - var(--hh));padding-block:0 12px;grid-template-rows:minmax(0,1fr);align-items:start}
+.card{height:100%;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.cb{flex:1 1 auto;min-height:0;overflow-y:auto;padding:clamp(12px,2.2vw,22px) clamp(14px,2.4vw,24px) 12px}
+.cf{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:10px clamp(14px,2.4vw,24px) calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,#000)}
+.cf:empty{display:none}
+.cf .acts{display:contents}
+.cf .rep{order:-1;margin-left:0;margin-right:auto}
+.cf .btn.ghost{margin-left:0}
+.sd summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:32px;display:flex;align-items:center}
+.sd .story{margin:4px 0 0}
+.res{margin:0 0 8px;padding:6px 12px;border-radius:10px;font-size:18px;line-height:1.35;font-weight:900;background:#0f4a37;color:#d8ffe8;border-left:5px solid var(--ok)}
+.res.ng{background:#4a1820;color:#ffe3e6;border-left-color:#ffc2c8}
+.card .fb{position:static;max-height:none;overflow:visible;box-shadow:none;border-radius:12px;border-top:0;border-left:4px solid var(--ok);margin-top:10px;padding:10px 12px}
+.card .fb.ng{border-left-color:var(--alarm)}
+.done .q{font-size:14px;margin-bottom:6px}
+.card.done .opts{gap:4px;margin-top:8px}
+.card.done .fb{margin-top:0}
+.sd{margin:10px 0 0}
+.card.done .opts button{min-height:0;padding:5px 8px;font-size:13px;line-height:1.38;gap:7px}
+.done .opts .mk{width:18px;height:18px;font-size:12px;margin-top:1px}
+.done .opts .tag{font-size:12px}
+.done .opts small{font-size:12px;line-height:1.45;display:block;margin-top:2px;color:var(--mute)}
+@media(min-width:861px){.mon{top:0}}
+@media(max-width:860px){
+  :root{--hh:44px}
+  main{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-bottom:6px}
+  .hrow .rep{min-height:34px;padding:2px 10px;font-size:12px}
+  main{padding-inline:8px}
+  header{padding-inline:12px}
+  .mon{margin-inline:-8px}
+  .cb{padding:10px 12px 10px}
+  .cf{padding-inline:12px}
+  .res{font-size:16px;padding:4px 10px;margin-bottom:6px}
+  .card .fb{padding:8px 10px}
+  .card .fb p{line-height:1.5;margin-bottom:4px}
+  .card .fb .src{font-size:12px}
+  .cf{padding-block:8px calc(8px + env(safe-area-inset-bottom,0px))}
+  .big b{font-size:52px}
+  .rows{gap:3px;margin-top:4px}
+  .card{flex:1 1 auto;height:auto;width:100%}
+  .mon{position:static;flex:none;width:auto;padding:4px 6px;border-radius:0 0 14px 14px}
+  .scr{padding:4px 8px;gap:2px}
+  .wav{position:relative;display:block}
+  .wl.hr{position:absolute;top:0;left:0;font-size:10px;line-height:1}
+  canvas{height:22px}
+  .num{gap:2px 8px}
+  .num small{font-size:10px;margin-bottom:1px}
+  .num b{font-size:18px}
+  .bpv b{font-size:15px}
+  .bar{font-size:11px;padding-top:2px}
+  .cf .btn{flex:1 1 auto;min-height:46px;padding:8px 16px;font-size:15px}
+}
+@media(max-width:600px){
+  h2{font-size:19px;margin:0 0 6px}
+  .meta{font-size:12px;margin-bottom:0}
+  .story{font-size:14px;line-height:1.5;padding:7px 10px;margin-bottom:8px}
+  .q{font-size:14px;margin-bottom:6px}
+  .opts{gap:5px}
+  .opts button{font-size:14px;line-height:1.4;padding:7px 10px}
+  .intro ul{font-size:14px;line-height:1.5;margin:6px 0}
+  .warn{font-size:13px;padding:8px 10px;margin-top:8px}
+  .card .fb p{font-size:14px;line-height:1.55}
+  .rows li{font-size:13px}
+  .big{margin:2px 0 8px}
+}
+
+/* 波形：心電図は不整脈の場面だけ。SpO₂脈波は出さない（数値で示す） */
+#pl,.wl.sp{display:none!important}
+.mon.noecg #ecg,.mon.noecg .wl.hr{display:none}
+.mon.nowave .wav{display:none}
+.mon.nowave .scr{grid-template-columns:minmax(0,1fr)}
+.mon.nowave .num{grid-template-columns:repeat(4,auto);justify-content:space-between}
+@media(min-width:861px){.mon .wav{grid-template-rows:none;grid-auto-rows:auto;align-content:start}.wav:not(:has(#cap)) #ecg{height:150px}}
+@media(max-width:860px){.mon.noecg .wav{display:none}.mon .scr canvas#ecg{height:40px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <a class="home" href="https://jinsuke0829-ship-it.github.io/anes-apps/">‹ アプリ一覧</a>
+  <h1>産科危機的出血トレーニング</h1>
+  <p>産科危機的出血に、手術室で正しく動けるか。</p>
+</header>
+
+<main>
+  <section class="mon" aria-label="患者モニター">
+    <div class="brand"><span>OR MONITOR</span><span class="led" id="led"></span></div>
+    <div class="scr">
+      <div class="wav">
+        <span class="wl hr">II　心電図</span>
+        <canvas id="ecg" aria-hidden="true"></canvas>
+        <span class="wl sp">SpO₂ 脈波</span>
+        <canvas id="pl" aria-hidden="true"></canvas>
+      </div>
+      <div class="num">
+        <div class="hr"><small>HR</small><b id="vhr">84</b></div>
+        <div class="sp"><small>SpO₂ %</small><b id="vsp">99</b></div>
+        <div class="tp"><small>出血量 mL</small><b id="vebl">0</b></div>
+        <div class="bpv"><small>BP mmHg</small><b id="vbp">118/70</b></div>
+      </div>
+      <div class="bar"><span id="rhy">洞調律</span><span class="alarm" id="al">ALARM</span><span id="clk">術前</span></div>
+    </div>
+    <div class="knobs"><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+  <h3 id="dlgT">問題を報告</h3>
+  <p>内容の誤り、分かりにくい表現、表示の不具合などを教えてください。報告は監修の参考にします。</p>
+  <p class="ctx" id="dlgCtx"></p>
+  <p id="dlgNo" class="src">報告フォームは準備中です。</p>
+  <div class="acts"><button class="btn ghost" id="dlgX">閉じる</button><a class="btn" id="dlgGo" href="#" target="_blank" rel="noopener">報告フォームを開く</a></div>
+</div></div>
+
+<footer>
+  <h2>出典と確認状況</h2>
+  <p>このトレーニングは、「産科危機的出血への対応指針 2022」（2022年1月改訂。日本産科婦人科学会、日本産婦人科医会、日本周産期・新生児医学会、日本麻酔科学会、日本輸血・細胞治療学会、日本IVR学会）を基準に作った学習用の試作です。ページ番号は指針の各ページに印刷された番号です。実際の患者の診療判断には使わないでください。内容は指針の図や文章を写したものではなく、推奨内容をもとに場面として作り直しています。</p>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr id="lhead"></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table>
+  </div>
+</footer>
+
+<script src="core.js"></script>
+<script>
+{
+const C = window.OBCore;
+const W = 50; // 症例患者の体重 kg（この指針では、宣言までの対応に体重で決まる投与量はない）
+const SRC = '産科危機的出血への対応指針 2022';
+const FC = SRC + ' p.1（フローチャート）';
+const si = (hr, sbp) => C.shockIndex(hr, sbp).si;
+
+const stages = [
+  { t:'術前', title:'手術前の確認', v:{hr:84,sp:99,bp:'118/70',ebl:0,al:false,lab:'洞調律'},
+    story:'総合周産期母子医療センターの手術室で、これから帝王切開を行う。患者の体重は50 kg、血液型はA型。あなたは担当麻酔科医です。',
+    q:{type:'multi',text:'手術の前に行うことを選んでください。',options:[
+      {t:'妊娠初期の血液型・不規則抗体スクリーニングに加え、妊娠後期の再スクリーニングの結果も確認する',ok:true},
+      {t:'静脈路を確保し、血圧・心拍数・SpO₂をモニターする',ok:true},
+      {t:'自施設で、緊急時に輸血が届くまでの時間を確認しておく',ok:true},
+      {t:'不規則抗体スクリーニングは、妊娠初期に1回行えば十分である',ok:false,why:'妊娠中に感作されることがあるので、妊娠後期にも再度行うことが望ましい'},
+      {t:'大量出血のリスクが低い妊婦なら、分娩時の血管確保は省略できる',ok:false,why:'いかなる分娩でも大量出血は起こり得るため、分娩時には必ず血管を確保する'}]},
+    ex:'妊娠初期検査で血液型判定と不規則抗体スクリーニングを行い、妊娠中の感作の可能性もあるので、妊娠後期にも再度スクリーニングを行うことが望ましい。いかなる分娩でも大量出血は起こり得る。分娩時には必ず血管確保とバイタルサインのチェックを行い、自施設の緊急時の輸血までの時間を確認しておく。',
+    src:[SRC+' p.2', FC] },
+
+  { t:'0:00', title:'出血に気づく', v:{hr:112,sp:98,bp:'102/58',ebl:1200,al:true,lab:'洞性頻脈'},
+    story:'児の娩出後、子宮の収縮が悪く、出血が続いている。吸引と計量ガーゼで計測した出血量は1,200 mL。心拍数112、収縮期血圧102 mmHg。',
+    q:{type:'single',text:'どう判断しますか？',options:[
+      {t:`SI（ショックインデックス）が${si(112,102)}で1以上なので、分娩後異常出血として対応を始める`,ok:true},
+      {t:'帝王切開なので、計測した出血量が2 Lを超えるまでは経過をみる',ok:false},
+      {t:'SIは収縮期血圧÷心拍数なので0.9。まだ対応はいらない',ok:false},
+      {t:'計測した外出血が少なければ、命にかかわる出血は否定できる',ok:false}]},
+    ex:`SI（ショックインデックス）＝心拍数÷収縮期血圧。この患者は 112 ÷ 102 ≒ ${si(112,102)}。妊婦ではSI 1は約1.5 L、SI 1.5は約2.5 Lの出血量と推測される。フローチャートでは、SI 1以上（出血量では経腟1 L、帝王切開2 L以上）で分娩後異常出血として対応する。分娩では外出血が少なくても、腹腔内出血や後腹膜腔出血のように命にかかわる出血がある。計測された出血量だけにとらわれず、バイタルサインの異常（頻脈、低血圧、乏尿）、特にSIに注意して管理する。`,
+    src:[FC, SRC+' p.2'] },
+
+  { t:'0:03', title:'分娩後異常出血の対応', v:{hr:118,sp:97,bp:'98/56',ebl:1500,al:true,lab:'洞性頻脈'},
+    story:'分娩後異常出血として対応を始めた。人手を集め、輸血管理部門にも連絡した。',
+    q:{type:'multi',text:'ここで行うことを選んでください。',options:[
+      {t:'20ゲージ以上の静脈路を、横隔膜より頭側に複数確保する',ok:true},
+      {t:'新鮮凍結血漿の解凍を含めて、輸血の準備を始める',ok:true},
+      {t:'Hb値と血小板数を確認し、フィブリノゲンを含む凝固検査の採血をしておく',ok:true},
+      {t:'輸液は晶質液だけにし、人工膠質液は使わない',ok:false,why:'晶質液だけでなく人工膠質液も投与し、血圧の維持に努める'},
+      {t:'下肢に確保した静脈路1本で、輸液と輸血を行う',ok:false,why:'20ゲージ以上の静脈路を、横隔膜より頭側に複数確保する'}]},
+    ex:'SI 1となれば、新鮮凍結血漿の解凍を含め輸血の準備を行う。静脈路は20ゲージ以上を、横隔膜より頭側に複数確保する。晶質液だけでなく人工膠質液も投与して（晶質液→人工膠質液）血圧の維持に努める。血圧・心拍数・SpO₂をモニタリングし、出血量と尿量を確認する。バイタルサインだけでなく血小板数を評価し、後での診断のためにフィブリノゲンを含めた凝固系検査の採血をしておく。同時に出血の原因を検索して対応する。',
+    src:[FC, SRC+' p.2'] },
+
+  { t:'0:05', title:'トラネキサム酸', v:{hr:120,sp:97,bp:'96/54',ebl:1700,al:true,lab:'洞性頻脈'},
+    story:'子宮の収縮は弱いまま、出血が続いている。',
+    q:{type:'single',text:'トラネキサム酸の使い方として正しいものは？',options:[
+      {t:`トラネキサム酸${C.OB.tranexamicG} gをボーラス投与し、必要に応じて追加投与する`,ok:true},
+      {t:'線溶の亢進は出血の後期に起こるので、産科危機的出血を宣言してから使う',ok:false},
+      {t:`体重${W} kgなので、50 mg/kg（2.5 g）をボーラス投与する`,ok:false},
+      {t:'産科出血では、トラネキサム酸は使わない',ok:false}]},
+    ex:`産科DICでは線溶が初期より亢進することが多いので、トラネキサム酸${C.OB.tranexamicG} gをボーラス投与し、必要に応じて追加投与を行う。体重で決める量ではない。フローチャートでも、宣言の前の「分娩後異常出血」の段階の対応に入っている。追加投与の量は、この指針には書かれていない。`,
+    src:[SRC+' p.2', FC] },
+
+  { t:'0:07', title:'弛緩出血への対応', v:{hr:124,sp:96,bp:'92/52',ebl:2000,al:true,lab:'洞性頻脈'},
+    story:'子宮の収縮は改善しない。弛緩出血と考えられる。',
+    q:{type:'multi',text:'行うことを選んでください。',options:[
+      {t:'子宮腔内バルーンタンポナーデを考慮する',ok:true},
+      {t:'出血の原因を検索し、取り除く',ok:true},
+      {t:'酸素を投与する',ok:true},
+      {t:'出血量と尿量の確認は、出血が止まってからまとめて行う',ok:false,why:'分娩後異常出血の段階から、出血量と尿量を確認する'},
+      {t:'弛緩出血では、バルーンタンポナーデは勧められていない',ok:false}]},
+    ex:'フローチャートの「分娩後異常出血」では、出血量・尿量のチェック、出血原因の検索と除去、酸素投与、子宮腔内バルーンタンポナーデ、トラネキサム酸の投与などを行う。弛緩出血では子宮内バルーンタンポナーデを考慮する（高次施設へ搬送する際にも実施しておくことが望ましい）。',
+    src:[FC, SRC+' p.2'] },
+
+  { t:'0:12', title:'宣言の判断', v:{hr:132,sp:95,bp:'84/46',ebl:2600,al:true,lab:'洞性頻脈・乏尿'},
+    story:'対応を続けているが、出血が止まらない。心拍数132、収縮期血圧84 mmHg。尿量が減ってきた。検査の結果、フィブリノゲンは130 mg/dL。',
+    q:{type:'multi',text:'「産科危機的出血」を宣言する基準として正しいものを選んでください。',options:[
+      {t:'SIが1.5以上',ok:true},
+      {t:'産科DICスコアが8点以上',ok:true},
+      {t:'フィブリノゲンが150 mg/dL未満',ok:true},
+      {t:'計測した出血量だけで判断し、SIや検査値は参考にしない',ok:false},
+      {t:'産科DICスコアが13点以上になるまで待つ',ok:false,why:'13点以上はDIC。8点以上で宣言の基準を満たす'}]},
+    ex:`各種の対応にもかかわらず、SI 1.5以上、産科DICスコア8点以上（単独でフィブリノゲン150 mg/dL未満）となれば「産科危機的出血」を宣言する。フローチャートでは、出血が続きバイタルサインの異常（乏尿、末梢循環不全）があることも挙げている。産科DICスコアは8〜12点でDICに進展する可能性が高く、13点以上でDIC。この患者はSI ${si(132,84)}（132 ÷ 84）、フィブリノゲン130 mg/dLで、どちらも基準を満たしている。`,
+    src:[FC, SRC+' p.2, p.3'] },
+
+  { t:'0:13', title:'産科危機的出血の宣言', v:{hr:134,sp:95,bp:'82/44',ebl:2700,al:true,lab:'洞性頻脈・乏尿'},
+    story:'産科危機的出血と判断した。',
+    q:{type:'multi',text:'宣言にあたって正しいものを選んでください。',options:[
+      {t:'ためらわずに宣言し、コマンダーを中心とした指揮命令系統で動く',ok:true},
+      {t:'緊急度に応じて交差適合試験を省略し、直ちに輸血を始める',ok:true},
+      {t:'緊急度コードを使って、輸血部門に迅速かつ的確に伝える',ok:true},
+      {t:'急ぐので、製剤のダブル・チェックは省く',ok:false,why:'ダブル・チェックは緊急時のヒューマンエラーを避けるために行う'},
+      {t:'高次施設への搬送を手配する',ok:false,why:'搬送は一次施設での対応。この患者は総合周産期母子医療センターにいる'}]},
+    ex:'「産科危機的出血」はコマンダーが宣言し、一次施設であれば高次施設へ搬送する。コマンダーは産科医、麻酔科医、救急医などで適切な人材を施設で事前に決めておくことが望ましい。宣言したら直ちに輸血を開始する。危機的出血発生時の基本的事項は、①非常事態宣言を躊躇しない、②コマンダー中心の指揮命令系統、③救命を最優先した輸血（緊急度に応じて交差適合試験を省略）、④緊急度コードによる輸血部門への連絡、⑤ダブル・チェック（緊急時のヒューマンエラーを回避）。',
+    src:[FC, SRC+' p.2, p.3'] }
+];
+
+const ledger = [
+  ['分娩前の確認','血液型・不規則抗体スクリーニング（妊娠後期にも再度）、分娩時の血管確保とバイタルサイン、緊急時の輸血までの時間','p.2','—'],
+  ['SI（ショックインデックス）','心拍数÷収縮期血圧。妊婦のSI 1は約1.5 L、SI 1.5は約2.5 Lの出血量と推測','p.1, p.2','計測した出血量だけにとらわれない'],
+  ['分娩後異常出血','SI 1以上（出血量では経腟1 L、帝王切開2 L以上）で対応開始','p.1','—'],
+  ['分娩後異常出血の対応','輸血準備（FFPの解凍を含む）、20 G以上の静脈路を横隔膜より頭側に複数、晶質液→人工膠質液、Hb・血小板・凝固検査の採血','p.1, p.2','—'],
+  ['トラネキサム酸','1 gをボーラス投与し、必要に応じて追加','p.1, p.2','追加量の記載はない'],
+  ['弛緩出血','子宮腔内バルーンタンポナーデを考慮。出血原因の検索と除去、酸素投与','p.1, p.2','—'],
+  ['宣言の基準','SI 1.5以上、産科DICスコア8点以上、フィブリノゲン150 mg/dL未満','p.1, p.2','DICスコアは8〜12点でDICへ進展の可能性が高い、13点以上でDIC（p.3）'],
+  ['宣言','コマンダーが宣言し、直ちに輸血開始。一次施設は高次施設へ搬送','p.1, p.2','基本的事項5つ（p.3）']
+];
+const LEDGER_HEAD = ['項目','このトレーニングでの扱い','対応指針 2022','補足','確認'];
+const INTRO = { title:'症例：帝王切開、児の娩出後に弛緩出血',
+  story:'総合周産期母子医療センターで帝王切開を行います。体重50 kg、血液型A型。あなたは担当麻酔科医です。',
+  basis:'「産科危機的出血への対応指針 2022」（日本産科婦人科学会など関連6団体）に準拠しています。',
+  last:'「産科危機的出血の宣言」で終わります。続きは「危機的出血トレーニング」で学べます。' };
+const NEXT = { href:'../bleeding/', label:'危機的出血への対応ガイドラインへ', note:'続き：同じ患者の宣言の直後から、「危機的出血トレーニング」で輸血と止血を学びます。' };
+// 続きのアプリへの行き先：公開サイト（github.io）とローカル確認では ../bleeding/。
+// それ以外（作者確認用の claude.ai アーティファクト）では相対リンクが届かないので、2本目のアーティファクトへ。
+if (!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) NEXT.href = 'https://claude.ai/artifact/NtfkmjWd3iW5RnA7NFWoMz';
+
+document.getElementById('lhead').innerHTML = LEDGER_HEAD.map(h=>`<th>${h}</th>`).join('');
+document.getElementById('ledger').innerHTML = ledger.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="st">原典と照合済み（2026年12月21日・作者確認）</td></tr>`).join('');
+const APP_NAME = '産科危機的出血トレーニング';
+
+/* ---------- 問題報告（Googleフォーム） ---------- */
+const REPORT = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdMOLw7-sQE5aHTuGLrjVY_X503Gjjza2_691-MDBcce6dCzw/viewform', entry: 'entry.1853969150' };
+function reportCtx(){
+  if (S.phase==='intro') return '症例紹介の画面';
+  if (S.phase==='end') return '結果の画面';
+  const st = stages[S.i];
+  return `場面${S.i+1}「${st.title}」${S.answered?'（解答後）':''}`;
+}
+function openReport(){
+  const ctx = APP_NAME + ' ' + reportCtx();
+  document.getElementById('dlgCtx').textContent = '報告する画面：' + ctx;
+  const go = document.getElementById('dlgGo'), no = document.getElementById('dlgNo');
+  if (REPORT.url){
+    const u = new URL(REPORT.url);
+    if (REPORT.entry){ u.searchParams.set('usp','pp_url'); u.searchParams.set(REPORT.entry, ctx); }
+    go.href = u.toString(); go.hidden = false; no.hidden = true;
+  } else { go.hidden = true; no.hidden = false; }
+  const d = document.getElementById('dlg'); d.classList.add('on');
+  document.getElementById('dlgX').focus();
+}
+function closeReport(){ document.getElementById('dlg').classList.remove('on'); }
+document.getElementById('dlg').addEventListener('click', e=>{ if (e.target.id==='dlg'||e.target.id==='dlgX'||e.target.id==='dlgGo') closeReport(); });
+addEventListener('keydown', e=>{ if (e.key==='Escape') closeReport(); });
+
+
+/* ---------- モニター ---------- */
+const $ = id => document.getElementById(id);
+const ecg = $('ecg'), pl = $('pl');
+const BASE = stages[0].v;
+let vit = BASE;
+const g = (x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+// 心電図：不整脈の場面だけ表示する。時間（秒）で形を作るので、心拍数が変わっても QRS などの幅は変わらない
+function beatShape(t, kind, rr){
+  if (t < -0.1 || t > 0.95) return 0;
+  const qt = 0.4*Math.sqrt(Math.min(rr||1, 1.5)), tp = 0.155 + qt - 0.07; // QT は心拍数で短くなる（RR の平方根に比例）
+  if (kind==='wide') return 0.07*g(t,0.06,0.022) + 0.72*g(t,0.23,0.042) - 0.55*g(t,0.32,0.04) - 0.28*g(t,0.56,0.07);
+  if (kind==='pvc') return 0.95*g(t,0.05,0.034) - 0.45*g(t,0.13,0.038) - 0.36*g(t,0.36,0.07);
+  const p = 0.1*g(t,0.06,0.022), qrs = -0.08*g(t,0.155,0.007) + 1.0*g(t,0.175,0.009) - 0.22*g(t,0.195,0.009);
+  return p + qrs + (kind==='peak' ? 0.62*g(t,tp,0.026) : 0.22*g(t,tp,0.05));
+}
+function ecgAt(s, v){
+  if (v.r==='vf') return 0.42*Math.sin(2*Math.PI*4.6*s)*(0.55+0.45*Math.sin(2*Math.PI*0.31*s)) + 0.2*Math.sin(2*Math.PI*6.7*s+1.3) + 0.12*Math.sin(2*Math.PI*2.9*s+0.4);
+  if (v.r==='flat') return 0;
+  const T = 60/(typeof v.hr==='number' && v.hr>0 ? v.hr : 60);
+  const kind = v.r==='wide' ? 'wide' : v.r==='peak' ? 'peak' : 'n';
+  let y = 0;
+  if (!/期外収縮/.test(v.lab||'')){ const k = Math.floor(s/T); for (let j=k-1;j<=k+1;j++) y += beatShape(s-j*T, kind, T); return y; }
+  // 心室性期外収縮：3拍ごとに早く出る（連結期 0.6拍）幅の広い拍と、そのあとの代償性休止
+  const C = 4*T, k = Math.floor(s/C);
+  for (let j=k-1;j<=k+1;j++) for (const [o,kd] of [[0,kind],[T,kind],[2*T,kind],[2.6*T,'pvc']]) y += beatShape(s-j*C-o, kd, T);
+  return y;
+}
+const isArr = v => !!v.r && v.r!=='sinus';
+function syncWave(){
+  const mon = document.querySelector('.mon'), arr = isArr(vit);
+  mon.classList.toggle('noecg', !arr);
+  mon.classList.toggle('nowave', !arr && !document.getElementById('cap'));
+}
+
+function ecgY(ph){
+  return 0.12*g(ph,0.18,0.025) - 0.12*g(ph,0.31,0.008) + 1.0*g(ph,0.33,0.009) - 0.25*g(ph,0.355,0.01) + 0.25*g(ph,0.6,0.045);
+}
+// 脈波：立ち上がり→ゆるやかな下降と切痕。高さは収縮期血圧に合わせて小さくする
+function plY(ph){
+  return 0.9*g(ph,0.22,0.07) + 0.35*g(ph,0.45,0.08);
+}
+const sbp = v => parseInt(String(v.bp),10);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0 = performance.now();
+function draw(now){
+  for (const [cv,col,fn] of [[ecg,'#3ff08a','e'],[pl,'#43d6ff','p']]){
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio||1;
+    if (!w) continue;
+    if (cv.width !== w*dpr){ cv.width = w*dpr; cv.height = h*dpr; }
+    const x = cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,w,h);
+    x.strokeStyle = col; x.lineWidth = 2; x.beginPath();
+    const tt = (now-t0)/1000, pxs = 110, per = 60/vit.hr;
+    const amp = fn==='e' ? 0.5 : 0.8*Math.max(0.3, Math.min(1, sbp(vit)/120));
+    for (let i=0;i<=w;i+=2){
+      const s = tt - (w-i)/pxs;
+      const ph = ((s/per)%1+1)%1;
+      const py = fn==='e' ? h*0.62 - ecgY(ph)*h*amp : h*0.9 - plY(ph)*h*amp;
+      i ? x.lineTo(i,py) : x.moveTo(i,py);
+    }
+    x.stroke();
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+function setVitals(v, clk){
+  vit = v; syncWave();
+  $('vhr').textContent = v.hr; $('vsp').textContent = v.sp; $('vbp').textContent = v.bp;
+  $('vebl').textContent = Number(v.ebl).toLocaleString('ja-JP');
+  const s = C.shockIndex(v.hr, sbp(v));
+  $('rhy').textContent = v.lab + (s.ok ? '　SI ' + s.si.toFixed(1) : '');
+  $('clk').textContent = /^\d/.test(clk) ? 'T+' + clk : clk;
+  $('al').classList.toggle('on', v.al); $('led').classList.toggle('al', v.al);
+  if (still) draw(performance.now());
+}
+const ro = new ResizeObserver(()=>draw(performance.now())); ro.observe(ecg);
+
+/* ---------- トレーニング ---------- */
+let S = {phase:'intro', i:0, picks:[], scores:[], answered:false, started:0, elapsed:0, order:{}};
+// 選択肢の表示順を場面ごとにシャッフル。正解が先頭や末尾にまとまる並びは避ける
+function shuffled(q){
+  const n = q.options.length, ok = q.options.map(o=>o.ok);
+  const need = ok.filter(Boolean).length;
+  for (let t=0; t<50; t++){
+    const a = [...Array(n).keys()];
+    for (let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    const front = a.slice(0,need).every(k=>ok[k]);
+    const back = a.slice(n-need).every(k=>ok[k]);
+    if (need===1 || (!front && !back)) return a;
+  }
+  return [...Array(n).keys()];
+}
+function orderFor(i){
+  S.order = S.order || {};
+  const n = stages[i].q.options.length;
+  if (!Array.isArray(S.order[i]) || S.order[i].length!==n) S.order[i] = shuffled(stages[i].q);
+  return S.order[i];
+}
+const card = $('card');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(){ render0(); shell(); }
+// 一画面型：カードの中身を「本文（内側でスクロール）」と「ボタン（下に固定）」に分ける。文章は変えない
+function shell(){
+  const key = S.phase + ':' + S.i + ':' + S.answered, keep = card.dataset.key === key ? (card.dataset.top|0) : 0;
+  const cb = document.createElement('div'), cf = document.createElement('div');
+  cb.className = 'cb'; cf.className = 'cf';
+  const acts = [...card.querySelectorAll('.acts')];
+  while (card.firstChild) cb.appendChild(card.firstChild);
+  acts.forEach(a => cf.appendChild(a));
+  card.append(cb, cf);
+  const done = S.phase==='play' && S.answered;
+  card.classList.toggle('done', done);
+  if (done){
+    const fb = cb.querySelector('.fb'), h = fb && fb.querySelector('h3'), hrow = cb.querySelector('.hrow'), st = cb.querySelector('.story');
+    if (h && hrow){ h.className = 'res' + (fb.classList.contains('ng') ? ' ng' : ''); hrow.after(h); }
+    // 並び：結果 → 解説・出典 → 選択肢の正誤 → 場面の状況と問い（タップで開く）
+    if (fb && h) h.after(fb);
+    const q = cb.querySelector('.q'), opts = cb.querySelector('.opts');
+    const d = document.createElement('details'); d.className = 'sd'; d.innerHTML = '<summary>場面の状況と問いを見る</summary>';
+    if (st) d.appendChild(st); if (q) d.appendChild(q);
+    if (opts) opts.after(d); else cb.appendChild(d);
+  }
+  card.dataset.key = key; cb.scrollTop = keep;
+  cb.addEventListener('scroll', () => { card.dataset.top = cb.scrollTop; }, {passive:true});
+}
+function render0(){
+  if (S.phase==='intro') return intro();
+  if (S.phase==='end') return end();
+  const st = stages[S.i], q = st.q, multi = q.type==='multi', need = q.options.filter(o=>o.ok).length;
+  setVitals(st.v, st.t);
+  const res = S.answered ? C.scoreAnswer(q, S.picks) : null;
+  const clk = /^\d/.test(st.t) ? 'T+'+st.t : st.t;
+  card.innerHTML = `
+    <div class="meta"><span class="tt">${esc(clk)}</span><span>場面 ${S.i+1} / ${stages.length}</span>
+      <span class="prog">${stages.map((_,k)=>`<span class="${k<S.i?'d':k===S.i?'c':''}"></span>`).join('')}</span></div>
+    <div class="hrow"><h2 tabindex="-1" id="ttl">${esc(st.title)}</h2><button class="rep" id="rep">問題を報告</button></div>
+    <p class="story">${esc(st.story)}</p>
+    <p class="q">${esc(q.text)}<em class="${S.picks.length===(multi?need:1)?'full':''}">${multi?`${need}つ選択（${S.answered?need:S.picks.length}/${need}）`:'1つ選択'}</em></p>
+    <ul class="opts ${multi?'':'one'}">${orderFor(S.i).map(k=>{
+      const o = q.options[k], on = S.picks.includes(k);
+      let cls='', tag='';
+      if (S.answered){ if (o.ok && on){cls='ok';tag='正解';} else if(!o.ok && on){cls='ng';tag='誤り';} else if(o.ok){cls='miss';tag='選ぶべき';} }
+      return `<li><button id="o${k}" data-k="${k}" aria-pressed="${on}" class="${cls}" ${S.answered?'disabled':''}><span class="mk">${on?'✓':''}</span><span class="tx">${esc(o.t)}${S.answered&&o.why&&on?`<br><small>${esc(o.why)}</small>`:''}</span><span class="tag">${tag}</span></button></li>`;}).join('')}</ul>
+    ${S.answered ? `<div class="fb ${res===1?'':'ng'}"><h3>${res===1?'正解':res>0?'一部正解':'不正解'}（${Math.round(res*100)}点）</h3><p>${esc(st.ex)}</p><p class="src">出典：${st.src.map(esc).join(' / ')}</p>
+      <div class="acts"><button class="btn" id="next">${S.i<stages.length-1?'次の場面へ':'結果を見る'}</button></div></div>`
+    : `<div class="acts"><button class="btn" id="go" ${S.picks.length===(multi?need:1)?'':'disabled'}>決定</button></div>`}`;
+  const fb = card.querySelector('.fb');
+  card.style.paddingBottom = fb && getComputedStyle(fb).position==='fixed' ? (fb.offsetHeight+16)+'px' : '';
+}
+
+
+function intro(){
+  setVitals(BASE, stages[0].t);
+  card.style.paddingBottom='';
+  card.innerHTML = `<div class="intro">
+    <h2>${esc(INTRO.title)}</h2>
+    <p class="story">${esc(INTRO.story)}</p>
+    <ul><li>全${stages.length}場面。場面ごとに対応を選びます。</li><li>選ぶたびに解説と出典が表示されます。</li><li>${esc(INTRO.basis)}</li><li>最後に得点とランクが出ます。${INTRO.last?esc(INTRO.last):''}</li></ul>
+    <p class="warn">学習用の試作です。原典との照合は済んでいますが、第三者による監修はまだです。実際の診療判断には使えません。</p>
+    <div class="acts"><button class="btn" id="start">はじめる</button></div>
+    <div class="acts"><button class="rep" id="rep">問題を報告</button></div></div>`;
+}
+
+function end(){
+  setVitals(stages[stages.length-1].v, stages[stages.length-1].t);
+  const total = S.scores.reduce((a,b)=>a+b,0), ratio = total/stages.length;
+  const m = Math.floor(S.elapsed/60), s = String(Math.round(S.elapsed%60)).padStart(2,'0');
+  card.style.paddingBottom='';
+  card.innerHTML = `<h2>結果</h2>
+    <div class="big"><b>${C.rank(ratio)}</b><span>${Math.round(ratio*100)}点 / 100点<br>所要時間 ${m}分${s}秒</span></div>
+    <ul class="rows">${stages.map((st,k)=>`<li><span>${k+1}. ${esc(st.title)}</span><span class="tr"><i style="width:${Math.round(S.scores[k]*100)}%"></i></span><span class="s">${Math.round(S.scores[k]*100)}</span></li>`).join('')}</ul>
+    ${NEXT ? `<p class="story" style="margin:16px 0 0">${esc(NEXT.note)}</p><div class="acts"><a class="btn" id="nextapp" href="${NEXT.href}">${esc(NEXT.label)}</a></div>` : ''}
+    <div class="acts"><button class="rep" id="rep">問題を報告</button><a class="btn ghost" href="https://jinsuke0829-ship-it.github.io/anes-apps/">ほかのトレーニング</a><button class="btn${NEXT?' ghost':''}" id="again">もう一度</button></div>`;
+}
+
+card.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id==='rep'){ openReport(); return; }
+  if (b.id==='start'){ S = {phase:'play',i:0,picks:[],scores:[],answered:false,started:Date.now(),elapsed:0,order:{}}; }
+  else if (b.id==='again'){ S.phase='intro'; }
+  else if (b.dataset.k!==undefined && !S.answered){
+    const k = +b.dataset.k, q = stages[S.i].q;
+    if (q.type==='single') S.picks=[k];
+    else { const need = q.options.filter(o=>o.ok).length; S.picks = S.picks.includes(k) ? S.picks.filter(x=>x!==k) : S.picks.length<need ? [...S.picks,k] : S.picks; }
+  }
+  else if (b.id==='go'){ S.answered=true; S.scores[S.i]=C.scoreAnswer(stages[S.i].q,S.picks); }
+  else if (b.id==='next'){
+    if (S.i<stages.length-1){ S.i++; S.picks=[]; S.answered=false; }
+    else { S.phase='end'; S.elapsed=(Date.now()-S.started)/1000; record(); }
+  }
+  else return;
+  save(); render();
+  const mon = document.querySelector('.mon');
+  const top = getComputedStyle(mon).position==='sticky' && innerWidth<=860 ? mon.offsetHeight : 0;
+  if (['start','next','again'].includes(b.id)) scrollTo({top: 0});
+  const f = b.id==='go' ? card.querySelector('#next') : b.id==='next'||b.id==='start' ? card.querySelector('#ttl') : document.getElementById(b.id) || document.getElementById('o'+b.dataset.k);
+  if (f) f.focus({preventScroll:true});
+});
+
+// 記録はこの端末のブラウザに残す（一覧でランク・途中経過を表示し、一覧の「未回答に戻す」で消す）
+const KEY = 'ob-bleedingq', REC = 'anes:rec:ob-bleeding';
+function readRec(){ try{ return JSON.parse(localStorage.getItem(REC)||'null') || {}; }catch(_){ return {}; } }
+function writeRec(r){ try{ localStorage.setItem(REC, JSON.stringify(r)); }catch(_){} }
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(_){}
+  const r = readRec();
+  r.prog = S.phase==='play' ? {done: S.i + (S.answered?1:0), total: stages.length} : null;
+  writeRec(r);
+}
+function record(){
+  const ratio = S.scores.reduce((a,b)=>a+b,0)/stages.length;
+  const now = {rank: C.rank(ratio), score: Math.round(ratio*100), at: Date.now()};
+  const r = readRec();
+  r.last = now; if (!r.best || now.score > r.best.score) r.best = now;
+  writeRec(r);
+}
+window.claude?.hot?.snapshot(()=>S);
+function start(d){
+  if (d && d.phase) S = d;
+  else { try{ const x = JSON.parse(localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||'null'); if (x && x.phase) S = x; }catch(_){} }
+  render(); requestAnimationFrame(draw);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

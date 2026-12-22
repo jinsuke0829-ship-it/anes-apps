@@ -1,0 +1,17 @@
+{
+  "name": "危機的出血トレーニング",
+  "short_name": "危機的出血トレ",
+  "description": "危機的出血への対応を、手術室の場面ごとに学ぶ学習用トレーニング（危機的出血への対応ガイドライン 2025年4月改訂 準拠・学習用の試作）",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#570d19",
+  "theme_color": "#570d19",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
