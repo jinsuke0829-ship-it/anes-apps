@@ -24,6 +24,7 @@ b{display:block;font-size:18px;line-height:1.3}
 small{display:block;color:var(--mute);font-size:13px;line-height:1.5;margin-top:4px}
 a.c{background:linear-gradient(135deg,var(--cb) 0%,var(--card) 75%);border-color:color-mix(in srgb,var(--c) 45%,transparent)}a.c:hover{border-color:var(--c)}a.c:focus-visible{outline-color:var(--c)}
 li{position:relative;display:grid}.st{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px;line-height:1.3}.st span{padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}.st .best{background:var(--c,var(--acc));border-color:transparent;color:#140810;font-weight:900}.st .best em{font-style:normal;font-size:16px;margin:0 3px}.st .done{color:var(--ink);border-color:var(--c,var(--acc));font-weight:700}.st .prog{color:var(--ink);border-color:var(--c,var(--acc))}a.has{padding-bottom:58px}.reset{position:absolute;right:12px;bottom:12px;min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#0008;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.reset:hover{border-color:var(--ink)}.reset:focus-visible{outline:3px solid var(--acc);outline-offset:2px}dialog{max-width:min(92vw,420px);border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:18px 18px 14px}dialog::backdrop{background:#000a}dialog p{margin:0 0 14px;line-height:1.6}.dacts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.dacts button{min-height:44px;padding:8px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink)}.dacts .ok{background:#ff5a68;border-color:#ff5a68;color:#1a0306}.dacts button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.new{display:inline-block;vertical-align:.15em;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--c,#ffd84a);color:#140810;font:900 12px/1.5 system-ui,sans-serif;letter-spacing:.04em}
 .warn{margin-top:28px;font-size:14px;color:#ffd1d5;background:#3a1a22;border-radius:12px;padding:12px 14px}
 </style>
 </head>
@@ -42,6 +43,14 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 // 各トレーニングの記録（この端末のブラウザに保存。アプリ側が書く）
 const recKey = id => 'anes:rec:' + id;
 const readRec = id => { try{ return JSON.parse(localStorage.getItem(recKey(id))||'null') || {}; }catch(_){ return {}; } };
+// NEW：apps.json の added（一覧に追加した日、YYYY-MM-DD）から7日間だけ出す。8日目から自動で消える
+const isNew = a => {
+  const m = typeof a.added==='string' && a.added.match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return false;
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((today - new Date(+m[1], +m[2]-1, +m[3])) / 86400000);
+  return days >= 0 && days < 7;
+};
+const newTag = a => isNew(a) ? '<span class="new">NEW</span>' : '';
 const okRec = x => x && /^[SABC]$/.test(x.rank) && Number.isFinite(x.score);
 function status(a){
   const r = readRec(a.id), out = [];
@@ -56,9 +65,9 @@ function status(a){
 let APPS = [];
 function render(){
   document.getElementById('list').innerHTML = APPS.filter(a=>a.public).map(a=>{
-    if (a.url) return `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${a.icon?`<img src="${esc(a.icon)}" alt="">`:`<span class="ext" aria-hidden="true">${esc(a.name.trim()[0]||'?')}</span>`}<span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small></span></a></li>`;
+    if (a.url) return `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${a.icon?`<img src="${esc(a.icon)}" alt="">`:`<span class="ext" aria-hidden="true">${esc(a.name.trim()[0]||'?')}</span>`}<span><b>${esc(a.name)}${newTag(a)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small></span></a></li>`;
     const s = status(a), col = hex(a.color)&&hex(a.bg);
-    return `<li${col?` style="--c:${a.color}"`:''}><a href="${esc(a.id)}/" class="${col?'c':''}${s.has?' has':''}"${col?` style="--c:${a.color};--cb:${a.bg}"`:''}><img src="${esc(a.id)}/icons/icon-192.png" alt=""><span><b>${esc(a.name)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small>${s.html}</span></a>${s.has?`<button class="reset" data-id="${esc(a.id)}" aria-label="${esc(a.name)}を未回答に戻す">未回答に戻す</button>`:''}</li>`;
+    return `<li${col?` style="--c:${a.color}"`:''}><a href="${esc(a.id)}/" class="${col?'c':''}${s.has?' has':''}"${col?` style="--c:${a.color};--cb:${a.bg}"`:''}><img src="${esc(a.id)}/icons/icon-192.png" alt=""><span><b>${esc(a.name)}${newTag(a)}</b><small>${esc(a.guideline)}・${esc(a.status)}</small>${s.html}</span></a>${s.has?`<button class="reset" data-id="${esc(a.id)}" aria-label="${esc(a.name)}を未回答に戻す">未回答に戻す</button>`:''}</li>`;
   }).join('');
 }
 const dlg = document.getElementById('dlg');
