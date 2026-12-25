@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アナフィラキシートレーニング</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f3b3a">
+<meta name="description" content="周術期アナフィラキシー対応の学習用トレーニング（試作）">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="アナフィラキシー">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--acc:#5cc8b8;--bg:#0f3b3a;--drape:#17524e;--ink:#f2f7f9;--mute:#a9c9c5;--case:#d5dadd;--case2:#b4bcc1;--screen:#04080a;--ecg:#3ff08a;--spo:#43d6ff;--bp:#ff5a68;--alarm:#ff3b4a;--ok:#3ff08a;--card:#132c2b;--line:#35605c}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(160deg,var(--drape),var(--bg) 60%);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header,main,footer{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{padding-block:22px 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;margin:0;font-weight:900;letter-spacing:.01em}
+header p{margin:0;color:var(--mute);font-size:15px}
+.home{flex-basis:100%;display:inline-flex;align-items:center;min-height:36px;color:var(--mute);font-size:14px;font-weight:700;text-decoration:none}
+.home:hover{color:var(--ink)}.home:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.acts a.btn{display:inline-flex;align-items:center;text-decoration:none}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start;padding-block:10px 28px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.mon{background:linear-gradient(180deg,var(--case),var(--case2));border-radius:22px;padding:14px 14px 18px;box-shadow:0 18px 40px #0007,inset 0 2px 0 #fff8,inset 0 -3px 0 #0002}
+@media(min-width:861px){.mon{position:sticky;top:16px}}
+.brand{display:flex;justify-content:space-between;align-items:center;color:#4a555c;font:700 13px "Chakra Petch",sans-serif;padding:0 6px 8px}
+.led{width:10px;height:10px;border-radius:50%;background:#3ff08a;box-shadow:0 0 8px #3ff08a}
+.led.al{background:var(--alarm);box-shadow:0 0 10px var(--alarm)}
+.scr{background:var(--screen);border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 3px #222a30,inset 0 0 30px #000;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:6px 10px;font-family:"Chakra Petch",sans-serif}
+.wav{display:grid;grid-template-rows:auto 1fr auto 1fr;gap:2px}
+.wl{font-size:13px;letter-spacing:.02em}
+canvas{width:100%;height:78px;display:block}
+.num{display:grid;gap:6px;align-content:start}
+.num div{line-height:1;font-variant-numeric:tabular-nums}#clk{font-variant-numeric:tabular-nums}
+.num small{display:block;font-size:13px;opacity:.85;margin-bottom:2px}
+.num b{font-size:40px;font-weight:700}
+.hr{color:var(--ecg)}.sp{color:var(--spo)}.bpv{color:var(--bp)}.bpv b{font-size:26px}
+.bar{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#cfd8dc;border-top:1px solid #1d272d;padding-top:6px}
+.alarm{color:var(--alarm);font-weight:700;visibility:hidden}
+.alarm.on{visibility:visible;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.knobs{display:flex;gap:10px;justify-content:flex-end;padding:10px 6px 0}
+.knobs i{width:26px;height:10px;border-radius:5px;background:#8a959b;box-shadow:inset 0 -2px 0 #0003}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:6px}
+.tt{font-family:"Chakra Petch",sans-serif;color:var(--ecg);font-weight:700}
+.prog{display:flex;gap:4px;flex:1 1 120px}
+.prog span{height:6px;flex:1;border-radius:3px;background:#2e514e}
+.prog span.d{background:var(--acc)}.prog span.c{background:var(--ink)}
+h2:focus{outline:none}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:4px 0 10px;text-wrap:balance}
+.story{background:#0e2221;border-radius:12px;padding:12px 14px;margin:0 0 16px;border:1px solid #27504c}
+.q{font-weight:700;margin:0 0 10px}
+.q em{font-style:normal;color:#04201d;background:var(--acc);border-radius:999px;padding:1px 10px;font-size:14px;margin-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q em.full{background:var(--ok)}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opts button{width:100%;text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #3f716c;background:#1a3c3a;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+@media(hover:hover){.opts button:hover:not(:disabled){border-color:var(--acc)}}
+.opts button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts button[aria-pressed=true]{border-color:var(--acc);background:#24544f}
+.opts .mk{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #6fb3aa;margin-top:2px;display:grid;place-items:center;font-size:14px;font-weight:900}
+.one .mk{border-radius:50%}
+.opts button[aria-pressed=true] .mk{background:var(--acc);border-color:var(--acc);color:#04201d}
+.opts button.ok{border-color:var(--ok);background:#0f4a37}
+.opts button.ng{border-color:var(--alarm);background:#4a1820}
+.opts button.miss{border-color:var(--ok);border-style:dashed}/* 回答後の正誤表示（回答前の見た目は共通のまま） */.opts button.ng{border-color:#ffc2c8;box-shadow:inset 0 0 0 2px #ffc2c8;background:repeating-linear-gradient(135deg,#1e0609 0 9px,#2c0a10 9px 18px)}.opts button.ng .mk{background:#ff3b4a;border-color:#fff;color:#fff;font-size:0}.opts button.ng .mk::before{content:"\2715";font-size:13px;line-height:1}.opts button.ng .tag{background:#fff;color:#a8000f;padding:2px 9px;border-radius:999px;font-weight:900}.opts button.ng .tag::before{content:"\2715\00a0"}.opts button.ok{box-shadow:inset 0 0 0 1px var(--ok)}.opts button.ok .mk{background:var(--ok);border-color:var(--ok);color:#04250f}.opts button.ok .tag{background:var(--ok);color:#04250f;padding:2px 9px;border-radius:999px;font-weight:900}.opts button.ok .tag::before{content:"\2713\00a0"}.opts button.miss .tag{color:var(--ok);border:1.5px dashed var(--ok);padding:1px 8px;border-radius:999px}
+.opts button:disabled{cursor:default;opacity:1}
+.opts .tx{flex:1 1 auto;text-wrap:pretty}
+.opts .tag{flex:none;margin-left:4px;font-size:13px;font-weight:700;white-space:nowrap;align-self:center}
+.acts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}.intro .acts{justify-content:center}
+.btn{min-height:48px;transition-property:transform,opacity,background-color;transition-duration:150ms;transition-timing-function:ease-out;padding:10px 22px;border-radius:999px;border:0;background:var(--ink);color:#082523;font:700 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.btn:active:not(:disabled),.opts button:active:not(:disabled){transform:scale(.97)}
+.opts button{transition-property:transform,border-color,background-color;transition-duration:150ms;transition-timing-function:ease-out}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--mute);margin-left:8px}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;background:#0e2221;border-left:4px solid var(--ok)}
+.fb.ng{border-left-color:var(--alarm)}
+.fb h3{margin:0 0 6px;font-size:18px}
+.fb p{margin:0 0 6px}
+.src{font-size:13px;color:var(--mute)}
+.big{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.big b{font:700 clamp(64px,10vw,96px)/1 "Chakra Petch",sans-serif;color:var(--acc)}
+.rows{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;font-size:15px}
+.rows .tr{height:8px;background:#2e514e;border-radius:4px;overflow:hidden}
+.rows .tr i{display:block;height:100%;background:var(--acc)}
+.rows .s{text-align:right;font-family:"Chakra Petch",sans-serif}
+.intro ul{padding-left:1.2em;margin:8px 0}
+.warn{font-size:14px;color:#ffd1d5;background:#3a1a22;border-radius:10px;padding:10px 12px;margin-top:14px}
+footer{padding-block:8px 40px;color:var(--mute);font-size:14px}
+footer h2{font-size:20px;color:var(--ink);margin:18px 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink)}
+.st{color:#ffb4bb}.st.ok{color:var(--ok)}
+@media(max-width:600px){header{padding-block:10px 6px}h1{font-size:24px}header p{display:none}main{padding-top:4px;gap:12px}.card{padding:14px 14px 16px;border-radius:16px}h2{font-size:21px;margin:0 0 6px}.story{font-size:15px;line-height:1.55;padding:8px 11px;margin-bottom:10px}.q{font-size:15px;margin-bottom:8px}.opts{gap:6px}.opts button{min-height:44px;padding:8px 11px;font-size:15px;line-height:1.45}.opts .mk{width:20px;height:20px;margin-top:1px}.meta{margin-bottom:2px;font-size:13px}.acts{margin-top:10px}.fb h3{font-size:17px}.fb p{font-size:15px;line-height:1.6}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}}
+.rep{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid #6fb3aa;background:transparent;color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;margin-left:auto;transition-property:transform,border-color;transition-duration:150ms}
+@media(hover:hover){.rep:hover{border-color:var(--acc)}}.rep:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.rep:active{transform:scale(.97)}
+[hidden]{display:none!important}
+.hrow{display:flex;align-items:center;gap:10px}.hrow h2{flex:1 1 auto}.hrow .rep{flex:none;min-height:40px;padding:4px 12px;font-size:13px}
+@media(max-width:860px){.mon{position:sticky;top:0;z-index:2;padding:6px;border-radius:0 0 16px 16px;margin-inline:calc(-1*max(16px,4vw))}.brand,.knobs,.wl.sp,#pl{display:none}.wav{grid-template-rows:auto 1fr}canvas{height:34px}.bar{padding-top:3px}.num{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 10px}.num b{font-size:22px}.bpv b{font-size:17px}.scr{grid-template-columns:minmax(0,1fr);padding:6px 10px;gap:3px}.fb{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;border-radius:18px 18px 0 0;border-left:0;border-top:4px solid var(--ok);max-height:58vh;overflow:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px #0009}.fb.ng{border-top-color:var(--alarm)}.fb .acts{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.alarm.on{animation:none}}
+:root{--co2:#ffd84a;--tmp:#ff9a3c}
+.co{color:var(--co2)}.tp{color:var(--tmp)}
+.num b{font-size:34px}
+@media(max-width:860px){.wl.co,#cap{display:none}.num{grid-template-columns:repeat(4,auto)}.num b{font-size:21px}.bpv b{font-size:15px}}
+
+/* ===== 一画面型（スクロールを減らす）：本文は内側でスクロール、ボタンは下に固定 ===== */
+:root{--hh:52px}
+header{height:var(--hh);padding-block:0;flex-wrap:nowrap;align-items:center;gap:12px}
+.home{flex:none;flex-basis:auto;min-height:44px}
+h1{font-size:clamp(18px,2.2vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header p{display:none}
+main{height:calc(100vh - var(--hh));height:calc(100dvh - var(--hh));padding-block:0 12px;grid-template-rows:minmax(0,1fr);align-items:start}
+.card{height:100%;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.cb{flex:1 1 auto;min-height:0;overflow-y:auto;padding:clamp(12px,2.2vw,22px) clamp(14px,2.4vw,24px) 12px}
+.cf{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;padding:10px clamp(14px,2.4vw,24px) calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,#000)}
+.cf:empty{display:none}
+.cf .acts{display:contents}
+.cf .rep{order:-1;margin-left:0;margin-right:auto}
+.cf .btn.ghost{margin-left:0}
+.sd summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:32px;display:flex;align-items:center}
+.sd .story{margin:4px 0 0}
+.res{margin:0 0 8px;padding:6px 12px;border-radius:10px;font-size:18px;line-height:1.35;font-weight:900;background:#0f4a37;color:#d8ffe8;border-left:5px solid var(--ok)}
+.res.ng{background:#4a1820;color:#ffe3e6;border-left-color:#ffc2c8}
+.card .fb{position:static;max-height:none;overflow:visible;box-shadow:none;border-radius:12px;border-top:0;border-left:4px solid var(--ok);margin-top:10px;padding:10px 12px}
+.card .fb.ng{border-left-color:var(--alarm)}
+.done .q{font-size:14px;margin-bottom:6px}
+.card.done .opts{gap:4px;margin-top:8px}
+.card.done .fb{margin-top:0}
+.sd{margin:10px 0 0}
+.card.done .opts button{min-height:0;padding:5px 8px;font-size:13px;line-height:1.38;gap:7px}
+.done .opts .mk{width:18px;height:18px;font-size:12px;margin-top:1px}
+.done .opts .tag{font-size:12px}
+.done .opts small{font-size:12px;line-height:1.45;display:block;margin-top:2px;color:var(--mute)}
+@media(min-width:861px){.mon{top:0}}
+@media(max-width:860px){
+  :root{--hh:44px}
+  main{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-bottom:6px}
+  .hrow .rep{min-height:34px;padding:2px 10px;font-size:12px}
+  main{padding-inline:8px}
+  header{padding-inline:12px}
+  .mon{margin-inline:-8px}
+  .cb{padding:10px 12px 10px}
+  .cf{padding-inline:12px}
+  .res{font-size:16px;padding:4px 10px;margin-bottom:6px}
+  .card .fb{padding:8px 10px}
+  .card .fb p{line-height:1.5;margin-bottom:4px}
+  .card .fb .src{font-size:12px}
+  .cf{padding-block:8px calc(8px + env(safe-area-inset-bottom,0px))}
+  .big b{font-size:52px}
+  .rows{gap:3px;margin-top:4px}
+  .card{flex:1 1 auto;height:auto;width:100%}
+  .mon{position:static;flex:none;width:auto;padding:4px 6px;border-radius:0 0 14px 14px}
+  .scr{padding:4px 8px;gap:2px}
+  .wav{position:relative;display:block}
+  .wl.hr{position:absolute;top:0;left:0;font-size:10px;line-height:1}
+  canvas{height:22px}
+  .num{gap:2px 8px}
+  .num small{font-size:10px;margin-bottom:1px}
+  .num b{font-size:18px}
+  .bpv b{font-size:15px}
+  .bar{font-size:11px;padding-top:2px}
+  .cf .btn{flex:1 1 auto;min-height:46px;padding:8px 16px;font-size:15px}
+}
+@media(max-width:600px){
+  h2{font-size:19px;margin:0 0 6px}
+  .meta{font-size:12px;margin-bottom:0}
+  .story{font-size:14px;line-height:1.5;padding:7px 10px;margin-bottom:8px}
+  .q{font-size:14px;margin-bottom:6px}
+  .opts{gap:5px}
+  .opts button{font-size:14px;line-height:1.4;padding:7px 10px}
+  .intro ul{font-size:14px;line-height:1.5;margin:6px 0}
+  .warn{font-size:13px;padding:8px 10px;margin-top:8px}
+  .card .fb p{font-size:14px;line-height:1.55}
+  .rows li{font-size:13px}
+  .big{margin:2px 0 8px}
+}
+
+/* 波形：心電図は不整脈の場面だけ。SpO₂脈波は出さない（数値で示す） */
+#pl,.wl.sp{display:none!important}
+.mon.noecg #ecg,.mon.noecg .wl.hr{display:none}
+.mon.nowave .wav{display:none}
+.mon.nowave .scr{grid-template-columns:minmax(0,1fr)}
+.mon.nowave .num{grid-template-columns:repeat(4,auto);justify-content:space-between}
+@media(min-width:861px){.mon .wav{grid-template-rows:none;grid-auto-rows:auto;align-content:start}.wav:not(:has(#cap)) #ecg{height:150px}}
+@media(max-width:860px){.mon.noecg .wav{display:none}.mon .scr canvas#ecg{height:40px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <a class="home" href="https://jinsuke0829-ship-it.github.io/anes-apps/">‹ アプリ一覧</a>
+  <h1>アナフィラキシートレーニング</h1>
+  <p>周術期のアナフィラキシーに、正しく動けるか。</p>
+</header>
+
+<main>
+  <section class="mon" aria-label="患者モニター">
+    <div class="brand"><span>OR MONITOR</span><span class="led" id="led"></span></div>
+    <div class="scr">
+      <div class="wav">
+        <span class="wl hr">II　心電図</span>
+        <canvas id="ecg" aria-hidden="true"></canvas>
+        <span class="wl co">カプノグラム</span>
+        <canvas id="cap" aria-hidden="true"></canvas>
+      </div>
+      <div class="num">
+        <div class="hr"><small>HR</small><b id="vhr">72</b></div>
+        <div class="co"><small>ETCO₂ mmHg</small><b id="vco">38</b></div>
+        <div class="tp"><small>SpO₂ %</small><b id="vtp">99</b></div>
+        <div class="bpv"><small>NIBP mmHg</small><b id="vbp">118/70</b></div>
+      </div>
+      <div class="bar"><span id="rhy">洞調律</span><span class="alarm" id="al">ALARM</span><span id="clk">T+0:00</span></div>
+    </div>
+    <div class="knobs"><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+
+<footer>
+  <h2>出典と確認状況</h2>
+  <p>日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021）（2021年2月26日制定）をもとにした学習用の試作です。原文との照合と作者の確認は済んでいます（2026年12月25日）。実際の患者の診療判断には使わないでください。</p>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>項目</th><th>このトレーニングでの扱い</th><th>ガイド掲載ページ</th><th>補足</th><th>確認</th></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table>
+  </div>
+</footer>
+
+<script src="core.js"></script>
+<script>
+{
+const C = window.Core;
+
+const stages = [
+ {
+  "t": "0:00",
+  "title": "気づく",
+  "v": {
+   "hr": 128,
+   "co": 26,
+   "tp": "93",
+   "bp": "58/32",
+   "r": "sinus",
+   "al": true,
+   "lab": "洞性頻脈・血圧低下"
+  },
+  "story": "ロクロニウムとセファゾリンを投与して挿管した数分後、血圧が118/70から58/32 mmHgに下がり、心拍数は128になった。気道内圧が上がり、ETCO₂は下がっている。体は覆布の下で、皮膚は見えない。",
+  q: {type: "single",
+   "text": "まずどう判断しますか？",
+   "options": [
+    {
+     "t": "アナフィラキシーを疑い、覆布をめくって皮膚を確認しながら治療を始める",
+     "ok": true
+    },
+    {
+     "t": "皮疹が見えないので、アナフィラキシーは否定する",
+     "ok": false
+    },
+    {
+     "t": "導入薬による血圧低下と考え、5分間様子を見る",
+     "ok": false
+    },
+    {
+     "t": "原因薬物の検査結果が出るまで治療を待つ",
+     "ok": false
+    }
+   ]
+  },
+  "ex": "周術期は覆布のため皮膚症状を見落としやすい。被疑薬を投与した後の血圧低下や、昇圧薬に反応しないショックは、皮膚症状がなくてもアナフィラキシーを疑って治療を始める。血圧低下の鑑別には、出血性ショック、心原性ショック、肺塞栓、心タンポナーデ、緊張性気胸などがある。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.15, p.17, p.19"
+  ]
+ },
+ {
+  "t": "0:01",
+  "title": "最初の行動",
+  "v": {
+   "hr": 134,
+   "co": 24,
+   "tp": "91",
+   "bp": "50/28",
+   "r": "sinus",
+   "al": true,
+   "lab": "洞性頻脈・血圧低下"
+  },
+  "story": "アナフィラキシーを疑った。前胸部に紅斑が広がっている。",
+  q: {type: "multi",
+   "text": "直ちに行うことを選んでください。",
+   "options": [
+    {
+     "t": "原因と思われる薬物の投与をすべて中止する",
+     "ok": true
+    },
+    {
+     "t": "応援を呼び、経過と治療内容の記録を始めてもらう",
+     "ok": true
+    },
+    {
+     "t": "仰臥位で下肢を挙上する",
+     "ok": true
+    },
+    {
+     "t": "100％酸素で換気する",
+     "ok": true
+    },
+    {
+     "t": "抗ヒスタミン薬を投与して、効くかどうか待つ",
+     "ok": false,
+     "why": "抗ヒスタミン薬は第二選択で、アドレナリンより先にしない"
+    },
+    {
+     "t": "上半身を起こして換気しやすくする",
+     "ok": false,
+     "why": "循環虚脱では下肢挙上が基本"
+    }
+   ]
+  },
+  "ex": "原因と思われる薬物を中止し、人を集めて記録する。仰臥位で下肢を挙上し、気管挿管されていれば100％酸素（挿管前ならマスクで6〜8 L/分）。静脈路がなければ確保する。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.22〜23"
+  ]
+ },
+ {
+  "t": "0:02",
+  "title": "アドレナリン静注",
+  "v": {
+   "hr": 140,
+   "co": 20,
+   "tp": "89",
+   "bp": "44/24",
+   "r": "sinus",
+   "al": true,
+   "lab": "洞性頻脈・循環虚脱"
+  },
+  "story": "血圧は44/24 mmHg。橈骨動脈の拍動は弱い。静脈路は確実に使える。体重は60 kg。",
+  q: {type: "single",
+   "text": "最初の投与として適切なものは？",
+   "options": [
+    {
+     "t": "アドレナリン0.05〜0.3 mgを静注し、必要に応じて追加する",
+     "ok": true
+    },
+    {
+     "t": "アドレナリン1 mgを急速静注する",
+     "ok": false,
+     "why": "心停止でない患者には過量"
+    },
+    {
+     "t": "フェニレフリンの反復だけで経過をみる",
+     "ok": false
+    },
+    {
+     "t": "ヒドロコルチゾン200 mgを最初に投与する",
+     "ok": false,
+     "why": "ステロイドは第二選択"
+    }
+   ]
+  },
+  "ex": "第一選択薬はアドレナリン。低血圧では0.2 μg/kgを静注し、循環虚脱では0.05〜0.3 mgを静注する。必要に応じて追加し、反復投与が必要なら持続静注を始める。この患者は血圧44/24 mmHgで脈も弱いため循環虚脱とした（ガイドに両者を分ける数値はない）。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.4, p.22〜23"
+  ]
+ },
+ {
+  "t": "仮定",
+  "title": "静脈路が使えないとき",
+  "v": {
+   "hr": 138,
+   "co": 21,
+   "tp": "90",
+   "bp": "46/26",
+   "r": "sinus",
+   "al": true,
+   "lab": "洞性頻脈・循環虚脱"
+  },
+  "story": "ここだけ仮の場面。刺入部が腫れ、静脈路が使えないことに気づいた。新しい静脈路はまだ取れない。",
+  q: {type: "single",
+   "text": "成人へのアドレナリンの投与方法は？",
+   "options": [
+    {
+     "t": "大腿外側に0.3 mgを筋注し、並行して静脈路を確保する",
+     "ok": true
+    },
+    {
+     "t": "静脈路が取れるまで投与を待つ",
+     "ok": false
+    },
+    {
+     "t": "腫れた静脈路からそのまま投与する",
+     "ok": false
+    },
+    {
+     "t": "三角筋に1 mgを皮下注する",
+     "ok": false
+    }
+   ]
+  },
+  "ex": "静脈路がなければアドレナリン0.3 mgを筋注する（小児は0.01 mg/kg）。部位は大腿外側。並行して静脈路を確保する。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.7, p.23"
+  ]
+ },
+ {
+  "t": "0:04",
+  "title": "輸液",
+  "v": {
+   "hr": 132,
+   "co": 27,
+   "tp": "93",
+   "bp": "62/34",
+   "r": "sinus",
+   "al": true,
+   "lab": "洞性頻脈・血圧低下"
+  },
+  "story": "アドレナリンに反応して血圧はやや戻ったが、まだ低い。体重は60 kg。",
+  q: {type: "single",
+   "text": "輸液はどうしますか？",
+   "options": [
+    {
+     "t": "最初の5分間で300〜600 mL（5〜10 mL/kg）を入れ、血圧が戻るまで続ける",
+     "ok": true
+    },
+    {
+     "t": "1時間かけて500 mLを入れる",
+     "ok": false
+    },
+    {
+     "t": "肺水腫を避けるため、維持量のままにする",
+     "ok": false
+    },
+    {
+     "t": "アドレナリンが効き始めたので輸液は止める",
+     "ok": false
+    }
+   ]
+  },
+  "ex": "成人は最初の5分間に5〜10 mL/kgを投与し、血圧が回復するまで続ける。小児は最初の1時間で30 mL/kg。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.23"
+  ]
+ },
+ {
+  "t": "0:07",
+  "title": "気管支痙攣",
+  "v": {
+   "hr": 126,
+   "co": 48,
+   "tp": "90",
+   "bp": "78/44",
+   "r": "sinus",
+   "al": true,
+   "lab": "洞性頻脈・喘鳴"
+  },
+  "story": "血圧は戻りつつあるが、両肺で喘鳴が聞こえ、気道内圧が高い。チューブの位置は問題ない。",
+  q: {type: "single",
+   "text": "追加する治療は？",
+   "options": [
+    {
+     "t": "β₂刺激薬を吸入させる（アドレナリンなど循環の治療は続ける）",
+     "ok": true
+    },
+    {
+     "t": "β遮断薬を投与して頻脈を抑える",
+     "ok": false
+    },
+    {
+     "t": "モルヒネで鎮静を深める",
+     "ok": false,
+     "why": "肥満細胞を刺激するため使わない"
+    },
+    {
+     "t": "抜管して自発呼吸に戻す",
+     "ok": false
+    }
+   ]
+  },
+  "ex": "気管支痙攣による換気困難にはβ₂刺激薬を吸入する。重症例では喉頭・咽頭浮腫にも注意し、程度を確認してから抜管時期を決める。モルヒネは肥満細胞を刺激するため使わない（p.24、アレルギー性急性冠症候群の項）。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.22〜24"
+  ]
+ },
+ {
+  "t": "0:12",
+  "title": "昇圧が続かないとき",
+  "v": {
+   "hr": 130,
+   "co": 32,
+   "tp": "95",
+   "bp": "66/36",
+   "r": "sinus",
+   "al": true,
+   "lab": "洞性頻脈・血圧低下"
+  },
+  "story": "アドレナリンを繰り返し投与し、輸液も続けているが、血圧がすぐに下がる。",
+  q: {type: "multi",
+   "text": "次の手を選んでください。",
+   "options": [
+    {
+     "t": "アドレナリンの持続静注を開始する",
+     "ok": true
+    },
+    {
+     "t": "カテコラミンに反応しなければバソプレシンを考慮する",
+     "ok": true
+    },
+    {
+     "t": "アドレナリンを中止し、ステロイドに切り替える",
+     "ok": false
+    },
+    {
+     "t": "抗ヒスタミン薬を増量して血圧の回復を待つ",
+     "ok": false
+    }
+   ]
+  },
+  "ex": "アドレナリンの反復投与が必要なら持続静注を始める。カテコラミンに抵抗する循環抑制ではバソプレシンを考慮する。動物実験では、ノルアドレナリン、グルカゴン、アトロピンなどの有効性も示されている。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.4, p.22〜24"
+  ]
+ },
+ {
+  "t": "0:25",
+  "title": "第二選択薬",
+  "v": {
+   "hr": 108,
+   "co": 36,
+   "tp": "98",
+   "bp": "96/56",
+   "r": "sinus",
+   "al": false,
+   "lab": "洞性頻脈"
+  },
+  "story": "持続静注で血圧は96/56 mmHgに安定してきた。",
+  q: {type: "multi",
+   "text": "第二選択薬として考えるものを選んでください。",
+   "options": [
+    {
+     "t": "ヒドロコルチゾン200 mgを緩徐に投与する",
+     "ok": true
+    },
+    {
+     "t": "H₁受容体拮抗薬を投与する",
+     "ok": true
+    },
+    {
+     "t": "第二選択薬を入れたので、アドレナリンはすぐ中止する",
+     "ok": false
+    },
+    {
+     "t": "抗ヒスタミン薬だけで治療できるので、監視を終える",
+     "ok": false
+    }
+   ]
+  },
+  "ex": "副腎皮質ステロイドと抗ヒスタミン薬は第二選択薬で、治療の第2段階で使う。抗ヒスタミン薬だけでは救命できない。H₂遮断薬を常に併用する根拠はほとんどない。手術を続けるかは手術チームと決める。再び症状が出ることがあるため、発症後は十数時間の監視が必要。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.15, p.22〜23"
+  ]
+ },
+ {
+  "t": "0:45",
+  "title": "原因を調べる採血",
+  "v": {
+   "hr": 98,
+   "co": 37,
+   "tp": "99",
+   "bp": "108/62",
+   "r": "sinus",
+   "al": false,
+   "lab": "洞調律"
+  },
+  "story": "状態は落ち着いた。発症から約45分。",
+  q: {type: "single",
+   "text": "トリプターゼの採血として適切なものは？",
+   "options": [
+    {
+     "t": "今すぐ採血し、発症24時間以降の値（または発症前の値）と比べる",
+     "ok": true
+    },
+    {
+     "t": "翌朝に1回だけ採血する",
+     "ok": false
+    },
+    {
+     "t": "症状が落ち着いたので採血は不要",
+     "ok": false
+    },
+    {
+     "t": "皮膚テストの日にまとめて1回採血する",
+     "ok": false
+    }
+   ]
+  },
+  "ex": "トリプターゼは発症後15分〜3時間に採血し、基準値（発症前、または発症後24時間以降）と2時点で比べる。ヒスタミンは発症後5〜10分以内の採血が必要。小児や低血圧がない場合、トリプターゼは正常値のことが多い。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.18〜19"
+  ]
+ },
+ {
+  "t": "後日",
+  "title": "原因の検索",
+  "v": {
+   "hr": 72,
+   "co": 38,
+   "tp": "99",
+   "bp": "118/70",
+   "r": "sinus",
+   "al": false,
+   "lab": "洞調律"
+  },
+  "story": "患者は回復した。麻酔科が中心となって原因を調べる。",
+  q: {type: "multi",
+   "text": "適切なものを選んでください。",
+   "options": [
+    {
+     "t": "発症前に投与した薬剤はすべて被疑薬として扱う",
+     "ok": true
+    },
+    {
+     "t": "発症の4〜6週間後に皮膚テスト（プリックテスト、陰性なら皮内テスト）を行う",
+     "ok": true
+    },
+    {
+     "t": "好塩基球活性化試験や特異的IgEを組み合わせる",
+     "ok": true
+    },
+    {
+     "t": "発症の翌日に皮膚テストを行う",
+     "ok": false,
+     "why": "早すぎると偽陰性になりやすい"
+    },
+    {
+     "t": "DLSTの結果で原因を確定する",
+     "ok": false,
+     "why": "麻酔中のアナフィラキシーの診断には適さない"
+    }
+   ]
+  },
+  "ex": "発症前に使ったすべての薬剤が被疑薬（消毒薬やラテックスも忘れない）。皮膚テストが基本で、発症の4〜6週間後に行う。in vitro検査を組み合わせると精度が上がる。パッチテストとDLSTは適さない。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.25〜29"
+  ]
+ },
+ {
+  "t": "後日",
+  "title": "患者への説明と次の麻酔",
+  "v": {
+   "hr": 70,
+   "co": 38,
+   "tp": "99",
+   "bp": "116/68",
+   "r": "sinus",
+   "al": false,
+   "lab": "洞調律"
+  },
+  "story": "検査でロクロニウムが原因と考えられた。患者に結果を説明する。",
+  q: {type: "multi",
+   "text": "適切なものを選んでください。",
+   "options": [
+    {
+     "t": "原因薬物の一般名と商品名を書面で渡し、携帯してもらう",
+     "ok": true
+    },
+    {
+     "t": "診療録に記録し、次回は原因薬物と交差反応のある薬を避ける",
+     "ok": true
+    },
+    {
+     "t": "前投薬をすれば、同じ薬をもう一度使える",
+     "ok": false,
+     "why": "前投薬は予防効果が乏しく、初期症状を隠すおそれがある"
+    },
+    {
+     "t": "検査が陰性の筋弛緩薬は、絶対に安全と説明する",
+     "ok": false,
+     "why": "陰性だけでは安全と言い切れない"
+    }
+   ]
+  },
+  "ex": "予防の基本は原因を完全に避けること。ほかの施設で麻酔を受けても分かるように、書面で情報を渡す。筋弛緩薬どうしには交差反応がある。",
+  "src": [
+   "日本麻酔科学会 アナフィラキシーに対する対応プラクティカルガイド（2021） p.8〜9, p.26, p.29〜30"
+  ]
+ }
+];
+
+const ledger = [["気づく", "周術期は覆布のため皮膚症状を見落としやすい。被疑薬を投与した後の血圧低下や、昇圧薬に反応しないショックは、皮膚症状がなくてもアナフィラキシーを疑って治療を始める。血圧低下の鑑別には、出血性ショック、心原性ショック、肺塞栓、心タンポナーデ、緊張性気胸などがある。", "p.15, 17, 19", "—"], ["最初の行動", "原因と思われる薬物を中止し、人を集めて記録する。仰臥位で下肢を挙上し、気管挿管されていれば100％酸素（挿管前ならマスクで6〜8 L/分）。静脈路がなければ確保する。", "p.23", "—"], ["アドレナリン静注", "第一選択薬はアドレナリン。低血圧では0.2 μg/kgを静注し、循環虚脱では0.05〜0.3 mgを静注する。必要に応じて追加し、反復投与が必要なら持続静注を始める。この患者は血圧44/24 mmHgで脈も弱いため循環虚脱とした（ガイドに両者を分ける数値はない）。", "p.4, 22〜23", "—"], ["静脈路が使えないとき", "静脈路がなければアドレナリン0.3 mgを筋注する（小児は0.01 mg/kg）。部位は大腿外側。並行して静脈路を確保する。", "p.7, 23", "—"], ["輸液", "成人は最初の5分間に5〜10 mL/kgを投与し、血圧が回復するまで続ける。小児は最初の1時間で30 mL/kg。", "p.23", "—"], ["気管支痙攣", "気管支痙攣による換気困難にはβ₂刺激薬を吸入する。重症例では喉頭・咽頭浮腫にも注意し、程度を確認してから抜管時期を決める。モルヒネは肥満細胞を刺激するため使わない（p.24、アレルギー性急性冠症候群の項）。", "p.22〜24", "—"], ["昇圧が続かないとき", "アドレナリンの反復投与が必要なら持続静注を始める。カテコラミンに抵抗する循環抑制ではバソプレシンを考慮する。動物実験では、ノルアドレナリン、グルカゴン、アトロピンなどの有効性も示されている。", "p.4, 22〜24", "—"], ["第二選択薬", "副腎皮質ステロイドと抗ヒスタミン薬は第二選択薬で、治療の第2段階で使う。抗ヒスタミン薬だけでは救命できない。H₂遮断薬を常に併用する根拠はほとんどない。手術を続けるかは手術チームと決める。再び症状が出ることがあるため、発症後は十数時間の監視が必要。", "p.15, 22〜23", "—"], ["原因を調べる採血", "トリプターゼは発症後15分〜3時間に採血し、基準値（発症前、または発症後24時間以降）と2時点で比べる。ヒスタミンは発症後5〜10分以内の採血が必要。小児や低血圧がない場合、トリプターゼは正常値のことが多い。", "p.18〜19", "—"], ["原因の検索", "発症前に使ったすべての薬剤が被疑薬（消毒薬やラテックスも忘れない）。皮膚テストが基本で、発症の4〜6週間後に行う。in vitro検査を組み合わせると精度が上がる。パッチテストとDLSTは適さない。", "p.25〜29", "—"], ["患者への説明と次の麻酔", "予防の基本は原因を完全に避けること。ほかの施設で麻酔を受けても分かるように、書面で情報を渡す。筋弛緩薬どうしには交差反応がある。", "p.8〜9, 26, 29〜30", "—"]];
+document.getElementById('ledger').innerHTML = ledger.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="st">原典と照合済み（2026年12月25日・作者確認）</td></tr>`).join('');
+
+/* ---------- 問題報告（Googleフォーム） ---------- */
+const REPORT = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdMOLw7-sQE5aHTuGLrjVY_X503Gjjza2_691-MDBcce6dCzw/viewform', entry: 'entry.1853969150' };
+function reportCtx(){
+  if (S.phase==='intro') return '症例紹介の画面';
+  if (S.phase==='end') return '結果の画面';
+  const st = stages[S.i];
+  return `場面${S.i+1}「${st.title}」${S.answered?'（解答後）':''}`;
+}
+// 「問題を報告」を押したら、途中の画面を挟まずに報告フォームを直接開く（アプリ名と画面・場面をフォームに渡す）
+function openReport(){
+  const ctx = 'アナフィラキシートレーニング ' + reportCtx();
+  if (!REPORT.url) return;
+  const u = new URL(REPORT.url);
+  if (REPORT.entry){ u.searchParams.set('usp','pp_url'); u.searchParams.set(REPORT.entry, ctx); }
+  const w = window.open(u.toString(), '_blank');
+  if (w) w.opener = null; else location.href = u.toString();   // 新しいタブが開けないときは同じタブで（途中経過は保存済み）
+}
+
+/* ---------- モニター ---------- */
+const $ = id => document.getElementById(id);
+const ecg = $('ecg'), cap = $('cap');
+const BASE = {hr:78,co:38,tp:'99',bp:'118/70',r:'sinus',al:false,lab:'洞調律'};
+let vit = BASE;
+const g = (x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+// 心電図：不整脈の場面だけ表示する。時間（秒）で形を作るので、心拍数が変わっても QRS などの幅は変わらない
+function beatShape(t, kind, rr){
+  if (t < -0.1 || t > 0.95) return 0;
+  const qt = 0.4*Math.sqrt(Math.min(rr||1, 1.5)), tp = 0.155 + qt - 0.07; // QT は心拍数で短くなる（RR の平方根に比例）
+  if (kind==='wide') return 0.07*g(t,0.06,0.022) + 0.72*g(t,0.23,0.042) - 0.55*g(t,0.32,0.04) - 0.28*g(t,0.56,0.07);
+  if (kind==='pvc') return 0.95*g(t,0.05,0.034) - 0.45*g(t,0.13,0.038) - 0.36*g(t,0.36,0.07);
+  const p = 0.1*g(t,0.06,0.022), qrs = -0.08*g(t,0.155,0.007) + 1.0*g(t,0.175,0.009) - 0.22*g(t,0.195,0.009);
+  return p + qrs + (kind==='peak' ? 0.62*g(t,tp,0.026) : 0.22*g(t,tp,0.05));
+}
+function ecgAt(s, v){
+  if (v.r==='vf') return 0.42*Math.sin(2*Math.PI*4.6*s)*(0.55+0.45*Math.sin(2*Math.PI*0.31*s)) + 0.2*Math.sin(2*Math.PI*6.7*s+1.3) + 0.12*Math.sin(2*Math.PI*2.9*s+0.4);
+  if (v.r==='flat') return 0;
+  const T = 60/(typeof v.hr==='number' && v.hr>0 ? v.hr : 60);
+  const kind = v.r==='wide' ? 'wide' : v.r==='peak' ? 'peak' : 'n';
+  let y = 0;
+  if (!/期外収縮/.test(v.lab||'')){ const k = Math.floor(s/T); for (let j=k-1;j<=k+1;j++) y += beatShape(s-j*T, kind, T); return y; }
+  // 心室性期外収縮：3拍ごとに早く出る（連結期 0.6拍）幅の広い拍と、そのあとの代償性休止
+  const C = 4*T, k = Math.floor(s/C);
+  for (let j=k-1;j<=k+1;j++) for (const [o,kd] of [[0,kind],[T,kind],[2*T,kind],[2.6*T,'pvc']]) y += beatShape(s-j*C-o, kd, T);
+  return y;
+}
+const isArr = v => !!v.r && v.r!=='sinus';
+function syncWave(){
+  const mon = document.querySelector('.mon'), arr = isArr(vit);
+  mon.classList.toggle('noecg', !arr);
+  mon.classList.toggle('nowave', !arr && !document.getElementById('cap'));
+}
+
+function ecgY(ph, r){
+  const qrs = 0.12*g(ph,0.18,0.025) - 0.12*g(ph,0.31,0.008) + 1.0*g(ph,0.33,0.009) - 0.25*g(ph,0.355,0.01);
+  if (r==='peak') return qrs + 0.7*g(ph,0.56,0.03);
+  return qrs + 0.25*g(ph,0.6,0.045);
+}
+// カプノグラム：立ち上がり→プラトー→急降下→基線。高さはETCO₂に比例
+function capY(ph){
+  if (ph<0.08) return ph/0.08;
+  if (ph<0.5) return 0.92 + 0.08*(ph-0.08)/0.42;
+  if (ph<0.56) return 1-(ph-0.5)/0.06;
+  return 0;
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0 = performance.now();
+function draw(now){
+  for (const [cv,col,fn] of [[ecg,'#3ff08a','e'],[cap,'#ffd84a','c']]){
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio||1;
+    if (!w) continue;
+    if (cv.width !== w*dpr){ cv.width = w*dpr; cv.height = h*dpr; }
+    const x = cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,w,h);
+    x.strokeStyle = col; x.lineWidth = 2; x.beginPath();
+    const tt = (now-t0)/1000, pxs = fn==='e' ? 110 : 40;
+    const per = fn==='e' ? 60/vit.hr : 60/(vit.al ? 20 : 12);
+    for (let i=0;i<=w;i+=1){
+      const s = tt - (w-i)/pxs;
+      const ph = ((s/per)%1+1)%1;
+      const py = fn==='e' ? h*0.62 - ecgAt(s, vit)*h*0.5 : h*0.92 - capY(ph)*h*0.85*Math.min(1, vit.co/80);
+      i ? x.lineTo(i,py) : x.moveTo(i,py);
+    }
+    x.stroke();
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+function setVitals(v, clk){
+  vit = v; syncWave();
+  $('vhr').textContent = v.hr; $('vco').textContent = v.co; $('vtp').textContent = v.tp; $('vbp').textContent = v.bp;
+  $('rhy').textContent = v.lab; $('clk').textContent = /^\d/.test(clk) ? 'T+' + clk : clk;
+  $('al').classList.toggle('on', v.al); $('led').classList.toggle('al', v.al);
+  if (still) draw(performance.now());
+}
+const ro = new ResizeObserver(()=>draw(performance.now())); ro.observe(ecg);
+
+/* ---------- ゲーム ---------- */
+let S = {phase:'intro', i:0, picks:[], scores:[], answered:false, started:0, elapsed:0, order:{}};
+// 選択肢の表示順を場面ごとにシャッフル。正解が先頭や末尾にまとまる並びは避ける
+function shuffled(q){
+  const n = q.options.length, ok = q.options.map(o=>o.ok);
+  const need = ok.filter(Boolean).length;
+  for (let t=0; t<50; t++){
+    const a = [...Array(n).keys()];
+    for (let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    const front = a.slice(0,need).every(k=>ok[k]);
+    const back = a.slice(n-need).every(k=>ok[k]);
+    if (need===1 || (!front && !back)) return a;
+  }
+  return [...Array(n).keys()];
+}
+function orderFor(i){
+  S.order = S.order || {};
+  const n = stages[i].q.options.length;
+  if (!Array.isArray(S.order[i]) || S.order[i].length!==n) S.order[i] = shuffled(stages[i].q);
+  return S.order[i];
+}
+const card = $('card');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(){ render0(); shell(); }
+// 一画面型：カードの中身を「本文（内側でスクロール）」と「ボタン（下に固定）」に分ける。文章は変えない
+function shell(){
+  const key = S.phase + ':' + S.i + ':' + S.answered, keep = card.dataset.key === key ? (card.dataset.top|0) : 0;
+  const cb = document.createElement('div'), cf = document.createElement('div');
+  cb.className = 'cb'; cf.className = 'cf';
+  const acts = [...card.querySelectorAll('.acts')];
+  while (card.firstChild) cb.appendChild(card.firstChild);
+  acts.forEach(a => cf.appendChild(a));
+  card.append(cb, cf);
+  const done = S.phase==='play' && S.answered;
+  card.classList.toggle('done', done);
+  if (done){
+    const fb = cb.querySelector('.fb'), h = fb && fb.querySelector('h3'), hrow = cb.querySelector('.hrow'), st = cb.querySelector('.story');
+    if (h && hrow){ h.className = 'res' + (fb.classList.contains('ng') ? ' ng' : ''); hrow.after(h); }
+    // 並び：結果 → 解説・出典 → 選択肢の正誤 → 場面の状況と問い（タップで開く）
+    if (fb && h) h.after(fb);
+    const q = cb.querySelector('.q'), opts = cb.querySelector('.opts');
+    const d = document.createElement('details'); d.className = 'sd'; d.innerHTML = '<summary>場面の状況と問いを見る</summary>';
+    if (st) d.appendChild(st); if (q) d.appendChild(q);
+    if (opts) opts.after(d); else cb.appendChild(d);
+  }
+  card.dataset.key = key; cb.scrollTop = keep;
+  cb.addEventListener('scroll', () => { card.dataset.top = cb.scrollTop; }, {passive:true});
+}
+function render0(){
+  if (S.phase==='intro') return intro();
+  if (S.phase==='end') return end();
+  const st = stages[S.i], q = st.q, multi = q.type==='multi', need = q.options.filter(o=>o.ok).length;
+  setVitals(st.v, st.t);
+  const res = S.answered ? C.scoreAnswer(q, S.picks) : null;
+  const clk = /^\d/.test(st.t) ? 'T+'+st.t : st.t;
+  card.innerHTML = `
+    <div class="meta"><span class="tt">${esc(clk)}</span><span>場面 ${S.i+1} / ${stages.length}</span>
+      <span class="prog">${stages.map((_,k)=>`<span class="${k<S.i?'d':k===S.i?'c':''}"></span>`).join('')}</span></div>
+    <div class="hrow"><h2 tabindex="-1" id="ttl">${esc(st.title)}</h2><button class="rep" id="rep">問題を報告</button></div>
+    <p class="story">${esc(st.story)}</p>
+    <p class="q">${esc(q.text)}<em class="${S.picks.length===(multi?need:1)?'full':''}">${multi?`${need}つ選択（${S.answered?need:S.picks.length}/${need}）`:'1つ選択'}</em></p>
+    <ul class="opts ${multi?'':'one'}">${orderFor(S.i).map(k=>{
+      const o = q.options[k], on = S.picks.includes(k);
+      let cls='', tag='';
+      if (S.answered){ if (o.ok && on){cls='ok';tag='正解';} else if(!o.ok && on){cls='ng';tag='誤り';} else if(o.ok){cls='miss';tag='選ぶべき';} }
+      return `<li><button id="o${k}" data-k="${k}" aria-pressed="${on}" class="${cls}" ${S.answered?'disabled':''}><span class="mk">${on?'✓':''}</span><span class="tx">${esc(o.t)}${S.answered&&o.why&&on?`<br><small>${esc(o.why)}</small>`:''}</span><span class="tag">${tag}</span></button></li>`;}).join('')}</ul>
+    ${S.answered ? `<div class="fb ${res===1?'':'ng'}"><h3>${res===1?'正解':res>0?'一部正解':'不正解'}（${Math.round(res*100)}点）</h3><p>${esc(st.ex)}</p><p class="src">出典：${st.src.map(esc).join(' / ')}</p>
+      <div class="acts"><button class="btn" id="next">${S.i<stages.length-1?'次の場面へ':'結果を見る'}</button></div></div>`
+    : `<div class="acts"><button class="btn" id="go" ${S.picks.length===(multi?need:1)?'':'disabled'}>回答する</button></div>`}`;
+  const fb = card.querySelector('.fb');
+  card.style.paddingBottom = fb && getComputedStyle(fb).position==='fixed' ? (fb.offsetHeight+16)+'px' : '';
+}
+
+function intro(){
+  setVitals(BASE, '0:00');
+  card.style.paddingBottom='';
+  card.innerHTML = `<div class="intro">
+    <h2>症例：52歳女性、腹腔鏡下胆嚢摘出術</h2>
+    <p class="story">体重60 kg。プロポフォール、レミフェンタニル、ロクロニウムで全身麻酔を導入し、執刀前の抗菌薬（セファゾリン）も投与しました。あなたは担当麻酔科医です。</p>
+    <ul><li>全${stages.length}場面。初期対応から術後の原因検索までです。</li><li>選んで「回答する」を押すと、解説と出典が出ます。</li><li>最後に得点とランクが出ます。</li></ul>
+    <p class="warn">学習用の試作です。原典との照合は済んでいますが、第三者による監修はまだです。実際の診療判断には使えません。</p>
+    <div class="acts"><button class="btn" id="start">はじめる</button></div>
+    <div class="acts"><button class="rep" id="rep">問題を報告</button></div></div>`;
+}
+
+function end(){
+  setVitals(stages[stages.length-1].v, stages[stages.length-1].t);
+  const total = S.scores.reduce((a,b)=>a+b,0), ratio = total/stages.length;
+  const m = Math.floor(S.elapsed/60), s = String(Math.round(S.elapsed%60)).padStart(2,'0');
+  card.style.paddingBottom='';
+  card.innerHTML = `<h2>結果</h2>
+    <div class="big"><b>${C.rank(ratio)}</b><span>${Math.round(ratio*100)}点 / 100点<br>所要時間 ${m}分${s}秒</span></div>
+    <ul class="rows">${stages.map((st,k)=>`<li><span>${k+1}. ${esc(st.title)}</span><span class="tr"><i style="width:${Math.round(S.scores[k]*100)}%"></i></span><span class="s">${Math.round(S.scores[k]*100)}</span></li>`).join('')}</ul>
+    <div class="acts"><button class="rep" id="rep">問題を報告</button><a class="btn ghost" href="https://jinsuke0829-ship-it.github.io/anes-apps/">ほかのトレーニング</a><button class="btn" id="again">もう一度</button></div>`;
+}
+
+card.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id==='rep'){ openReport(); return; }
+  if (b.id==='start'){ S = {phase:'play',i:0,picks:[],scores:[],answered:false,started:Date.now(),elapsed:0,order:{}}; }
+  else if (b.id==='again'){ S.phase='intro'; }
+  else if (b.dataset.k!==undefined && !S.answered){
+    const k = +b.dataset.k, q = stages[S.i].q;
+    if (q.type==='single') S.picks=[k];
+    else { const need = q.options.filter(o=>o.ok).length; S.picks = S.picks.includes(k) ? S.picks.filter(x=>x!==k) : S.picks.length<need ? [...S.picks,k] : S.picks; }
+  }
+  else if (b.id==='go'){ S.answered=true; S.scores[S.i]=C.scoreAnswer(stages[S.i].q,S.picks); }
+  else if (b.id==='next'){
+    if (S.i<stages.length-1){ S.i++; S.picks=[]; S.answered=false; }
+    else { S.phase='end'; S.elapsed=(Date.now()-S.started)/1000; record(); }
+  }
+  else return;
+  save(); render();
+  const mon = document.querySelector('.mon');
+  const top = getComputedStyle(mon).position==='sticky' && innerWidth<=860 ? mon.offsetHeight : 0;
+  if (['start','next','again'].includes(b.id)) scrollTo({top: 0});
+  const f = b.id==='go' ? card.querySelector('#next') : b.id==='next'||b.id==='start' ? card.querySelector('#ttl') : document.getElementById(b.id) || document.getElementById('o'+b.dataset.k);
+  if (f) f.focus({preventScroll:true});
+});
+
+// 記録はこの端末のブラウザに残す（一覧でランク・途中経過を表示し、一覧の「未回答に戻す」で消す）
+const KEY = 'anaphq', REC = 'anes:rec:anaphylaxis';
+function readRec(){ try{ return JSON.parse(localStorage.getItem(REC)||'null') || {}; }catch(_){ return {}; } }
+function writeRec(r){ try{ localStorage.setItem(REC, JSON.stringify(r)); }catch(_){} }
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(_){}
+  const r = readRec();
+  r.prog = S.phase==='play' ? {done: S.i + (S.answered?1:0), total: stages.length} : null;
+  writeRec(r);
+}
+function record(){
+  const ratio = S.scores.reduce((a,b)=>a+b,0)/stages.length;
+  const now = {rank: C.rank(ratio), score: Math.round(ratio*100), at: Date.now()};
+  const r = readRec();
+  r.last = now; if (!r.best || now.score > r.best.score) r.best = now;
+  writeRec(r);
+}
+window.claude?.hot?.snapshot(()=>S);
+function start(d){
+  if (d && d.phase) S = d;
+  else { try{ const x = JSON.parse(localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||'null'); if (x && x.phase) S = x; }catch(_){} }
+  render(); requestAnimationFrame(draw);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
