@@ -96,8 +96,20 @@ document.getElementById('dyes').addEventListener('click', ()=>{
 // 戻るボタンで戻ったときや、別のタブで解いたときも最新の記録を表示する
 addEventListener('pageshow', ()=>{ if (APPS.length) render(); });
 addEventListener('storage', e=>{ if (APPS.length && (!e.key || e.key.startsWith('anes:rec:'))) render(); });
-fetch('apps.json').then(r=>r.json()).then(apps=>{ APPS = apps; render(); })
-  .catch(()=>{ document.getElementById('list').innerHTML='<li>一覧を読み込めませんでした。</li>'; });
+// ホーム画面から開くと古いページが残ることがあるので、開くたび・戻るたびに最新を確かめる
+const load = () => fetch('apps.json', {cache:'no-cache'}).then(r=>r.json()).then(apps=>{ APPS = apps; render(); })
+  .catch(()=>{ if (!APPS.length) document.getElementById('list').innerHTML='<li>一覧を読み込めませんでした。</li>'; });
+const sig = d => [...d.querySelectorAll('style,script')].map(e=>e.textContent).join('');
+const mine = sig(document);
+const update = () => fetch(location.pathname, {cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{
+  if (!t) return;
+  const next = sig(new DOMParser().parseFromString(t,'text/html'));
+  // 同じ版への読み直しは1回だけ（くり返しを防ぐ）
+  const key = 'anes:reload', tag = next.length + ':' + [...next].reduce((h,c)=>(h*31+c.charCodeAt(0))|0, 0);
+  if (next && next !== mine && sessionStorage.getItem(key) !== tag){ sessionStorage.setItem(key, tag); location.reload(); }
+}).catch(()=>{});
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden){ load(); update(); } });
+load(); update();
 }
 </script>
 </body>
